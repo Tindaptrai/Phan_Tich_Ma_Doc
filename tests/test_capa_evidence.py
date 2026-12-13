@@ -1,4 +1,4 @@
-"""Use inert capa 9.4.0 report fixtures without launching the analyzer."""
+"""Use inert capa report fixtures without launching the analyzer."""
 
 import importlib
 import json
@@ -85,6 +85,17 @@ def test_excludes_unmatched_and_malformed_records_with_limited_coverage():
     assert any("omitted" in line.lower() for line in result["limitations"])
 
 
+@pytest.mark.parametrize("version", ["9.4.0", "10.0.0"])
+def test_course_and_portable_parsers_require_matching_static_evidence(version):
+    rules = {"example": rule("example")}
+    summary = summarize(observation(rules, version=version))
+    assert summary["version"] == version
+    assert summary["matched_rule_count"] == 1
+    assert summary["attack_hypotheses"][0]["technique_id"] == "T1560.002"
+    assert summarize(observation(rules, version=version, flavor="dynamic"))["status"] == "unavailable"
+    assert summarize(observation(rules, version=version, digest="f" * 64))["status"] == "unavailable"
+
+
 def test_valid_empty_document_retains_no_attack_codes():
     result = summarize(observation())
 
@@ -97,7 +108,7 @@ def test_unavailable_documents_never_emit_hypotheses(case):
     obs = observation({"use GZip": rule("use GZip")})
     result = obs["result"]
     if case in {"dynamic", "version", "hash"}:
-        arguments = {"dynamic": {"flavor": "dynamic"}, "version": {"version": "10.0.0"}, "hash": {"digest": "b" * 64}}
+        arguments = {"dynamic": {"flavor": "dynamic"}, "version": {"version": "10.0.1"}, "hash": {"digest": "b" * 64}}
         obs = observation({"use GZip": rule("use GZip")}, **arguments[case])
     elif case == "exit":
         result["exit_code"] = 1

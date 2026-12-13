@@ -44,6 +44,25 @@ _REASONS = {
     "corroborate_findings": "Bổ sung kiểm tra độc lập bằng công cụ {tool}.",
     "report_findings": "Báo cáo các phép đo đã chọn từ danh mục bằng chứng.",
 }
+_PE_MEASUREMENTS = {
+    "so_section": "Bảng section của PE có {value} mục. Chỉ dựa vào số mục thì chưa thể kết luận về đóng gói.",
+    "so_import": "Bảng import có {value} mục. Chưa biết chương trình thực sự gọi hàm nào khi chạy.",
+    "so_export": "Bảng export ghi nhận {value} ký hiệu mà các chương trình khác có thể tham chiếu.",
+    "api_anti": ("Có {value} mục import khớp nhóm API kiểm tra môi trường, bao gồm cả hàm đo thời gian. "
+                 "Số đếm chưa xác nhận kỹ thuật chống phân tích."),
+}
+# The frozen engine withholds raw output and semantic fields for these tools
+# during the loop. Later desktop enrichment is separate from Qwen's selections.
+_TOOL_SCOPE = {
+    "inspect_capabilities": (
+        "capa đã phân tích tĩnh. Cần đối chiếu các luật khớp với đúng tệp trước khi gợi ý kỹ thuật ATT&CK. "
+        "Kết quả tĩnh chưa xác nhận hành vi khi chạy."
+    ),
+    "extract_strings": (
+        "FLOSS đã hoàn tất bước trích chuỗi. Nội dung được giữ cục bộ. "
+        "Một chuỗi giống địa chỉ mạng chưa chứng minh tệp đã kết nối đến địa chỉ đó."
+    ),
+}
 
 
 def _number(value):
@@ -117,10 +136,12 @@ def _summarize_static_review(evidence: dict) -> str:
     techniques = ", ".join(item for item in _ATTACK_TECHNIQUES if item in reported_techniques)
     scopes = ", ".join(item for item in _DRAFT_RULE_SCOPES if item in reported_scopes)
     label = "Rà soát tĩnh giới hạn" if evidence["status"] == "limited" else "Rà soát tĩnh"
+    counts = {kind: sum(item["kind"] == kind for item in indicators) for kind in ("url", "ipv4", "registry_key")}
     return (
-        f"{label} ghi nhận {len(indicators) - 1} ứng viên IOC và 1 dấu vân tay SHA-256. "
-        f"Giả thuyết ATT&CK {techniques or 'chưa ghi nhận'}. "
-        f"Phạm vi bản nháp YARA {scopes or 'chưa ghi nhận'}."
+        f"{label} ghi nhận {len(indicators) - 1} ứng viên IOC chưa xác minh "
+        f"({counts['url']} URL, {counts['ipv4']} IPv4, {counts['registry_key']} khóa Registry) "
+        f"và 1 dấu vân tay SHA-256. Giả thuyết ATT&CK {techniques or 'chưa ghi nhận'}. "
+        f"Có {len(rule_candidates)} luật YARA dự thảo ({scopes or 'chưa ghi nhận'})."
     )
 
 
@@ -148,9 +169,11 @@ def _catalogue(observations: list[dict], static_review: str | None = None) -> li
                     or type(prediction.get("binary_prediction")) is not int
                     or prediction["binary_prediction"] not in (0, 1)):
                 raise ValueError("RF observation has no valid structured class and score")
+            group = "nhóm mô phỏng mã độc" if prediction["binary_prediction"] else "nhóm đối chứng"
             add("rf:" + refs[0],
                 f"RF trả về Class {prediction['binary_prediction']}, rf_score={prediction['rf_score']}. "
-                "Đây là đầu ra mô hình; nhãn mã độc thực tế chưa được xác lập.", refs[:1], True)
+                f"Mô hình xếp tệp vào {group} theo nhãn của bài thực nghiệm. "
+                "Điểm RF chưa hiệu chuẩn và chưa xác lập nhãn mã độc thực tế.", refs[:1], True)
         elif tool == "inspect_packing":
             summary = _data(entry, "summary")
             if (not isinstance(summary, dict) or not _count(summary.get("packer_hits"))
@@ -161,35 +184,35 @@ def _catalogue(observations: list[dict], static_review: str | None = None) -> li
             unknown = summary.get("unknown_hits", 0)
             inconclusive = summary.get("scan_inconclusive", False) or unknown > 0
             coverage = "kết quả chưa đầy đủ" if inconclusive else "độ đầy đủ chưa xác lập"
+            implication = (
+                "Có dấu hiệu đóng gói hoặc bảo vệ. Dấu hiệu này có thể làm giảm khả năng đọc mã tĩnh "
+                "và cũng xuất hiện ở phần mềm hợp lệ."
+                if summary["packer_hits"] or summary["protector_hits"] else
+                "DiE chưa nhận diện được bộ đóng gói hoặc bảo vệ. Các số đếm này chưa loại trừ khả năng che giấu mã."
+            )
             add("packing:" + refs[0],
-                f"DIE báo packer={summary['packer_hits']}, protector={summary['protector_hits']}, "
-                f"unknown={unknown}; {coverage}. "
-                "Số đếm 0 không chứng minh không có đóng gói/bảo vệ.", refs[:1], True)
+                f"DiE báo packer={summary['packer_hits']}, protector={summary['protector_hits']}, "
+                f"unknown={unknown} ({coverage}). {implication}", refs[:1], True)
         elif tool == "test_yara":
             summary = _data(entry, "summary")
             if not isinstance(summary, dict) or not _count(summary.get("matched_rules")):
                 raise ValueError("YARA observation has no valid configured-rule count")
             add(tool + ":" + refs[0],
                 f"YARA báo {summary['matched_rules']} luật khớp trong bộ luật đã cấu hình. "
-                "Số đếm này không xác lập nhãn mã độc thực tế.", refs[:1], True)
-        elif tool in ("extract_strings", "inspect_capabilities"):
-            name = "FLOSS" if tool == "extract_strings" else "capa"
-            add(tool + ":" + refs[0],
-                f"{name} chạy thành công; đầu ra được lưu cục bộ. "
-                "Chưa có tóm tắt ngữ nghĩa có cấu trúc để kết luận về chuỗi/hành vi.", refs[:1], True)
+                "Phép quét này chưa kiểm định các luật dự thảo do ứng dụng tạo cho tệp.", refs[:1], True)
+        elif tool in _TOOL_SCOPE:
+            add(tool + ":" + refs[0], _TOOL_SCOPE[tool], refs[:1], True)
         else:
             features = _data(entry, "features")
             if not isinstance(features, dict):
                 continue
             # Numeric measurements only. Absence, entropy and anti-analysis semantics
             # cannot be inferred from these optional facts.
-            for key in ("so_section", "so_import", "so_export", "api_anti"):
+            for key, template in _PE_MEASUREMENTS.items():
                 value = features.get(key)
                 reference = next((ref for ref in refs if ref.endswith(":" + key)), None)
-                if reference is not None and _number(value):
-                    add("pe:" + reference,
-                        f"Bộ phân tích PE đo {key}={value}. "
-                        "Phép đo riêng lẻ không xác lập có/không có kỹ thuật che giấu.", [reference], False)
+                if reference is not None and _number(value) and 0 <= value <= 10**10 and int(value) == value:
+                    add("pe:" + reference, template.format(value=int(value)), [reference], False)
     if static_review is not None:
         facts.append({"fact_id": _STATIC_REVIEW_ID, "text": static_review, "evidence_ids": [], "mandatory": True})
     mandatory = [fact for fact in facts if fact["mandatory"]]
@@ -211,6 +234,12 @@ def _schema(names: list[str], sample_id: str, facts: list[dict]) -> dict:
         "fact_ids": {"type": "array", "maxItems": 6 if "finish" in names else 0,
                      "uniqueItems": True, "items": {"type": "string", "enum": [f["fact_id"] for f in facts]}},
     }
+    # With every available analyzer already attempted, a finish is the only
+    # legal action. Keep the same wire format, and still verify the selected
+    # IDs, unique membership, intent and sample in _selection.
+    if names == ["finish"]:
+        properties["intent"]["enum"] = ["report_findings"]
+        properties["fact_ids"]["minItems"] = sum(f["mandatory"] for f in facts)
     return {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
 
 

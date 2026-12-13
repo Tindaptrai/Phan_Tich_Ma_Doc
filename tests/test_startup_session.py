@@ -87,4 +87,6 @@ def test_flare_installer_pins_inner_package_and_session_checker(tmp_path):
         assert b"[switch]$CheckSessionOnly" in helper
         assert cfg["prepare_sha256"] == digest(helper)
         assert digest(helper).encode() in inner.read("app/launch.py")
-        assert b"v1.9.lnk" in inner.read("CAI_DAT_AGENT_RF.ps1")
+        for module in ("agent_report", "evidence_v2", "rf_explanation"):
+            assert "app/agent_rf_desktop/" + module + ".py" in inner.namelist()
+        assert b"v2.0.lnk" in inner.read("CAI_DAT_AGENT_RF.ps1")

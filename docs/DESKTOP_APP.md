@@ -1,12 +1,12 @@
-# AgentRF Desktop v1.9 · Phân tích tĩnh một tệp EXE
+# AgentRF Desktop v2.0 · Phân tích tĩnh một tệp EXE
 
-Bản cập nhật này dành cho FLARE VM đã có AgentRF v1.8, bộ Ollama CPU và mô hình RF của môn học. Nếu cài từ kho GitHub trên máy sạch, làm theo [hướng dẫn cho giảng viên](../README.md#cài-trên-máy-giảng-viên).
+Bản cập nhật này dành cho FLARE VM đã có AgentRF v1.8 hoặc v1.9, bộ Ollama CPU và mô hình RF của môn học. Nếu cài từ kho GitHub trên máy sạch, làm theo [hướng dẫn cho giảng viên](../README.md#cài-trên-máy-giảng-viên).
 
 ## Cài một lần trong FLARE VM
 
-1. Đóng ứng dụng cũ và giải nén toàn bộ `AgentRF_v1_9_FLARE_VM.zip` vào thư mục mới trong máy ảo.
+1. Đóng ứng dụng cũ và giải nén toàn bộ `AgentRF_v2_0_FLARE_VM.zip` vào thư mục mới trong máy ảo.
 2. Nhấp chuột phải vào `CAI_DAT.cmd` và chọn **Run as administrator**. Giữ nguyên thư mục `goi` bên cạnh tệp này. Trình cài kiểm tra gói, tạo thư mục riêng và mở ứng dụng.
-3. Từ lần sau, mở **AgentRF - Phan tich EXE v1.9** trên Desktop. Windows có thể yêu cầu quyền quản trị để đọc mô hình của phòng lab. Shortcut v1.8 và các báo cáo cũ vẫn còn nguyên.
+3. Từ lần sau, mở **AgentRF - Phan tich EXE v2.0** trên Desktop. Windows có thể yêu cầu quyền quản trị để đọc mô hình của phòng lab. Shortcut cũ và các báo cáo cũ vẫn còn nguyên.
 
 ## Tự kiểm tra phiên Ollama
 
@@ -32,21 +32,31 @@ Ollama có thể tạo cache GGUF trong `models\metadata` khi đọc blob. Helpe
 
 ## Đọc kết quả
 
-Class0/Class1 và RF score là đầu ra của RF cố định. Class0 chưa xác nhận tệp an toàn; Class1 chưa xác nhận nhãn mã độc thực tế. Score không phải xác suất mã độc đã hiệu chuẩn. Mức100% trong E2 cũ chỉ áp dụng cohort95 tệp lab đã công bố.
+1. Mở **Nhận định Agent**. Đọc kết luận ngắn và bước kiểm tra tiếp theo, rồi xem phần đối chiếu. Ví dụ, RF có thể chọn Class 0 cho một tệp có rất ít hàm nhập, trong khi capa vẫn nhận diện các khả năng từ mã tĩnh. Cần kiểm tra ngữ cảnh của luật khớp trước khi kết luận.
+2. Chọn **Xem JSON gốc** để xem danh sách nhận định do mô hình chọn cùng mã bằng chứng. Nút **Xem nhận định** đưa bạn về bản tiếng Việt. Các mã như `o2` hoặc `o3:packing` trỏ tới quan sát. Các mục như `input.known_role` trỏ tới trường trong `desktop_report.json`.
+3. Mở **Công cụ** để xem trạng thái và đầu ra, **IOC / ATT&CK / YARA** để kiểm tra chỉ báo và luật nháp, **Sự kiện / Trace** để theo dõi thứ tự hành động. Khi xuất, đọc phần đầu của `desktop_report.md` hoặc trường `agent_report` trong `desktop_report.json`.
 
-**Vòng chạy hoàn tất** cho biết các bước thực thi đã xong. **Cần duyệt kết luận** cho biết bằng chứng còn hạn chế hoặc có dấu hiệu cần phân tích thêm. Hai trạng thái này được hiển thị riêng. Ví dụ, DIE báo protector1 thì vẫn có thể hoàn tất vòng gọi công cụ nhưng cần xem xét dấu hiệu bảo vệ; không đổi RFclass0 thành nhãn mã độc bằng quy tắc đó.
+**Vòng chạy hoàn tất** cho biết mô hình đã chọn bằng chứng hợp lệ. **Cần duyệt kết luận** cho biết vẫn còn giới hạn, chẳng hạn DiE chưa nhận diện được loại đóng gói. Hai trạng thái có thể xuất hiện cùng nhau. Nếu Ollama chưa chạy hoặc mô hình chưa kết thúc hợp lệ, phần tổng hợp tự động được ghi rõ là chưa có kết luận của Agent. Khi kiểm tra tính toàn vẹn thất bại, ứng dụng không tạo kết luận từ số đo đó.
 
-Model tự chọn công cụ từ inventory đã cấu hình. Khi DIE khả dụng, phải thử DIE trước kết thúc; nếu DIE báo packer/protector, cần thử thêm một công cụ khác khi có. Không lặp lại tool hoặc tự retry để tìm câu trả lời đẹp hơn. Công cụ thiếu/lỗi và Unknown được giữ là hạn chế bằng chứng.
+### Giải thích điểm RF
 
-Phát hiện cuối do model chọn từ danh mục các số đo đã thu được, rồi được trình bày bằng mẫu câu cố định có nguồn. Bước kết luận phải chọn mọi mục bắt buộc, gồm RF và các kết quả công cụ thành công. Khi model chọn một công cụ phân tích hợp lệ cùng các mã bằng chứng hiện có, bộ điều phối chỉ chuyển mẫu đã chọn cho công cụ và ghi các mã dư trong audit. Một ý định kết luận đi kèm lựa chọn công cụ được ghi nhận và dùng lý do phân tích cố định. Nếu sai cấu trúc hoặc chọn bằng chứng không hợp lệ, lượt đó được giữ để kiểm tra và tab **Nhận định Agent** hiện bước lỗi khi chưa có nhận định.
+RF dùng 56 đặc trưng với ngưỡng 0,500 cho lớp 1. Class 0 là nhóm đối chứng, Class 1 là nhóm mô phỏng mã độc trong bài thực nghiệm. Điểm RF chưa được hiệu chuẩn thành xác suất nhiễm mã độc. Kết quả 95/95 chỉ áp dụng cho bộ kiểm thử E2 của phòng lab.
 
-Agent dùng mẫu câu từ các phép đo đã lưu. Nhận định của Agent về FLOSS hoặc capa ghi trạng thái công cụ và việc lưu đầu ra. Tên protector/.NET và thông tin DIE trong phần đánh giá được trích từ JSON công cụ đã lưu và ghi rõ là kết quả do DIE báo. Đánh giá nhãn mã độc cần bằng chứng độc lập.
+Ứng dụng tính tỷ lệ lớp 1 trung bình tại gốc của 200 cây. Trên đường đi của tệp trong mỗi cây, ứng dụng lấy chênh lệch tỷ lệ lớp 1 giữa nút con và nút cha, rồi cộng theo nhóm đặc trưng và chia cho số cây. Giao diện hiển thị tối đa ba nhóm có thay đổi tuyệt đối lớn nhất. Trường `agent_report.rf_explanation` lưu đủ các nhóm. Tổng điểm gốc và mọi thay đổi phải khớp điểm RF trong sai số tuyệt đối 1e-12. Nếu không khớp, giao diện giữ nguyên dự đoán và bỏ phần phân rã.
+
+Phân rã này mô tả đường đi của riêng tệp đang xem. Các đặc trưng có thể tương quan với nhau hoặc phản ánh công cụ biên dịch. Mức đóng góp chưa chứng minh nguyên nhân hay hành vi độc hại.
+
+### Vai trò của mô hình và ứng dụng
+
+Qwen chọn công cụ và mã bằng chứng trong danh mục giới hạn. Khi có DiE, Agent cần thử DiE trước khi kết thúc. Nếu có dấu hiệu đóng gói và còn công cụ khác, Agent cần thử thêm một công cụ. Kết quả lỗi hoặc chưa xác định được giữ nguyên. Bước kết thúc yêu cầu mọi mục bắt buộc, gồm RF và kết quả công cụ thành công.
+
+AgentRF tổng hợp tiếng Việt từ các phép đo đã lưu. Sau vòng Agent, ứng dụng đối chiếu kết quả capa gắn với đúng SHA-256, thống kê các nhóm chuỗi FLOSS đọc được và so sánh với kết quả RF, DiE và PE. Phần diễn giải do ứng dụng tạo được tách khỏi danh sách nhận định gốc của mô hình. Các gợi ý MITRE ATT&CK mô tả khả năng tĩnh. Giới hạn này vẫn áp dụng cả khi vòng Agent hoàn tất.
 
 ## Báo cáo và truy nguyên
 
 Trong chế độ **Agent + công cụ**, tab **IOC / ATT&CK / YARA** hiển thị SHA-256, IOC ứng viên kèm nguồn trích, các giả thuyết MITRE ATT&CK có dấu hiệu tĩnh hỗ trợ và bản nháp luật. Nếu khâu chuẩn bị Ollama gặp lỗi sau khi trích xuất, tab vẫn hiện bằng chứng đã lưu và trạng thái Agent chưa chọn bản tóm tắt. Giả thuyết diễn giải các chuỗi và import đo được trong EXE. Hành vi xảy ra khi chạy cần bằng chứng động riêng.
 
-Sau vòng gọi công cụ, app tổng hợp thêm gợi ý ATT&CK từ JSON tĩnh của capa khi SHA-256 trong JSON khớp mẫu. Mỗi mục ghi mã kỹ thuật, tên luật đã khớp, số lần khớp và mã quan sát capa. Gợi ý và trạng thái cảnh báo được lưu ở `threat_evidence.capa` và hiển thị trong tab. Báo cáo lưu phạm vi tĩnh và giới hạn khi công cụ có cảnh báo hoặc kết quả chỉ đọc được một phần. [Định dạng kết quả capa 9.4.0](https://github.com/mandiant/capa/blob/v9.4.0/capa/render/result_document.py)
+Sau vòng gọi công cụ, ứng dụng tổng hợp thêm gợi ý ATT&CK từ JSON tĩnh của capa 9.4.0 hoặc 10.0.0 khi SHA-256 trong JSON khớp mẫu. Mỗi mục ghi mã kỹ thuật, tên luật đã khớp, số lần khớp và mã quan sát capa. Gợi ý và trạng thái cảnh báo được lưu ở `threat_evidence.capa` và hiển thị trong tab. Báo cáo lưu phạm vi tĩnh và giới hạn khi công cụ có cảnh báo hoặc kết quả chỉ đọc được một phần. [Định dạng kết quả capa 9.4.0](https://github.com/mandiant/capa/blob/v9.4.0/capa/render/result_document.py)
 
 Agent nhận bản tóm tắt gồm số IOC ứng viên, mã ATT&CK và phạm vi luật. Báo cáo ghi Agent đã chọn mục bằng chứng hay chưa. Phần IOC đầy đủ và luật lưu cục bộ. `yara_draft.yar` có luật SHA-256 cho đúng mẫu, kèm luật dựa trên tổ hợp dấu hiệu tĩnh nếu đạt điều kiện. Gói này chỉ xuất bản nháp. Trước khi đưa luật vào sử dụng, kiểm luật với dữ liệu đối chứng và xem lại các trường hợp báo nhầm.
 
@@ -56,4 +66,4 @@ Desktop result v2 có assessment và agent_policy; model RF, direct prediction v
 
 File grounded_actions.jsonl lưu từng request, lựa chọn fact ID, kết quả kiểm cấu trúc và phản hồi provider gốc có giới hạn, kể cả lượt bị bác. Phản hồi gốc được mã hóa base64 để giữ bytes; các phát hiện hiển thị không được gọi là nguyên văn câu trả lời tự do của SLM. File này được export cùng report/trace. Báo cáo v1 cũ vẫn là raw claims cần người duyệt, không được đổi nhãn thành đã kiểm chứng.
 
-GUI/service/backend/assessment nằm ngoài src/agent_rf. RF/schema56/threshold/vocabulary, release, data split và kết quả E2 đã dùng giữ nguyên. Bản sửa không huấn luyện lại RF và không chứng minh hiệu quả phát hiện ngoài lab. Kiểm phần mềm trên host chỉ dùng PE dựng vô hại, artifact tổng hợp và HTTP/analyzer giả; kết quả chạy bản mới trong guest được ghi riêng khi người dùng cung cấp.
+Bản v2.0 chỉ cập nhật lớp ứng dụng. Mô hình, 56 đặc trưng, ngưỡng, danh sách hàm nhập, phân chia dữ liệu và kết quả E2 được giữ nguyên. Bản cập nhật không huấn luyện lại RF. Kiểm thử chức năng của giao diện và báo cáo chưa đo độ chính xác trên mã độc ngoài bộ dữ liệu môn học.

@@ -186,7 +186,8 @@ def build_assessment(prediction: dict | None, observations: list[dict], *, known
         if tool == "test_yara" and isinstance(result.get("summary"), dict) and _count(result["summary"].get("matched_rules")):
             findings.append(f"YARA báo {result['summary']['matched_rules']} luật khớp trong bộ luật đã cấu hình.")
         elif tool in ("extract_strings", "inspect_capabilities"):
-            findings.append(f"{tool} chạy thành công; chỉ xác nhận việc chạy và lưu đầu ra, chưa có tóm tắt ngữ nghĩa có cấu trúc.")
+            name = "FLOSS" if tool == "extract_strings" else "capa"
+            findings.append(f"{name} đã chạy. Xem phần Nhận định Agent để đối chiếu dữ liệu đọc được và giới hạn phân tích.")
     limitations = list(_LIMITATIONS)
     if known_role == "unregistered":
         limitations.append("Mẫu nằm ngoài nhóm dữ liệu đã đăng ký; nhãn thực tế và độ chính xác RF trên mẫu này chưa được kiểm chứng. Đây không phải phép phát hiện OOD thống kê.")

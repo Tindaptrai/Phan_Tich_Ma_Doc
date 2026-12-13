@@ -221,7 +221,7 @@ class DesktopApp:
         self.selected_path = None
         self._live_events = []
 
-        root.title("AgentRF v1.9 · Phân tích EXE")
+        root.title("AgentRF v2.0 · Phân tích EXE")
         root.geometry("1040x700")
         root.minsize(900, 620)
         root.configure(background=BACKGROUND)
@@ -367,17 +367,7 @@ class DesktopApp:
         self.root.bind("<MouseWheel>", self._scroll_overview, add="+")
         self._build_features()
         self.tools_text = self._text_tab("Công cụ", "Chưa có quan sát công cụ.")
-        claims = ttk.Frame(self.notebook, padding=(14, 12))
-        claims.columnconfigure(0, weight=1)
-        claims.rowconfigure(1, weight=1)
-        self.notebook.add(claims, text="Nhận định Agent")
-        self.claims_notice = ttk.Label(
-            claims, text="MÔ HÌNH CHỌN PHÁT HIỆN TỪ BẰNG CHỨNG\n"
-            "Nội dung được dựng từ phép đo đã lưu; nhãn độc hại thực tế chưa được xác lập.",
-            foreground="#805012", wraplength=820, justify="left")
-        self.claims_notice.grid(row=0, sticky="ew", pady=(0, 10))
-        self.claims_text = self._text_area(claims, row=1)
-        self._set_text(self.claims_text, "Chưa có nhận định Agent.")
+        self._build_claims_tab()
         self.assessment_text = self._text_tab("Đánh giá bằng chứng", "Chưa có đánh giá bằng chứng. Nhãn độc hại thực tế chưa được xác lập.")
         self._build_threat_tab()
         self.events_text = self._text_tab("Sự kiện / Trace", "Chưa có sự kiện.")
@@ -495,6 +485,119 @@ class DesktopApp:
         self._set_text(text, initial)
         return text
 
+    def _build_claims_tab(self):
+        tab = self.claims_tab = ttk.Frame(self.notebook, padding=(14, 6, 14, 10))
+        tab.columnconfigure(0, weight=1)
+        tab.rowconfigure(1, weight=1)
+        self.notebook.add(tab, text="Nhận định Agent")
+        header = ttk.Frame(tab)
+        header.grid(row=0, sticky="ew", pady=(0, 6))
+        header.columnconfigure(0, weight=1)
+        self.claims_notice = ttk.Label(header, wraplength=820, justify="left")
+        self.claims_notice.grid(row=0, column=0, sticky="ew")
+        self.claims_toggle = ttk.Button(header, command=self._toggle_claims)
+        self.claims_toggle.grid(row=0, column=1, sticky="e", padx=(8, 0))
+        text = self.claims_text = self._text_area(tab, row=1)
+        text.configure(padx=14)
+        text.tag_configure("headline", font=("Segoe UI Semibold", 14), spacing3=4)
+        text.tag_configure("summary", font=("Segoe UI", 11), spacing2=2, spacing3=6)
+        text.tag_configure("source", font=("Segoe UI", 10), foreground=MUTED)
+        text.tag_configure("attention", font=("Segoe UI Semibold", 10), foreground="#805012", spacing1=5)
+        text.tag_configure("section", font=("Segoe UI Semibold", 11), foreground=ACCENT,
+                           spacing1=12, spacing3=4)
+        text.tag_configure("finding", font=("Segoe UI", 10), lmargin2=16, spacing2=2, spacing3=5)
+        text.tag_configure("reference", font=("Consolas", 9), foreground="#41678a")
+        self._clear_claims()
+
+    def _clear_claims(self):
+        self._raw_claims = False
+        self.claims_toggle.grid_remove()
+        self.claims_notice.configure(text="Chọn chế độ Agent + công cụ để xem nhận định.", foreground=MUTED)
+        self._set_text(self.claims_text, "Chưa có nhận định Agent.")
+
+    def _toggle_claims(self):
+        if self.result is not None:
+            self._raw_claims = not self._raw_claims
+            self._render_claims()
+
+    def _render_claims(self):
+        result = self.result
+        grounded = result["schema"] == "agent_rf_desktop_result_v2"
+        agent = result.get("mode") == "agent"
+        claims = result.get("claims") or []
+        report = result.get("agent_report")
+        if (agent and grounded and isinstance(report, dict)
+                and report.get("schema") == "agentrf_agent_report_v2"
+                and report.get("status") in ("complete", "partial", "unavailable")
+                and isinstance(report.get("headline"), str) and report["headline"].strip()):
+            self.claims_toggle.grid()
+            if self._raw_claims:
+                self.claims_toggle.configure(text="Xem nhận định")
+                self.claims_notice.configure(text="JSON gốc · Các nhận định và mã bằng chứng đã lưu.",
+                                             foreground=MUTED)
+                self._set_text(self.claims_text, _json(claims))
+            else:
+                self.claims_toggle.configure(text="Xem JSON gốc")
+                self._render_narrative(report)
+            self.claims_text.yview_moveto(0)
+            return
+
+        # Legacy results only contain the claims array. Never infer a new conclusion from it.
+        self.claims_toggle.grid_remove()
+        if grounded:
+            notice = ("MÔ HÌNH CHỌN PHÁT HIỆN TỪ BẰNG CHỨNG\n"
+                      "Nội dung được dựng từ phép đo đã lưu. Nhãn độc hại thực tế chưa được xác lập.")
+        else:
+            notice = ("RAW SLM CLAIMS · Manual review required\n"
+                      "Legacy v1 lưu nhận định nguyên bản. Mã bằng chứng không xác minh ý nghĩa.")
+        self.claims_notice.configure(text=notice, foreground="#805012")
+        no_claims = ("Agent không trả về phát hiện grounded hợp lệ." if grounded
+                     else "Agent không trả về nhận định.")
+        if not agent:
+            no_claims = "RF nhanh không gọi SLM. Không có nhận định Agent."
+        elif not claims and result.get("errors"):
+            error = result["errors"][-1]
+            no_claims += (f"\n\nBước {_value(error.get('stage'))} · {_value(error.get('status'))}\n"
+                          + _value(error.get("message")))
+        self._set_text(self.claims_text, _json(claims) if claims else no_claims)
+
+    def _render_narrative(self, report):
+        workflow = (self.result.get("agent_policy") or {}).get("core_workflow_status")
+        assessment = (self.result.get("assessment") or {}).get("status")
+        complete = report["status"] == "complete" and workflow == "completed"
+        notice = (f"Vòng Agent · {_status(workflow, include_code=False)}"
+                  f"      |      Đánh giá · {_status(assessment, include_code=False)}")
+        self.claims_notice.configure(text=notice, foreground=INK if complete else "#805012")
+        text = self.claims_text
+        text.tag_configure("headline", foreground=INK if complete else "#805012")
+        text.configure(state="normal")
+        try:
+            text.delete("1.0", "end")
+            text.insert("end", report["headline"] + "\n", "headline")
+            for field, tag in (("summary", "summary"), ("provenance", "source")):
+                if isinstance(report.get(field), str) and report[field]:
+                    text.insert("end", report[field] + "\n", tag)
+            if not complete and self.result.get("errors"):
+                text.insert("end", "Xem lỗi của lượt phân tích trong tab Sự kiện / Trace.\n", "attention")
+            sections = report.get("sections")
+            if not isinstance(sections, list):
+                return
+            for section in sections:
+                if (not isinstance(section, dict) or not isinstance(section.get("title"), str)
+                        or not isinstance(section.get("lines"), list)):
+                    continue
+                text.insert("end", section["title"] + "\n", "section")
+                for line in section["lines"]:
+                    if not isinstance(line, dict) or not isinstance(line.get("text"), str):
+                        continue
+                    text.insert("end", "•  " + line["text"], "finding")
+                    refs = line.get("refs")
+                    if isinstance(refs, list) and refs and all(isinstance(ref, str) for ref in refs):
+                        text.insert("end", "  [" + " · ".join(refs) + "]", ("finding", "reference"))
+                    text.insert("end", "\n", "finding")
+        finally:
+            text.configure(state="disabled")
+
     def _build_threat_tab(self):
         self.threat_tab = ttk.Frame(self.notebook, padding=(12, 6))
         self.threat_tab.columnconfigure(0, weight=1)
@@ -603,9 +706,7 @@ class DesktopApp:
         self.features_tree.delete(*self.features_tree.get_children())
         self._set_text(self.facts_text, "Đang thu thập phép đo…" if running else "Chưa có phép đo PE.")
         self._set_text(self.tools_text, "Đang chờ quan sát công cụ…" if running else "Chưa có quan sát công cụ.")
-        self._set_text(self.claims_text, "Chưa có nhận định Agent.")
-        self.claims_notice.configure(text="MÔ HÌNH CHỌN PHÁT HIỆN TỪ BẰNG CHỨNG\n"
-                                     "Nội dung được dựng từ phép đo đã lưu; nhãn độc hại thực tế chưa được xác lập.")
+        self._clear_claims()
         self._set_text(self.assessment_text, "Chưa có đánh giá bằng chứng. Nhãn độc hại thực tế chưa được xác lập.")
         if running:
             self._render_threat_tab(empty_notice="Đang phân tích… Kết quả tĩnh sẽ hiển thị sau lượt chạy.")
@@ -770,12 +871,8 @@ class DesktopApp:
                                + "\n\nGIỚI HẠN\n" + "\n".join("• " + _value(item) for item in assessment.get("limitations", []))
                                + "\n\nCHI TIẾT PHÉP ĐO\n" + _json(assessment)
                                + "\n\nNGUỒN / PROVENANCE\n" + _json(policy))
-            self.claims_notice.configure(text="MÔ HÌNH CHỌN PHÁT HIỆN TỪ BẰNG CHỨNG\n"
-                                         "Nội dung được dựng từ phép đo đã lưu; nhãn độc hại thực tế chưa được xác lập.")
             self._set_text(self.assessment_text, assessment_text)
         else:
-            self.claims_notice.configure(text="RAW SLM CLAIMS · Manual review required\n"
-                                         "Legacy v1: nhận định nguyên bản; cấu trúc/evidence ID không xác minh ý nghĩa.")
             self._set_text(self.assessment_text, "LEGACY V1 · Manual review required\n"
                            "Báo cáo này lưu nhận định SLM nguyên bản; không có đánh giá grounded v2.\n"
                            "Class/score không xác lập nhãn độc hại thực tế.")
@@ -792,15 +889,8 @@ class DesktopApp:
         if not observations:
             tool_text.append("Chưa có quan sát công cụ.")
         self._set_text(self.tools_text, "\n\n".join(tool_text))
-        claims = result.get("claims") or []
-        no_claims = "RF nhanh không gọi SLM; không có nhận định Agent." if mode == "rf" else (
-            "Agent không trả về phát hiện grounded hợp lệ." if grounded else "Agent không trả về nhận định.")
-        errors = result.get("errors") or []
-        if mode == "agent" and not claims and errors:
-            error = errors[-1]
-            no_claims += (f"\n\nBước {_value(error.get('stage'))} · {_value(error.get('status'))}\n"
-                          + _value(error.get("message")))
-        self._set_text(self.claims_text, _json(claims) if claims else no_claims)
+        self._raw_claims = False
+        self._render_claims()
         events = result.get("events") or []
         event_heading = "SỰ KIỆN ỨNG DỤNG · RF mode; không phải ReAct trace" if mode == "rf" else "SỰ KIỆN / TRACE NGUYÊN BẢN"
         self._set_text(self.events_text, event_heading + "\n\n" + ("\n\n".join(_json(event) for event in events) if events else "Không có sự kiện được báo cáo."))

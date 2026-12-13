@@ -25,6 +25,8 @@ from agent_rf.agent import analyze_sample
 from agent_rf.features import MAX_FILE_BYTES, extract_features
 from agent_rf.import_candidate import predict_import_candidate
 
+from .agent_report import build_agent_report, report_markdown, unavailable_report
+from .rf_explanation import explain_prediction
 from .assessment import build_assessment
 from .capa_evidence import summarize_capa
 from .grounded_backend import GroundedOllamaBackend
@@ -323,7 +325,10 @@ def _markdown(result: dict) -> str:
     lines = ["# AgentRF desktop report", "", f"- Run: {result['run_id']}", f"- Mode: {result['mode']}",
              f"- Status: {result['status']}", f"- Original name (local only): {safe(result['input']['original_name'])}",
              f"- SHA-256: {result['input']['sha256'] or 'unavailable'}", f"- Bytes: {result['input']['size']}",
-             f"- Known dataset role: {result['input']['known_role']}", "", "## RF model facts", ""]
+             f"- Known dataset role: {result['input']['known_role']}", ""]
+    if result.get("agent_report"):
+        lines.append(report_markdown(result["agent_report"]))
+    lines += ["## RF model facts", ""]
     prediction = result["prediction"]
     if prediction is None:
         lines.append("No RF prediction is available. This is not a class-0 decision.")
@@ -455,6 +460,7 @@ def analyze_file(path: Path, settings: AppSettings, *, mode: str = "rf", progres
     private_paths = []
     core = None
     backend = None
+    explanation = None
     try:
         if release_error is not None:
             raise release_error
@@ -482,6 +488,11 @@ def analyze_file(path: Path, settings: AppSettings, *, mode: str = "rf", progres
                                        "result": {"status": "ok", "prediction": prediction}, "evidence_ids": ["o2"]})
         result["status"] = "completed"
         if mode == "agent":
+            try:
+                explanation = explain_prediction(bundle, snapshot, measured, prediction)
+            except Exception as error:
+                # An unavailable explanation cannot change the fixed class, score or Agent actions.
+                event("rf_explanation", f"Không thể kiểm chứng phân rã điểm RF ({type(error).__name__}).")
             stage = "static_evidence"
             event(stage, "Collecting IOC candidates, ATT&CK hypotheses and YARA drafts from the verified snapshot")
             threat = analyze_static_evidence(snapshot, expected_sha256=digest)
@@ -599,6 +610,13 @@ def analyze_file(path: Path, settings: AppSettings, *, mode: str = "rf", progres
         result["status"] = "needs_review"
     event("assessment", "Evidence assessment: " + result["assessment"]["status"]
           + "; actual malware label not established; core workflow: " + result["agent_policy"]["core_workflow_status"])
+    if mode == "agent":
+        try:
+            result["agent_report"] = build_agent_report(result, explanation)
+        except Exception as error:
+            failure("agent_report", f"Không thể tổng hợp nhận định ({type(error).__name__}).")
+            result["agent_report"] = unavailable_report("Không thể tổng hợp bằng chứng. Các bản ghi gốc vẫn được giữ.")
+        event("agent_report", result["agent_report"]["headline"])
     event("finished", f"Analysis finished: {result['status']}")
     result["elapsed_seconds"] = round(monotonic() - started, 6)
     for key in ("app_json", "app_md", "app_events"):

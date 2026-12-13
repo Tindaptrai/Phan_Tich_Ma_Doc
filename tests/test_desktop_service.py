@@ -48,9 +48,15 @@ def freeze(inputs, *, config=None):
 
 def assert_reports(result):
     assert result["schema"] == "agent_rf_desktop_result_v2"
-    assert set(result) == {"schema", "run_id", "status", "mode", "run_dir", "report_dir", "elapsed_seconds",
+    expected = {"schema", "run_id", "status", "mode", "run_dir", "report_dir", "elapsed_seconds",
                            "input", "prediction", "features", "observations", "claims", "errors", "events",
                            "release", "report_files", "assessment", "agent_policy", "threat_evidence"}
+    if result["mode"] == "agent":
+        expected.add("agent_report")
+        report = result["agent_report"]
+        assert report["schema"] == "agentrf_agent_report_v2"
+        assert report["headline"] in Path(result["report_files"]["app_md"]).read_text(encoding="utf-8")
+    assert set(result) == expected
     assert isinstance(result["elapsed_seconds"], float)
     assert Path(result["report_dir"]).is_relative_to(Path(result["run_dir"]))
     for key in ("app_json", "app_md"):
@@ -247,6 +253,8 @@ def test_agent_preparation_failure_keeps_direct_rf_without_invented_trace(inputs
     assert_reports(result)
     assert result["status"] == "needs_review" and result["prediction"]["binary_prediction"] == 1
     assert result["errors"][0]["stage"] == "prepare_agent"
+    assert result["agent_report"]["status"] == "partial"
+    assert "Ollama" in result["agent_report"]["provenance"]
     assert "agent_trace" not in result["report_files"]
     assert result["threat_evidence"]["agent_review"] == "not_selected"
     assert Path(result["report_files"]["yara_draft"]).is_file()
@@ -376,6 +384,8 @@ def test_real_core_agent_with_fake_http_and_analyzer_keeps_raw_reports(inputs, t
     assert not list(exported.rglob("*.exe")) and not list(exported.rglob("*.joblib"))
     threat = result["threat_evidence"]
     if failure == "after_integrity":
+        assert result["agent_report"]["status"] == "unavailable"
+        assert result["agent_report"]["rf_explanation"] is None
         assert threat["status"] == "unavailable" and threat["agent_review"] == "not_selected"
         assert "yara_draft" not in result["report_files"] and not list(exported.rglob("*.yar"))
     else:
@@ -387,6 +397,9 @@ def test_real_core_agent_with_fake_http_and_analyzer_keeps_raw_reports(inputs, t
         assert yara.read_text(encoding="utf-8") == threat["yara"]["source"]
     if failure in {None, "protected", "after_report"}:
         assert raw["status"] == "completed"
+        assert result["agent_report"]["status"] == "complete"
+        assert result["agent_report"]["rf_explanation"]["reconstructed_score"] == pytest.approx(
+            result["prediction"]["rf_score"])
         assert result["assessment"]["grounding_valid"] is True
         assert result["claims"]
     if failure in {"after_integrity", "assessment"}:

@@ -1,11 +1,11 @@
-"""Summarize static ATT&CK tags from the retained capa 9.4.0 result document."""
+"""Summarize static ATT&CK tags from the retained capa 9.4.0 and 10.0.0 result documents."""
 
 import json
 import re
 from itertools import islice
 
 
-_CAPA_VERSION = "9.4.0"
+_CAPA_VERSIONS = ("9.4.0", "10.0.0")
 _MAX_RETAINED_BYTES = 1024 * 1024
 _MAX_LABEL = 160
 _MAX_TECHNIQUES = 64
@@ -168,10 +168,10 @@ def summarize_capa(observations: list[dict], *, expected_sha256: str) -> dict | 
         return summary
 
     metadata = document["meta"]
-    if metadata.get("version") != _CAPA_VERSION:
-        limitations.append("The capa result version is unsupported. This parser uses the capa 9.4.0 schema.")
+    if metadata.get("version") not in _CAPA_VERSIONS:
+        limitations.append("The capa result version is unsupported. Expected capa 9.4.0 or 10.0.0.")
         return summary
-    summary["version"] = _CAPA_VERSION
+    summary["version"] = metadata["version"]
     if metadata.get("flavor") != "static":
         limitations.append("The capa result does not identify static analysis.")
         return summary

@@ -3,6 +3,7 @@
 import copy
 import importlib
 import importlib.util
+import json
 import sys
 import threading
 import time
@@ -278,6 +279,72 @@ def test_v2_renders_evidence_findings_and_review_separate_from_completed_workflo
     assert "legacy" in app.assessment_text.get("1.0", "end").lower()
 
 
+def test_v2_narrative_keeps_claims_available_for_audit_and_resets_between_runs(gui, root, result):
+    result.update(schema="agent_rf_desktop_result_v2", errors=[],
+                  agent_policy={"core_workflow_status": "completed"},
+                  assessment={"status": "review_required", "grounding_valid": True},
+                  agent_report={
+                      "schema": "agentrf_agent_report_v2", "status": "complete",
+                      "headline": "Chưa xác định được mức độ độc hại",
+                      "summary": "Mô hình dự đoán Class 0. Cần kiểm tra thêm.",
+                      "provenance": "Qwen chọn bằng chứng. AgentRF tổng hợp kết quả.",
+                      "sections": [{"title": "Cấu trúc tệp", "lines": [
+                          {"text": "Tệp có hai vùng dữ liệu.", "refs": ["o1:so_section"]},
+                          {"text": "Kết quả cần đối chiếu.", "refs": ["o2", "o3:packing"]}]},
+                                   {"title": "Giới hạn", "lines": [
+                                       {"text": "Chỉ phân tích tĩnh.", "refs": []}]}]})
+    original = copy.deepcopy(result)
+    app = make_app(gui, root)
+    app.render_result(result)
+    header = app.claims_notice.cget("text")
+    assert "Vòng Agent · Hoàn tất" in header and "Đánh giá · Cần xem xét" in header
+    pane = app.claims_text
+    body = pane.get("1.0", "end")
+    assert body.startswith("Chưa xác định được mức độ độc hại\nMô hình dự đoán Class 0.")
+    assert "Qwen chọn bằng chứng." in body and "An unverified synthetic claim" not in body
+    assert "Tệp có hai vùng dữ liệu.  [o1:so_section]" in body
+    assert "[o2 · o3:packing]" in body and "Giới hạn" in body and "[]" not in body
+    assert all(pane.tag_ranges(tag) for tag in ("headline", "summary", "source", "section", "finding", "reference"))
+    assert pane.cget("state") == "disabled" and app.claims_toggle.winfo_manager() == "grid"
+    app.claims_toggle.invoke()
+    assert json.loads(pane.get("1.0", "end")) == original["claims"]
+    assert pane.cget("state") == "disabled" and not pane.tag_ranges("headline")
+    app.claims_toggle.invoke()
+    assert body == pane.get("1.0", "end") and original == result
+    app.claims_toggle.invoke()
+    app.render_result(result)
+    assert body == pane.get("1.0", "end")
+    app.render_result({**result, "mode": "rf", "claims": []})
+    assert not app.claims_toggle.winfo_manager() and "RF nhanh" in pane.get("1.0", "end")
+    app.render_result(result)
+    app._clear_result()
+    assert not app.claims_toggle.winfo_manager() and "Chưa có nhận định" in pane.get("1.0", "end")
+
+
+@pytest.mark.parametrize("status, workflow, label", [
+    ("partial", "needs_review", "Cần xem xét"), ("unavailable", "not_run", "Chưa chạy")])
+def test_incomplete_agent_shows_automatic_report_separately_from_empty_claims(gui, root, result, status, workflow, label):
+    result.update(schema="agent_rf_desktop_result_v2", claims=[],
+                  agent_policy={"core_workflow_status": workflow},
+                  assessment={"status": "review_required", "grounding_valid": False},
+                  agent_report={"schema": "agentrf_agent_report_v2", "status": status,
+                                "headline": "Chưa đủ dữ liệu để kết luận",
+                                "summary": "Chỉ có điểm RF.",
+                                "provenance": "Tổng hợp tự động từ dữ liệu đã lưu.", "sections": []})
+    app = make_app(gui, root)
+    app.render_result(result)
+    assert f"Vòng Agent · {label}" in app.claims_notice.cget("text")
+    assert "Tổng hợp tự động" in app.claims_text.get("1.0", "end")
+    assert "Sự kiện / Trace" in app.claims_text.get("1.0", "end")
+    assert "Qwen" not in app.claims_text.get("1.0", "end")
+    app.claims_toggle.invoke()
+    assert json.loads(app.claims_text.get("1.0", "end")) == []
+    result["agent_report"]["schema"] = "unknown_version"
+    app.render_result(result)
+    assert not app.claims_toggle.winfo_manager()
+    assert "Synthetic review needed" in app.claims_text.get("1.0", "end")
+
+
 @pytest.mark.parametrize("write_draft", [True, False], ids=["saved-draft", "missing-draft"])
 def test_renders_dedicated_static_threat_tab_and_yara_preview(gui, root, result, write_draft):
     indicator = {"id": "ioc1", "kind": "domain", "value": "fixture.example", "source": "ascii", "offset": 128}
@@ -336,7 +403,7 @@ def test_renders_dedicated_static_threat_tab_and_yara_preview(gui, root, result,
     assert "Agent đã chọn" in app.threat_notice.cget("text")
     assert "IOC / ATT&CK / YARA" in primary and "fixture.example" not in primary and "hidden_fixture_source" not in primary
     assert "Nhãn độc hại thực tế: Chưa xác định" in primary
-    assert root.title().startswith("AgentRF v1.9")
+    assert root.title().startswith("AgentRF v2.0")
 
 
 def test_unavailable_threat_evidence_explains_limited_coverage(gui, root, result):
@@ -630,6 +697,29 @@ def test_small_overview_scrolls_to_release_binding(gui, root, result):
     assert viewport_top <= release_top
     assert release_bottom <= viewport_top + canvas.winfo_height()
     assert "candidate_not_frozen" in app.release_var.get()
+
+
+def test_narrative_and_audit_control_fit_at_minimum_window_size(gui, root, result):
+    app = make_app(gui, root)
+    root.attributes("-alpha", 0.0)
+    root.geometry("900x620")
+    root.deiconify()
+    app.notebook.select(app.claims_tab)
+    result.update(schema="agent_rf_desktop_result_v2", claims=[], errors=[],
+                  agent_policy={"core_workflow_status": "needs_review"},
+                  assessment={"status": "limited_static_evidence", "grounding_valid": False},
+                  agent_report={"schema": "agentrf_agent_report_v2", "status": "partial",
+                                "headline": "Cần kiểm tra thêm", "summary": "Chỉ có kết quả từ RF.",
+                                "provenance": "Tổng hợp tự động.", "sections": []})
+    app.render_result(result)
+    for _ in range(2):
+        root.update()
+        button = app.claims_toggle
+        assert button.winfo_viewable() and button.winfo_width() >= button.winfo_reqwidth()
+        assert app.claims_notice.winfo_rootx() + app.claims_notice.winfo_width() <= button.winfo_rootx()
+        assert button.winfo_rootx() + button.winfo_width() <= app.claims_tab.winfo_rootx() + app.claims_tab.winfo_width()
+        assert app.claims_text.dlineinfo("1.0") is not None
+        button.invoke()
 
 
 def test_threat_tab_panes_and_all_tab_labels_fit_at_minimum_window_size(gui, root):

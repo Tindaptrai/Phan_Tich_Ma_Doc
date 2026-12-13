@@ -101,6 +101,8 @@ def test_static_review_sends_only_program_generated_summary(local_chat, tmp_path
     assert fact["evidence_ids"] == []
     assert "2 ứng viên IOC" in fact["text"]
     assert "1 dấu vân tay SHA-256" in fact["text"]
+    assert "1 URL, 0 IPv4, 1 khóa Registry" in fact["text"]
+    assert "2 luật YARA dự thảo" in fact["text"]
     assert all(term in fact["text"] for term in ("T1547.001", "T1059.003", "exact_sample", "static_pattern"))
 
 
@@ -145,6 +147,8 @@ def test_static_review_counts_towards_existing_six_fact_limit(local_chat, tmp_pa
     ids = payload["format"]["properties"]["fact_ids"]
     context = json.loads(payload["messages"][1]["content"])
     assert ids["maxItems"] == 6
+    assert ids["minItems"] == 6
+    assert payload["format"]["properties"]["intent"]["enum"] == ["report_findings"]
     # Reproduce the 3B model selecting the first six offered items. Required
     # RF, tool and desktop facts must fit before any optional PE measurements.
     assert ids["items"]["enum"][:6] == mandatory
@@ -212,6 +216,9 @@ def test_protector_regression_renders_all_measurements_without_safety_denial(loc
     assert claims[0]["evidence_ids"] == ["o2"]
     assert "0.115" in claims[0]["text"] and "0" in claims[0]["text"]
     assert "packer=0" in claims[1]["text"] and "protector=1" in claims[1]["text"]
+    assert "nhóm đối chứng" in claims[0]["text"] and "chưa hiệu chuẩn" in claims[0]["text"]
+    assert "cũng xuất hiện ở phần mềm hợp lệ" in claims[1]["text"]
+    assert "FLOSS" in claims[2]["text"] and "chưa chứng minh" in claims[2]["text"]
     assert all(len(c["text"]) <= 320 for c in claims)
     text = " ".join(c["text"].casefold() for c in claims)
     assert not any(denial in text for denial in ("safe", "no malware", "no obfuscation", "an toàn", "sạch"))
@@ -220,6 +227,49 @@ def test_protector_regression_renders_all_measurements_without_safety_denial(loc
     audit = json.loads(value.audit_path.read_text(encoding="utf-8"))
     assert "selected_desktop_fact_ids" not in audit
     assert "desktop:static_review" not in json.dumps(audit["request"])
+
+
+def test_vietnamese_measurements_explain_only_selected_counts(local_chat, tmp_path):
+    value = backend(local_chat, tmp_path, ["inspect_packing"])
+    counts = {"so_section": 3.0, "so_import": 1, "so_export": 0, "api_anti": 2}
+    pe = {"id": "o1", "tool": "inspect_pe", "source": "baseline", "status": "ok",
+          "features": counts, "evidence_ids": [f"o1:{key}" for key in counts]}
+    rf = {**RF, "prediction": {"binary_prediction": 1, "rf_score": 0.85}}
+    packing = {**PACKING, "summary": {"packer_hits": 0, "protector_hits": 0, "unknown_hits": 1}}
+    enqueue(local_chat, fact_ids=["rf:o2", "packing:o3:packing", *[f"pe:o1:{key}" for key in counts]])
+
+    claims = value.next_action(SAMPLE, [pe, rf, packing])["arguments"]["claims"]
+
+    assert "nhóm mô phỏng mã độc" in claims[0]["text"] and "0.85" in claims[0]["text"]
+    assert "kết quả chưa đầy đủ" in claims[1]["text"] and "chưa loại trừ" in claims[1]["text"]
+    assert [item["evidence_ids"] for item in claims[2:]] == [[f"o1:{key}"] for key in counts]
+    for claim, fragment in zip(claims[2:], ("3 mục", "1 mục", "0 ký hiệu", "2 mục import"), strict=True):
+        assert fragment in claim["text"] and len(claim["text"]) <= 320
+    assert "chưa xác nhận" in claims[-1]["text"]
+    audit = json.loads(value.audit_path.read_text(encoding="utf-8"))
+    assert audit["rendered_findings"] == claims
+    assert audit["request"]["payload"]["format"]["properties"]["fact_ids"]["minItems"] == 2
+
+
+def test_unverified_capa_and_floss_details_stay_outside_model_and_claims(local_chat, tmp_path, static_review):
+    value = backend(local_chat, tmp_path, ["inspect_packing", "extract_strings", "inspect_capabilities"])
+    value.set_static_review(static_review)
+    raw = "private-provider-output T9999.999 C:/secret/file.exe"
+    fake = {"summary": {"matched_rule_count": 51, "technique_id": "T9999.999"},
+            "result": {"output": raw, "stderr": raw}, "filename": "secret.exe"}
+    capa = {**STRINGS, **fake, "id": "o5", "tool": "inspect_capabilities", "evidence_ids": ["o5"]}
+    enqueue(local_chat, fact_ids=["rf:o2", "packing:o3:packing", "extract_strings:o4",
+                                  "inspect_capabilities:o5", "desktop:static_review"])
+
+    claims = value.next_action(SAMPLE, [RF, PACKING, {**STRINGS, **fake}, capa])["arguments"]["claims"]
+
+    assert claims[-1]["evidence_ids"] == ["o5"]
+    assert "capa" in claims[-1]["text"] and "chưa xác nhận hành vi" in claims[-1]["text"]
+    assert "FLOSS" in claims[-2]["text"] and "được giữ cục bộ" in claims[-2]["text"]
+    assert value.static_review_acknowledged
+    sent = json.dumps([local_chat[2][0][1], claims])
+    assert all(token not in sent for token in ("T9999.999", "private-provider-output", "secret",
+                                                "matched_rule_count", static_review["sample_sha256"]))
 
 
 def test_free_text_provider_claims_are_rejected_and_retained(local_chat, tmp_path):
@@ -332,6 +382,8 @@ def test_analyzer_selection_discards_audited_finish_fields(local_chat, tmp_path,
     context = json.loads(local_chat[2][0][1]["messages"][1]["content"])
     assert context["available_tools"] == ["extract_strings", "finish"]
     assert context["attempted_tools"] == ["inspect_packing", "inspect_capabilities"]
+    assert "minItems" not in context["response_schema"]["properties"]["fact_ids"]
+    assert "inspect_evidence" in context["response_schema"]["properties"]["intent"]["enum"]
     assert audit["validation"] == {"status": "accepted"}
     assert audit["rendered_findings"] == []
     assert audit["selected_desktop_fact_ids"] == []

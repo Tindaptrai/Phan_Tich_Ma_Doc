@@ -8,9 +8,9 @@ from pathlib import Path
 
 
 REPO = Path(__file__).resolve().parents[1]
-PACKAGE = 'AgentRF_Desktop_v1_9.zip'
-LAUNCHER = 'CAP_NHAT_AGENT_RF_V1_9.txt'
-INSTALLER = 'AgentRF_v1_9_FLARE_VM.zip'
+PACKAGE = 'AgentRF_Desktop_v2_0.zip'
+LAUNCHER = 'CAP_NHAT_AGENT_RF_V2_0.txt'
+INSTALLER = 'AgentRF_v2_0_FLARE_VM.zip'
 PREPARE_ENDPOINT = 'http://127.0.0.1:11435'
 
 
@@ -108,8 +108,8 @@ __VERIFY__
     $ShortcutPath = $null
     if (-not $NoShortcut) {
         $Desktop = [Environment]::GetFolderPath('Desktop')
-        $ShortcutPath = Join-Path $Desktop 'AgentRF - Phan tich EXE v1.9.lnk'
-        if (Test-Path -LiteralPath $ShortcutPath) { $ShortcutPath = Join-Path $Desktop ('AgentRF - Phan tich EXE v1.9-' + [guid]::NewGuid().ToString('N').Substring(0,8) + '.lnk') }
+        $ShortcutPath = Join-Path $Desktop 'AgentRF - Phan tich EXE v2.0.lnk'
+        if (Test-Path -LiteralPath $ShortcutPath) { $ShortcutPath = Join-Path $Desktop ('AgentRF - Phan tich EXE v2.0-' + [guid]::NewGuid().ToString('N').Substring(0,8) + '.lnk') }
         $ShellPath = if ([Environment]::Is64BitProcess) { Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe' } else { Join-Path $env:WINDIR 'Sysnative\WindowsPowerShell\v1.0\powershell.exe' }
         $Wsh = New-Object -ComObject WScript.Shell
         $Link = $Wsh.CreateShortcut($ShortcutPath)
@@ -154,15 +154,18 @@ if errorlevel 1 (
 )
 exit /b 0
 '''.replace('__SCRIPT_SHA__', sha(script)).replace('\n', '\r\n').encode('ascii')
-    note = """AgentRF v1.9 cho FLARE VM đã có bộ v1.8
+    note = """AgentRF v2.0 cho FLARE VM đã có bộ v1.8 hoặc v1.9
 
 1. Đóng cửa sổ AgentRF cũ và giải nén toàn bộ gói vào một thư mục mới trong VM.
 2. Nhấp chuột phải vào CAI_DAT.cmd và chọn Run as administrator một lần.
-3. Từ lần sau mở shortcut AgentRF - Phan tich EXE v1.9 trên Desktop.
+3. Từ lần sau mở shortcut AgentRF - Phan tich EXE v2.0 trên Desktop.
 
 Ứng dụng tự kiểm tra phiên Ollama khi mở. Khi chọn Agent + công cụ, ứng dụng
 xác minh lại tiến trình, cổng và mô hình trước khi gửi yêu cầu. RF nhanh
-hoạt động độc lập. Nếu cần quay lại bản cũ, shortcut v1.8 vẫn được giữ.
+hoạt động độc lập. Nếu cần quay lại bản cũ, shortcut cũ vẫn được giữ.
+Trong chế độ Agent + công cụ, mở Nhận định Agent để đọc kết luận tiếng Việt.
+Chọn Xem JSON gốc để đối chiếu các phát hiện. Nút Xuất báo cáo lưu cả bản
+tiếng Việt trong desktop_report.md và dữ liệu trong desktop_report.json.
 Không cần kết nối Internet, chạy script khôi phục riêng hay huấn luyện lại RF.
 """
     with zipfile.ZipFile(destination, 'x', compression=zipfile.ZIP_DEFLATED) as outer:
@@ -190,7 +193,9 @@ def build(output_dir):
              'README.md': (REPO / 'docs/DESKTOP_APP.md').read_bytes()}
     for name in ('launch.py', 'agent_rf_desktop/__init__.py', 'agent_rf_desktop/service.py', 'agent_rf_desktop/gui.py',
                  'agent_rf_desktop/grounded_backend.py', 'agent_rf_desktop/assessment.py',
-                 'agent_rf_desktop/threat_evidence.py', 'agent_rf_desktop/capa_evidence.py'):
+                 'agent_rf_desktop/threat_evidence.py', 'agent_rf_desktop/capa_evidence.py',
+                 'agent_rf_desktop/evidence_v2.py', 'agent_rf_desktop/agent_report.py',
+                 'agent_rf_desktop/rf_explanation.py'):
         raw = (REPO / 'desktop_app' / name).read_bytes()
         if name == "launch.py":
             assert raw.count(b"__PACKAGED_HELPER_PIN__") == 1
