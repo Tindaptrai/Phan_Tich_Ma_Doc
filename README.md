@@ -22,26 +22,50 @@ Khi phân tích một tệp .NET ngoài bộ E2, RF dự đoán lớp 0 với đ
 - [Báo cáo có bằng chứng](Thuc_nghiem_AgentRF/01_Agent_v1.8/desktop_report.json), [nhật ký hành động](Thuc_nghiem_AgentRF/01_Agent_v1.8/core/agent_trace.jsonl) và [bản nháp luật YARA](Thuc_nghiem_AgentRF/01_Agent_v1.8/yara_draft.yar). Luật này nhận diện đúng tệp theo SHA-256.
 - [Các lần đối chiếu](Thuc_nghiem_AgentRF/03_Doi_chieu) và [13 ca kiểm thử giả lập](Thuc_nghiem_AgentRF/04_Kiem_thu_gia_lap) được lưu riêng. Các ca giả lập kiểm tra cách phần mềm xử lý lỗi.
 
-## Demo
+## Cài trên máy giảng viên
 
-Trên Windows, mở PowerShell tại thư mục gốc của kho mã. Các lệnh sau dùng Python 3.12 và tạo dữ liệu tổng hợp cục bộ.
-
-```powershell
-py -3.12 -m venv .venv
-$Python = '.\.venv\Scripts\python.exe'
-& $Python -m pip install -r requirements.lock
-& $Python -m pip install -e . --no-deps
-& $Python -m agent_rf demo --output runs/demo
-```
-
-Mở `runs/demo` để xem kết quả. Mỗi lần chạy tiếp theo cần một thư mục đầu ra mới. Demo dùng bộ điều phối theo kịch bản và dữ liệu tổng hợp, cho phép kiểm tra luồng xử lý mà không cần Ollama hoặc mẫu mã độc.
+Dùng **Windows x64, Python 3.12 x64 có Tk và Python Launcher**. Nên chuẩn bị trên máy ảo sạch có kết nối mạng, sau đó ngắt mạng trước khi đưa mẫu vào. Chạy PowerShell từ thư mục muốn lưu dự án.
 
 ```powershell
-& $Python -m agent_rf --help
-& $Python -m pytest -q
+git clone https://github.com/Tindaptrai/Phan_Tich_Ma_Doc.git
+cd Phan_Tich_Ma_Doc
 ```
 
-Bản Desktop trong FLARE VM cần cấu hình cục bộ, mô hình RF đã huấn luyện và các công cụ tương ứng. Chế độ Agent dùng Qwen2.5 3B qua Ollama CPU. Kho công khai chỉ cung cấp mã nguồn, cấu hình mẫu và minh chứng. Mẫu EXE, tệp mô hình, bộ cài và tài liệu có thông tin sinh viên được giữ riêng.
+### Demo
+
+Lệnh sau tạo môi trường riêng trong `.venv`, chạy thử với một tệp PE chỉ có dữ liệu và ghi báo cáo vào `runs/demo-...`. Demo sử dụng bộ điều phối theo kịch bản và huấn luyện RF trên dữ liệu tổng hợp. Không cần Ollama hay mẫu EXE của môn học.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Demo
+```
+
+### Phân tích một tệp bằng mô hình E2
+
+**Bản hiện tại cần gói model do nhóm cung cấp.** Ba tệp trong hồ sơ E2 chỉ chứa bản ghi và kết quả chấm, chưa chứa các cây quyết định. Đặt ZIP sáu tệp `AgentRF_Model_E2_*.zip` ở Desktop của máy ảo rồi chạy lệnh sau. Giữ ZIP gốc ở ngoài kho mã vì biên bản và danh sách mẫu có thể chứa thông tin cá nhân.
+
+```powershell
+$Zip = Get-ChildItem -LiteralPath ([Environment]::GetFolderPath('DesktopDirectory')) -File -Filter 'AgentRF_Model_E2_*.zip' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
+if (-not $Zip) { throw 'Thieu goi AgentRF_Model_E2 tren Desktop.' }
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -ModelZip $Zip.FullName
+if ($LASTEXITCODE -eq 0) { .\run.bat }
+```
+
+Sau lần cài đầu, mở lại bằng `run.bat`. Chọn **RF nhanh** để phân tích tĩnh với 56 đặc trưng. Mở **Tổng quan** để xem điểm và **Đặc trưng PE** để xem phép đo. Bộ cài kiểm tra các mã SHA-256 đã khóa trước khi nạp tệp joblib, đối chiếu cả 200 cây và chấm thử một PE tổng hợp.
+
+### Agent với Ollama CPU và công cụ
+
+Sau khi cài RF, dùng tùy chọn sau trong máy ảo còn sạch và đang có Internet. Nếu đã cài bộ công cụ, trình cài sẽ tìm DiE, capa và FLOSS tại các đường dẫn FLARE VM quen thuộc. Nếu thiếu, trình cài tải gói chính thức và đối chiếu SHA-256. Trên máy chưa có Ollama và Qwen, lần đầu có thể tải khoảng 3,7 GB.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Agent
+if ($LASTEXITCODE -eq 0) { .\run.bat }
+```
+
+Chọn **Agent + công cụ** sau khi có thông báo xác minh Ollama. Phiên CPU dùng Qwen2.5 3B, địa chỉ riêng `127.0.0.1:11435`. Ứng dụng không dừng dịch vụ khác đang dùng cổng. Các bản quét nằm tại `%LOCALAPPDATA%\AgentRF\CourseDesktop\runs`. Khi chia sẻ kết quả, chỉ xuất báo cáo từ giao diện. Thư mục chạy có thể chứa bản sao tệp đầu vào.
+
+- Tùy chọn `-Wheelhouse <đường dẫn>` cài từ thư mục wheel cục bộ có đủ thư viện trong `requirements.lock`, setuptools 84.2.1 và wheel 0.48.0. Tùy chọn này chỉ áp dụng cho thư viện Python.
+- [Chi tiết đóng gói và kiểm tra mô hình](course_model/README.md). [Hướng dẫn Desktop trong môi trường gốc](docs/DESKTOP_APP.md) mô tả bản cài trước đây của nhóm.
+- Kiểm thử mã nguồn sau khi cài bằng `.\.venv\Scripts\python.exe -m pytest -q`. Không đưa mẫu EXE, Word, PowerPoint hoặc gói ZIP gốc lên kho công khai.
 
 ## Mã nguồn và minh chứng
 

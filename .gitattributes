@@ -1,3 +1,5 @@
 * text=auto eol=lf
 Thuc_nghiem_AgentRF/** -text whitespace=cr-at-eol
 src/agent_rf/*.py text eol=lf
+course_model/** -text
+run.bat text eol=crlf

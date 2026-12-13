@@ -16,6 +16,7 @@ build/
 *.dll
 *.zip
 *.joblib
+!course_model/rf_import_candidate.joblib
 !tests/fixtures/.gitkeep
 
 # Private lab data, local desktop settings, and working files
@@ -45,6 +46,7 @@ build/
 *.com
 *.lnk
 *.bat
+!run.bat
 *.cmd
 *.psd1
 app_config.json
