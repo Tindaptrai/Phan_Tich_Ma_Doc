@@ -2,4 +2,6 @@
 Thuc_nghiem_AgentRF/** -text whitespace=cr-at-eol
 src/agent_rf/*.py text eol=lf
 course_model/** -text
+course_model/rf_import_candidate.joblib binary
+course_model/rf_import_candidate.json -text whitespace=cr-at-eol
 run.bat text eol=crlf

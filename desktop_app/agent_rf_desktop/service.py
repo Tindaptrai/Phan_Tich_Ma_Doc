@@ -34,6 +34,8 @@ from .threat_evidence import analyze_static_evidence
 _HASH = re.compile(r"[0-9a-f]{64}")
 _ORIGINAL_CPU_ENDPOINT = "http://127.0.0.1:11434"
 _DESKTOP_CPU_ENDPOINT = "http://127.0.0.1:11435"
+PORTABLE_CPU = "portable-loopback"
+PORTABLE_ENDPOINTS = (_DESKTOP_CPU_ENDPOINT, "http://127.0.0.1:21435", "http://127.0.0.1:31435")
 _REPORTS = {"app_json": "desktop_report.json", "app_md": "desktop_report.md",
             "app_events": "app_events.jsonl", "core_json": "core/report.json",
             "core_md": "core/report.md", "agent_trace": "core/agent_trace.jsonl",
@@ -67,7 +69,7 @@ class AppSettings:
         if (self.prepare_script is None) != (self.prepare_sha256 is None):
             raise ValueError("prepare_script and prepare_sha256 must be configured together")
         if self.prepare_endpoint is not None:
-            if self.prepare_endpoint != _DESKTOP_CPU_ENDPOINT:
+            if self.prepare_endpoint not in (_DESKTOP_CPU_ENDPOINT, PORTABLE_CPU):
                 raise ValueError("Desktop CPU preparation endpoint must be the pinned loopback origin")
             if self.prepare_script is None:
                 raise ValueError("The dedicated CPU endpoint requires a verified preparation helper")
@@ -251,13 +253,15 @@ def _prepare_runtime(settings: AppSettings, run: Path) -> str | None:
             receipt = json.loads(raw) if len(raw) <= 4096 else None
         except (ValueError, RecursionError):
             receipt = None
+        allowed = PORTABLE_ENDPOINTS if settings.prepare_endpoint == PORTABLE_CPU else (settings.prepare_endpoint,)
         if (not isinstance(receipt, dict) or receipt.get("status") != "cpu_ready"
-                or receipt.get("endpoint") != settings.prepare_endpoint
+                or receipt.get("endpoint") not in allowed
                 or type(receipt.get("pid")) is not int or receipt["pid"] <= 0
                 or type(receipt.get("size_vram")) is not int or receipt["size_vram"] != 0):
             raise RuntimeError("CPU readiness was not verified for the dedicated desktop endpoint. "
                                "See logs/prepare_agent.stdout.log.")
-    return settings.prepare_endpoint
+        return receipt["endpoint"]
+    return None
 
 
 def _agent_config(record: dict, audit_path: Path, *, prepared_endpoint: str | None = None):
@@ -273,7 +277,7 @@ def _agent_config(record: dict, audit_path: Path, *, prepared_endpoint: str | No
         raise ValueError("Malformed frozen Ollama settings")
     origin = ollama.get("url", _ORIGINAL_CPU_ENDPOINT)
     if prepared_endpoint is not None:
-        if origin != _ORIGINAL_CPU_ENDPOINT or prepared_endpoint != _DESKTOP_CPU_ENDPOINT:
+        if origin != _ORIGINAL_CPU_ENDPOINT or prepared_endpoint not in PORTABLE_ENDPOINTS:
             raise ValueError("The dedicated desktop endpoint requires the frozen CPU Ollama origin")
         origin = prepared_endpoint
     backend = GroundedOllamaBackend(origin, ollama.get("model"),

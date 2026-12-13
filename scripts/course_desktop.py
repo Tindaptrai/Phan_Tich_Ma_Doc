@@ -22,7 +22,7 @@ from agent_rf import candidate_evaluation as api
 from agent_rf.cli import _synthetic_pe
 from agent_rf.dataset import load_manifest
 from agent_rf.model import split_fingerprint
-from agent_rf_desktop.service import AppSettings, analyze_file
+from agent_rf_desktop.service import AppSettings, PORTABLE_CPU, PORTABLE_ENDPOINTS, analyze_file
 from portable_tools import resolve_tools
 
 ORIGINAL = ROOT / "Thuc_nghiem_AgentRF/02_Random_Forest/04_E2_goc/release.json"
@@ -36,8 +36,7 @@ CONFIG = ROOT / "config/agent.ollama.schema.cpu.example.json"
 RELEASE_PIN = "166315595bb3b035677c3f7a1e310ed90542de4948e3fb9e5027cd7154ce7159"
 SPLIT_PIN = "592d115247fa85b10227e95507b242e69850ca8439238a0f019b6d5703fa8ce8"
 REVIEW_PIN = "5783c07bbbb78e103ed7165e90d1f4d0eb512dc918390ea2a8161b303ce30dd5"
-HELPER_PIN = "8c8e06c439f9909e28a6b5ea130506d40d1791e3f82d6d8ae949c50413e6de19"
-ENDPOINT = "http://127.0.0.1:11435"
+HELPER_PIN = "45cd2feee55cb5b2a4529baa144d0d35f83322a574f0e197d528c7be085fc38d"
 
 
 def require(ok, message):
@@ -108,8 +107,8 @@ def import_export(archive, record):
 def get_bundle(record):
     if not all((PACKAGE / name).is_file() for name in (MODEL, SIDECAR)):
         raise FileNotFoundError(
-            "Original E2 classifier not installed. Use setup.ps1 -ModelZip <path to AgentRF_Model_E2_*.zip> "
-            "or setup.ps1 -Demo for the separate synthetic test.")
+            "Missing E2 files in course_model. Restore the original tracked model and JSON from Git "
+            "or use setup.ps1 -Demo for the separate synthetic test.")
     files = record["files"]
     # This core routine checks BOTH immutable buffers before calling joblib.load on the same bytes.
     bundle = api._load_verified_candidate(PACKAGE / MODEL, files["model"]["sha256"], files["metadata"]["sha256"])
@@ -182,7 +181,7 @@ def build_installation(bundle, record, config, split, review, helper, home, *, c
             "Local release environment differs")
     settings = {"release_record": str(locked), "release_sha256": digest(data),
                 "runs_root": str(home / "runs"), "prepare_script": str(helper),
-                "prepare_sha256": details["helper"], "prepare_endpoint": ENDPOINT}
+                "prepare_sha256": details["helper"], "prepare_endpoint": PORTABLE_CPU}
     write_immutable(instance / "app_config.json", encoded(settings))
     write_immutable(instance / "deployment.json", encoded(details))
     if check:
@@ -224,8 +223,13 @@ def main():
     if args.check_agent:
         require(not missing, "Missing tools: " + ", ".join(missing))
         from agent_rf_desktop.service import _prepare_runtime
-        with tempfile.TemporaryDirectory(prefix="agentrf-cpu-") as tmp:
-            require(_prepare_runtime(settings, Path(tmp)) == ENDPOINT, "Unexpected local server")
+        # Windows can keep an inherited log handle until Ollama exits.
+        # Keep the preflight logs, including failed attempts, for diagnostics.
+        check_dir = Path(tempfile.mkdtemp(prefix="cpu-check-", dir=home))
+        print("CPU preparation logs:", check_dir / "logs", flush=True)
+        endpoint = _prepare_runtime(settings, check_dir)
+        require(endpoint in PORTABLE_ENDPOINTS, "Unexpected local server")
+        print("CPU ready at", endpoint)
         return
     if args.check:
         smoke(settings)

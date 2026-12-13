@@ -1,7 +1,9 @@
 # Windows PowerShell 5.1. Invoked in a fresh process by AgentRF Desktop.
 # Do not reuse an existing Ollama app on 11434, change user settings or fetch models.
 $ErrorActionPreference = 'Stop'
-$Endpoint = 'http://127.0.0.1:11435'
+Import-Module Microsoft.PowerShell.Utility -Scope Local -ErrorAction Stop
+Import-Module NetTCPIP -Scope Local -ErrorAction Stop
+$Ports = @(11435, 21435, 31435)
 $Model = 'qwen2.5:3b-instruct'
 $ModelDigest = '357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b'
 $Offline = Join-Path $env:USERPROFILE 'AgentRF_Offline'
@@ -99,7 +101,7 @@ function Get-QwenStore {
 
 function Get-AgentListeners {
     # Avoid the localized no-match exception raised by -LocalPort on some Windows builds.
-    Get-NetTCPConnection -State Listen -ErrorAction Stop | Where-Object LocalPort -eq 11435
+    Get-NetTCPConnection -State Listen -ErrorAction Stop | Where-Object LocalPort -eq $Port
 }
 
 function Assert-AgentOwner($Session) {
@@ -108,7 +110,7 @@ function Assert-AgentOwner($Session) {
     if ($Current.Path -ine $Executable -or $Current.StartTime.ToUniversalTime().Ticks -ne $Session.ticks -or
         $Listeners.Count -ne 1 -or $Listeners[0].LocalAddress -cne '127.0.0.1' -or
         $Listeners[0].OwningProcess -ne $Current.Id) {
-        throw 'AgentRF cannot verify the private Ollama listener on 127.0.0.1:11435.'
+        throw "AgentRF cannot verify the private Ollama listener at $Endpoint."
     }
 }
 
@@ -150,19 +152,42 @@ function Start-AgentOllama {
     $ExeHash = (Get-FileHash -LiteralPath $Executable -Algorithm SHA256).Hash
     [void][IO.Directory]::CreateDirectory($State)
     Assert-LocalPath $State
-    $Listeners = @(Get-AgentListeners)
-    if ($Listeners.Count) {
-        if (-not (Test-Path -LiteralPath $Pointer -PathType Leaf)) { throw 'Port 11435 is occupied by another service.' }
+    # Reuse only a session matching the exact process identity, runtime and store.
+    $Session = $null
+    if (Test-Path -LiteralPath $Pointer -PathType Leaf) {
         Assert-LocalPath $Pointer
         if ((Get-Item -LiteralPath $Pointer).Length -gt 4096) { throw 'Invalid Ollama session file.' }
-        $Session = Get-Content -LiteralPath $Pointer -Encoding UTF8 -Raw | ConvertFrom-Json
-        if ($Session.pid -isnot [int] -or $Session.pid -le 0 -or $Session.ticks -isnot [long] -or
-            $Session.exe -ine $Executable -or $Session.sha256 -cne $ExeHash -or $Session.store -ine $Store) {
-            throw 'An unverified server is listening on port 11435. No process was stopped.'
+        $Saved = Get-Content -LiteralPath $Pointer -Encoding UTF8 -Raw | ConvertFrom-Json
+        $Port = if ($null -eq $Saved.port) { 11435 } else { $Saved.port }
+        if (($Saved.pid -is [int] -or $Saved.pid -is [long]) -and $Saved.pid -gt 0 -and
+            ($Port -is [int] -or $Port -is [long]) -and $Port -in $Ports -and
+            $Saved.ticks -is [long] -and $Saved.exe -ieq $Executable -and
+            $Saved.sha256 -ceq $ExeHash -and $Saved.store -ieq $Store) {
+            $Endpoint = "http://127.0.0.1:$Port"
+            $Existing = Get-Process -Id $Saved.pid -ErrorAction SilentlyContinue
+            if ($Existing -and $Existing.StartTime.ToUniversalTime().Ticks -eq $Saved.ticks) {
+                Assert-AgentOwner $Saved
+                $Session = $Saved
+            }
         }
-    } else {
-        # The Desktop launcher always creates a new powershell.exe process for this helper.
-        $env:OLLAMA_HOST='127.0.0.1:11435'
+    }
+    if (-not $Session) {
+        # A free-looking port may still belong to a Windows excluded range.
+        $Port = $null
+        foreach ($Candidate in $Ports) {
+            $Probe = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $Candidate)
+            try {
+                $Probe.ExclusiveAddressUse = $true
+                $Probe.Start()
+                $Port = $Candidate
+                break
+            } catch [Net.Sockets.SocketException] {
+                continue
+            } finally { $Probe.Stop() }
+        }
+        if (-not $Port) { throw 'All private AgentRF loopback ports are busy or reserved (11435, 21435, 31435).' }
+        $Endpoint = "http://127.0.0.1:$Port"
+        $env:OLLAMA_HOST="127.0.0.1:$Port"
         $env:OLLAMA_MODELS=$Store
         $env:OLLAMA_NO_CLOUD='1'
         $env:OLLAMA_NOPRUNE='1'
@@ -178,7 +203,7 @@ function Start-AgentOllama {
         # Never stop a listener. Only the process just created can be cleaned up on failure.
         $null = $Child.Handle
         try {
-            $Session = [pscustomobject]@{ pid=$Child.Id; ticks=$Child.StartTime.ToUniversalTime().Ticks; exe=$Executable; sha256=$ExeHash; store=$Store }
+            $Session = [pscustomobject]@{ port=$Port; pid=$Child.Id; ticks=$Child.StartTime.ToUniversalTime().Ticks; exe=$Executable; sha256=$ExeHash; store=$Store }
             $Deadline = [Diagnostics.Stopwatch]::StartNew()
             do {
                 if ($Child.HasExited) { throw ('Ollama exited. See ' + $Log + '.err.log') }

@@ -2,7 +2,7 @@
 
 Đồ án môn Phân tích mã độc. AgentRF đọc cấu trúc tệp PE, trích đặc trưng và dùng Random Forest để phân loại. Trong chế độ **Agent + công cụ**, mô hình Qwen chạy qua Ollama chọn công cụ phân tích tĩnh và các bằng chứng cần đưa vào báo cáo. Ứng dụng không thực thi tệp EXE đầu vào.
 
-[Đọc báo cáo Agent v1.8](Thuc_nghiem_AgentRF/01_Agent_v1.8/desktop_report.md) · [Xem kết quả E2](Thuc_nghiem_AgentRF/05_Tai_lieu_thuc_nghiem/KET_QUA_E2_RF.md) · [Chạy demo](#demo)
+[Đọc báo cáo Agent v1.8](Thuc_nghiem_AgentRF/01_Agent_v1.8/desktop_report.md) · [Xem kết quả E2](Thuc_nghiem_AgentRF/05_Tai_lieu_thuc_nghiem/KET_QUA_E2_RF.md) · [Cài và chạy Agent](#chạy-đầy-đủ-với-agent)
 
 ## Đọc kết quả
 
@@ -24,53 +24,50 @@ Khi phân tích một tệp .NET ngoài bộ E2, RF dự đoán lớp 0 với đ
 
 ## Cài trên máy giảng viên
 
-Dùng **Windows x64, Python 3.12 x64 có Tk và Python Launcher**. Nên chuẩn bị trên máy ảo sạch có kết nối mạng, sau đó ngắt mạng trước khi đưa mẫu vào. Chạy PowerShell từ thư mục muốn lưu dự án.
+Kho đã có [mô hình RF đã huấn luyện](course_model/README.md), metadata và danh sách chia tập đã ẩn tên người duyệt. Bộ cài tạo cấu hình theo đường dẫn của máy hiện tại. **Không cần ZIP riêng hay huấn luyện lại.**
+
+Chuẩn bị Git, Windows x64 và Python 3.12 x64 có Tk và Python Launcher (`py`). Dùng PowerShell trên máy ảo sạch, có Internet lúc chuẩn bị môi trường. Sau khi cài thành công, ngắt mạng ngoài trước khi đưa mẫu vào máy ảo. Ollama chỉ lắng nghe trên `127.0.0.1`. Nếu Windows giữ riêng cổng 11435 hoặc cổng đã có dịch vụ khác, bộ cài thử lần lượt 21435 và 31435. Ứng dụng xác minh phiên Ollama trước khi gửi yêu cầu.
+
+### Chạy đầy đủ với Agent
 
 ```powershell
 git clone https://github.com/Tindaptrai/Phan_Tich_Ma_Doc.git
-cd Phan_Tich_Ma_Doc
-```
-
-### Demo
-
-Lệnh sau tạo môi trường riêng trong `.venv`, chạy thử với một tệp PE chỉ có dữ liệu và ghi báo cáo vào `runs/demo-...`. Demo sử dụng bộ điều phối theo kịch bản và huấn luyện RF trên dữ liệu tổng hợp. Không cần Ollama hay mẫu EXE của môn học.
-
-```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Demo
-```
-
-### Phân tích một tệp bằng mô hình E2
-
-**Bản hiện tại cần gói model do nhóm cung cấp.** Ba tệp trong hồ sơ E2 chỉ chứa bản ghi và kết quả chấm, chưa chứa các cây quyết định. Đặt ZIP sáu tệp `AgentRF_Model_E2_*.zip` ở Desktop của máy ảo rồi chạy lệnh sau. Giữ ZIP gốc ở ngoài kho mã vì biên bản và danh sách mẫu có thể chứa thông tin cá nhân.
-
-```powershell
-$Zip = Get-ChildItem -LiteralPath ([Environment]::GetFolderPath('DesktopDirectory')) -File -Filter 'AgentRF_Model_E2_*.zip' | Sort-Object LastWriteTime -Descending | Select-Object -First 1
-if (-not $Zip) { throw 'Thieu goi AgentRF_Model_E2 tren Desktop.' }
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -ModelZip $Zip.FullName
-if ($LASTEXITCODE -eq 0) { .\run.bat }
-```
-
-Sau lần cài đầu, mở lại bằng `run.bat`. Chọn **RF nhanh** để phân tích tĩnh với 56 đặc trưng. Mở **Tổng quan** để xem điểm và **Đặc trưng PE** để xem phép đo. Bộ cài kiểm tra các mã SHA-256 đã khóa trước khi nạp tệp joblib, đối chiếu cả 200 cây và chấm thử một PE tổng hợp.
-
-### Agent với Ollama CPU và công cụ
-
-Sau khi cài RF, dùng tùy chọn sau trong máy ảo còn sạch và đang có Internet. Nếu đã cài bộ công cụ, trình cài sẽ tìm DiE, capa và FLOSS tại các đường dẫn FLARE VM quen thuộc. Nếu thiếu, trình cài tải gói chính thức và đối chiếu SHA-256. Trên máy chưa có Ollama và Qwen, lần đầu có thể tải khoảng 3,7 GB.
-
-```powershell
+if ($LASTEXITCODE -ne 0) { throw 'Clone failed' }
+Set-Location -LiteralPath .\Phan_Tich_Ma_Doc
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Agent
 if ($LASTEXITCODE -eq 0) { .\run.bat }
 ```
 
-Chọn **Agent + công cụ** sau khi có thông báo xác minh Ollama. Phiên CPU dùng Qwen2.5 3B, địa chỉ riêng `127.0.0.1:11435`. Ứng dụng không dừng dịch vụ khác đang dùng cổng. Các bản quét nằm tại `%LOCALAPPDATA%\AgentRF\CourseDesktop\runs`. Khi chia sẻ kết quả, chỉ xuất báo cáo từ giao diện. Thư mục chạy có thể chứa bản sao tệp đầu vào.
+Lần đầu, trong môi trường chưa cài Ollama, Qwen và các công cụ, bộ cài có thể tải khoảng 3,7 GB. Tùy chọn `-Agent` cũng cài RF. Trình cài tìm DiE, capa và FLOSS theo cấu hình FLARE VM, tải các gói còn thiếu và đối chiếu SHA-256. Các gói bổ sung nằm trong `%USERPROFILE%\AgentRF_Offline`.
 
-- Tùy chọn `-Wheelhouse <đường dẫn>` cài từ thư mục wheel cục bộ có đủ thư viện trong `requirements.lock`, setuptools 84.2.1 và wheel 0.48.0. Tùy chọn này chỉ áp dụng cho thư viện Python.
-- [Chi tiết đóng gói và kiểm tra mô hình](course_model/README.md). [Hướng dẫn Desktop trong môi trường gốc](docs/DESKTOP_APP.md) mô tả bản cài trước đây của nhóm.
-- Kiểm thử mã nguồn sau khi cài bằng `.\.venv\Scripts\python.exe -m pytest -q`. Không đưa mẫu EXE, Word, PowerPoint hoặc gói ZIP gốc lên kho công khai.
+1. Chọn một tệp EXE tối đa 20 MiB trong máy ảo.
+2. Chọn **Agent + công cụ**, bấm **Phân tích**, sau đó xem **Nhận định Agent** và **Sự kiện / Trace**. Qwen2.5 3B dùng CPU nên có thể mất vài phút.
+3. Những lần sau, mở `run.bat` từ thư mục dự án. Chỉ xuất báo cáo bằng chức năng trên giao diện. Thư mục chạy tại `%LOCALAPPDATA%\AgentRF\CourseDesktop\runs` có thể chứa bản sao tệp đầu vào.
+
+### Chỉ chạy RF
+
+Sau khi clone, mở PowerShell trong thư mục dự án và chạy hai dòng sau nếu chỉ cần mô hình 56 đặc trưng. Chế độ này không yêu cầu Ollama.
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1
+if ($LASTEXITCODE -eq 0) { .\run.bat }
+```
+
+Chọn **RF nhanh** để xem lớp dự đoán, điểm RF và đặc trưng PE. Bộ cài xác minh SHA-256 trước khi nạp mô hình, đối chiếu từng cây trong 200 cây và thử trên một PE tổng hợp.
+
+### Demo
+
+`powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\setup.ps1 -Demo` kiểm tra luồng CLI với dữ liệu tổng hợp và bộ điều phối theo kịch bản. Kết quả nằm ở `runs/demo-...`. Lệnh demo này tạo mô hình thử riêng, không đo độ chính xác trên E2.
+
+- Có thể dùng `-Wheelhouse <đường dẫn>` cho các thư viện Python trong `requirements.lock`, setuptools 84.2.1 và wheel 0.48.0. Các gói Ollama, Qwen và công cụ phân tích cần được chuẩn bị riêng khi cài ngoại tuyến.
+- Kiểm tra riêng model đi kèm bằng `.\.venv\Scripts\python.exe -I scripts\course_desktop.py --check`. Chạy kiểm thử bằng `.\.venv\Scripts\python.exe -m pytest -q`.
+- [Cách kiểm tra và chuyển model sang máy khác](course_model/README.md) và [tài liệu giao diện ở môi trường gốc](docs/DESKTOP_APP.md).
 
 ## Mã nguồn và minh chứng
 
 | Thành phần | Nội dung |
 |---|---|
+| [course_model](course_model) | Mô hình Random Forest E2, metadata và danh mục chia tập công khai |
 | [src/agent_rf](src/agent_rf) | Trích đặc trưng, huấn luyện, chấm điểm và điều phối công cụ |
 | [desktop_app](desktop_app) | Giao diện Windows, kiểm tra bằng chứng, IOC, giả thuyết MITRE ATT&CK và luật YARA đề xuất |
 | [scripts](scripts) và [tests](tests) | Chuẩn bị thí nghiệm, đối chiếu báo cáo và kiểm thử |

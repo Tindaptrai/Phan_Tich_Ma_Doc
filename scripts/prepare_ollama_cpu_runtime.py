@@ -6,6 +6,7 @@ import hashlib
 import json
 import shutil
 import time
+from tempfile import TemporaryDirectory
 import zipfile
 from pathlib import Path
 
@@ -57,7 +58,7 @@ def download():
                 if not start and response.status_code != 200:
                     raise ValueError("Unexpected runtime HTTP response")
                 count, shown = start, start
-                with partial.open("ab" if start else "xb") as stream:
+                with partial.open("ab" if partial.exists() else "xb") as stream:
                     for block in response.iter_bytes(1048576):
                         count += len(block)
                         if count > SIZE:
@@ -84,7 +85,20 @@ def prepare():
     runtime = CACHE / "cpu_runtime"
     if runtime.exists():
         raise FileExistsError("Preserve the existing CPU runtime extraction")
-    runtime.mkdir()
+    with TemporaryDirectory(dir=CACHE, prefix="extract-") as tmp:
+        staging = Path(tmp) / "cpu_runtime"
+        staging.mkdir()
+        files = _extract(archive, staging)
+        staging.rename(runtime)
+    result = {"release": "v0.40.17", "upstream_url": URL, "upstream_size": SIZE, "upstream_sha256": DIGEST,
+              "runtime": str(runtime), "files": files, "total_bytes": sum(item["size"] for item in files),
+              "scope": "CPU-only redistribution subset; no downloaded binaries were executed on host."}
+    (CACHE / "cpu_runtime_provenance.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    print(json.dumps({key: value for key, value in result.items() if key != "files"}, indent=2), flush=True)
+    return result
+
+
+def _extract(archive, runtime):
     files = []
     with zipfile.ZipFile(archive) as zipped:
         for info in zipped.infolist():
@@ -111,12 +125,7 @@ def prepare():
         raise ValueError("Ollama release license checksum differs")
     (runtime / "LICENSE").write_bytes(license_bytes)
     files.append({"path": "LICENSE", "size": len(license_bytes), "sha256": LICENSE_SHA256, "source_url": LICENSE_URL})
-    result = {"release": "v0.40.17", "upstream_url": URL, "upstream_size": SIZE, "upstream_sha256": DIGEST,
-              "runtime": str(runtime), "files": files, "total_bytes": sum(item["size"] for item in files),
-              "scope": "CPU-only redistribution subset; no downloaded binaries were executed on host."}
-    (CACHE / "cpu_runtime_provenance.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({key: value for key, value in result.items() if key != "files"}, indent=2), flush=True)
-    return result
+    return files
 
 
 if __name__ == "__main__":

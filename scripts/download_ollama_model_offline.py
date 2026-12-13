@@ -112,7 +112,6 @@ def _write_control(path, value):
 
 def _prepare_cache(root):
     root = Path(root).resolve()
-    _require(root.drive.upper() != "C:", "Use the approved F: cache; do not consume C: space")
     root.mkdir(parents=True, exist_ok=True)
     owner = root / "download_owner.json"
     if owner.exists():

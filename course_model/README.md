@@ -2,10 +2,12 @@
 
 Bộ cài nhận diện mô hình `rf-import-candidate-33538d8ba82b4f48961d18b6d2f111d2` gồm 200 cây và 56 đặc trưng. Mã nguồn từng mô-đun lõi, mô hình, metadata và cấu hình được đối chiếu với [bản ghi E2 gốc](../Thuc_nghiem_AgentRF/02_Random_Forest/04_E2_goc/release.json).
 
+Kho đã kèm [mô hình đã huấn luyện](rf_import_candidate.joblib) và [metadata](rf_import_candidate.json). Hai tệp giữ nguyên từng byte so với bản đã chấm E2. Người sử dụng không cần sao chép thư mục từ FLARE VM, tải ZIP riêng hoặc huấn luyện lại.
+
 ## Cách chuyển sang máy khác
 
 1. Bộ cài đối chiếu mã băm của bản ghi gốc và hai tệp `rf_import_candidate.joblib`, `rf_import_candidate.json`. Chỉ dùng mô hình chính chủ. Tệp joblib có thể thực thi mã trong lúc nạp.
-2. Tệp `e2_split.public.csv` giữ 45 dòng DEV và 95 dòng kiểm thử. Nhóm thay duy nhất cột người duyệt bằng `LAB_REVIEWER` để ẩn thông tin cá nhân. Khi nhập ZIP, chương trình kiểm tra lại cả 140 dòng sau khi ẩn tên.
+2. Tệp `e2_split.public.csv` giữ 45 dòng DEV và 95 dòng kiểm thử. Nhóm thay duy nhất cột người duyệt bằng `LAB_REVIEWER` để ẩn thông tin cá nhân. Nhóm đã đối chiếu cả 140 dòng với bản gốc sau khi ẩn tên.
 3. Dấu vân tay của danh mục bao gồm cả tên người duyệt. Bộ cài tạo bản metadata cục bộ có dấu vân tay mới, giữ nguyên mô hình và không huấn luyện lại. Bộ cài so sánh từng cây và dự đoán trên 32 vector thử trước khi xác nhận cài thành công.
 4. Mỗi máy tự tạo đường dẫn cục bộ và tệp khóa cho giao diện tại `%LOCALAPPDATA%\AgentRF\CourseDesktop\installs`. Bản ghi này phục vụ suy luận. Bản chấm E2 ban đầu và số liệu trong báo cáo vẫn được giữ riêng.
 
