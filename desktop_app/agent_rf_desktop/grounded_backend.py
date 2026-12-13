@@ -30,7 +30,8 @@ _SYSTEM = (
     "Return exactly tool, sample_id, intent, fact_ids; never claims, reason, or extra fields. "
     "For an analyzer set fact_ids to [] and use an inspection intent. "
     "For finish use report_findings and select one to six unique current fact IDs, "
-    "including every mandatory_fact_id. These IDs select fixed measured findings; "
+    "starting with every ID in mandatory_fact_ids in the given order. "
+    "Only then add optional PE facts if space remains. These IDs select fixed measured findings; "
     "they cannot establish a malware verdict. Only choose tools in available_tools."
 )
 _STATIC_REVIEW_INSTRUCTION = (
@@ -196,7 +197,10 @@ def _catalogue(observations: list[dict], static_review: str | None = None) -> li
         raise ValueError("The mandatory RF observation is unavailable")
     if len(mandatory) > 6:
         raise ValueError("Mandatory evidence exceeds the six-finding bound")
-    return facts
+    # Small models may copy the first six entries verbatim. Keep the complete
+    # required set within that window, including the desktop review. Selection
+    # still has to come from the model and passes the same strict validation.
+    return sorted(facts, key=lambda fact: not fact["mandatory"])
 
 
 def _schema(names: list[str], sample_id: str, facts: list[dict]) -> dict:

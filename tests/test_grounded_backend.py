@@ -141,7 +141,15 @@ def test_static_review_counts_towards_existing_six_fact_limit(local_chat, tmp_pa
     action = value.next_action(SAMPLE, observations)
     assert value.static_review_acknowledged
     assert len(action["arguments"]["claims"]) == 5
-    assert local_chat[2][1][1]["format"]["properties"]["fact_ids"]["maxItems"] == 6
+    payload = local_chat[2][1][1]
+    ids = payload["format"]["properties"]["fact_ids"]
+    context = json.loads(payload["messages"][1]["content"])
+    assert ids["maxItems"] == 6
+    # Reproduce the 3B model selecting the first six offered items. Required
+    # RF, tool and desktop facts must fit before any optional PE measurements.
+    assert ids["items"]["enum"][:6] == mandatory
+    assert [f["fact_id"] for f in context["fact_catalogue"][:6]] == mandatory
+    assert ids["items"]["enum"][6:] == ["pe:o1:api_anti"]
 
 
 @pytest.mark.parametrize("extra_ids", [[], ["desktop:unknown"], [None], {"desktop:static_review": True}])
