@@ -1,0 +1,5 @@
+{"phase": "release", "message": "Verified the fixed external release and immutable RF bundle"}
+{"phase": "input", "message": "Capturing a bounded read-only input snapshot"}
+{"phase": "features", "message": "Measuring PE features from the snapshot"}
+{"phase": "rf", "message": "Scoring with the verified RF bundle; no SLM is used for this prediction"}
+{"phase": "finished", "message": "Analysis finished: completed"}

@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AgentRF | Hồ sơ thực nghiệm</title>
+<style>
+* {box-sizing:border-box}body{margin:0;background:#f0f4f6;color:#162e40;font:16px/1.55 'Segoe UI',Arial,sans-serif}
+main{max-width:1030px;margin:0 auto;background:white;border-top:7px solid #00746d;padding:40px 5% 56px}
+h1{font-size:clamp(25px,4vw,38px);line-height:1.2;letter-spacing:-.7px;margin:8px 0 14px}
+h2{font-size:22px;margin:32px 0 8px;border-top:1px solid #bed0d6;padding-top:22px}
+h3{font-size:16px} p{margin:9px 0 12px} b,.k{color:#00645e}.k{font-size:13px;font-weight:700;letter-spacing:1.6px}
+a{color:#075b93;text-underline-offset:3px;overflow-wrap:anywhere}
+small{font-size:13px;color:#465d6b}code{font-size:14px;overflow-wrap:anywhere}
+table{width:100%;border-collapse:collapse;font-size:15px;font-variant-numeric:tabular-nums;margin:15px 0}
+th,td{padding:10px;border-bottom:1px solid #d9e2e6;text-align:left}
+th{background:#17364b;color:white}tr:nth-child(even){background:#f5f8fa}
+.box{overflow:auto}.note{background:#eaf6f3;padding:14px 18px;border-left:4px solid #00766e;margin-top:19px}
+summary{cursor:pointer;font-weight:600;padding:8px 0;color:#164263}
+@media print {body{background:white}main{padding:0}h2{break-after:avoid}tr{break-inside:avoid}}
+</style><main><div class="k">AGENTRF &nbsp; / &nbsp; HỒ SƠ THỰC NGHIỆM</div>
+<h1>Phát hiện mã độc trong tệp EXE bằng Random Forest</h1>
+<p>Hồ sơ đối chiếu Chương 4 và Phụ lục A của báo cáo. Các liên kết dưới đây mở tệp có sẵn trong thư mục. Nếu nhận bản ZIP, hãy giải nén cả thư mục trước khi xem.</p>
+<h2>01 &nbsp; Lượt chạy AgentRF v1.8</h2><small>Mục 4.5, 4.6 và 4.8 · Bảng A.2</small>
+<p>Agent gọi DiE và capa, sau đó đưa ra <b>5 nhận định</b> trong lượt phân tích kéo dài 87 giây. RF dự đoán lớp 0 với điểm 0,115. Vòng Agent hoàn tất, nhưng ứng dụng vẫn yêu cầu người phân tích xem xét tệp .NET ngoài bộ mẫu.</p>
+<p><a href="01_Agent_v1.8/desktop_report.md">Đọc báo cáo chính</a> &nbsp; · &nbsp; <a href="01_Agent_v1.8/desktop_report.json">Kết quả chi tiết</a> &nbsp; · &nbsp; <a href="01_Agent_v1.8/core/agent_trace.jsonl">Nhật ký Agent</a> &nbsp; · &nbsp; <a href="01_Agent_v1.8/yara_draft.yar">Bản nháp YARA</a></p>
+<p><a href="01_Agent_v1.8/app_events.jsonl">Sự kiện ứng dụng</a> &nbsp; · &nbsp; <a href="01_Agent_v1.8/grounded_actions.jsonl">Lựa chọn bằng chứng</a> &nbsp; · &nbsp; <a href="01_Agent_v1.8/core/report.md">Báo cáo lõi</a> &nbsp; · &nbsp; <a href="01_Agent_v1.8/core/report.json">Dữ liệu lõi</a></p>
+<small>Bản nháp YARA dùng SHA-256 để nhận diện đúng tệp đã phân tích. Nhóm chưa kiểm định khả năng nhận diện các biến thể bằng luật này.</small>
+<h2>02 &nbsp; Kết quả Random Forest</h2><small>Mục 4.1 đến 4.4 · Bảng 4.6</small>
+<div class="box"><table><tr><th>Phép đo</th><th>Số tệp</th><th>TP</th><th>FP</th><th>TN</th><th>FN</th><th>F1</th></tr>
+<tr><td>DEV · 21 đặc trưng</td><td>45</td><td>11</td><td>3</td><td>27</td><td>4</td><td>75,86%</td></tr>
+<tr><td>DEV · thử bổ sung DLL và API</td><td>45</td><td>15</td><td>0</td><td>30</td><td>0</td><td>100,00%</td></tr>
+<tr><td>E2 · 56 đặc trưng cố định</td><td>95</td><td>15</td><td>0</td><td>80</td><td>0</td><td>100,00%</td></tr>
+</table></div><p>Hai hàng DEV dùng cùng 45 tệp để phát triển mô hình. Tập E2 gồm 15 mẫu mô phỏng và 80 tệp Windows đối chứng. RF dự đoán đúng 95/95 nhãn của bộ E2. Kết quả này chưa cho biết độ chính xác trên mã độc ngoài phòng lab hoặc chất lượng nhận định của Agent.</p>
+<p><a href="02_Random_Forest/01_DEV_doi_chieu_va_import.txt">Nhật ký DEV</a> &nbsp; · &nbsp; <a href="02_Random_Forest/02_DEV_hau_kiem_trich_tu_console.json">Hậu kiểm DEV</a> &nbsp; · &nbsp; <a href="02_Random_Forest/03_E2_nhat_ky_FLARE_VM.txt">Nhật ký E2</a> &nbsp; · &nbsp; <a href="05_Tai_lieu_thuc_nghiem/KET_QUA_E2_RF.md">Tổng hợp E2</a> &nbsp; · &nbsp; <a href="05_Tai_lieu_thuc_nghiem/evidence/e2_consistency_reported_20261125.json">Hậu kiểm E2</a></p>
+<div class="note"><b>Hồ sơ E2 đã có đủ ba tệp gốc</b><p>Đã đối chiếu 95 dự đoán với 95 dòng nhật ký theo mã mẫu, SHA-256 và ngưỡng phân loại 0,5. Cả ba tệp đều khớp mã SHA-256 đã lưu ở lần hậu kiểm. Nhóm chưa ghi nhận việc duyệt nhãn độc lập cho 140 tệp.</p>
+<a href="02_Random_Forest/04_E2_goc/release.json">Bản ghi mô hình (JSON)</a> &nbsp; · &nbsp; <a href="02_Random_Forest/04_E2_goc/test-evaluation/evaluation.json">Kết quả 95 mẫu (JSON)</a> &nbsp; · &nbsp; <a href="02_Random_Forest/04_E2_goc/test-evaluation/observations.jsonl">Nhật ký từng mẫu (JSONL)</a>
+</div><details><summary>Tra cứu điểm RF và nhãn của 95 mẫu E2</summary>
+<p><small>Bảng giữ thứ tự trong <code>evaluation.json</code>. Mã rút gọn gồm 12 ký tự đầu của SHA-256. Di chuột lên mã để xem đủ 64 ký tự. Điểm RF từ 0,5 trở lên tương ứng với lớp 1.</small></p>
+<div class="box"><table><thead><tr><th>STT</th><th>SHA-256</th><th>Nhóm</th><th>Nhãn</th><th>Điểm RF</th><th>Dự đoán</th></tr></thead><tbody>
+<tr><td>1</td><td><code title="cfd4d568d4f3a3f7d9cf8b534519dfdf91a4b00e20ed1767350dbb69bbd27223">cfd4d568d4f3</code></td><td>Mô phỏng g2</td><td>1</td><td>0,540</td><td>1</td></tr>
+<tr><td>2</td><td><code title="88b2d814b2c7b47e08d841b3c596bc795a2de4f09d3fcac84849e1a0af578a7d">88b2d814b2c7</code></td><td>Mô phỏng g2</td><td>1</td><td>0,795</td><td>1</td></tr>
+<tr><td>3</td><td><code title="3a01ef742c5f1618a320b7adb65f3484573a4b8712d5a3f5d80355a9e5665cd4">3a01ef742c5f</code></td><td>Mô phỏng g2</td><td>1</td><td>0,795</td><td>1</td></tr>
+<tr><td>4</td><td><code title="d2a36b7972d81ce7c02484e9a13d6e3481c77678f2da9985b40b36488322fe5e">d2a36b7972d8</code></td><td>Mô phỏng g2</td><td>1</td><td>0,680</td><td>1</td></tr>
+<tr><td>5</td><td><code title="5f3fd7824647a88fc3b9e5a5a549023e139634c635ed66f2553366b34fe2090c">5f3fd7824647</code></td><td>Mô phỏng g2</td><td>1</td><td>0,535</td><td>1</td></tr>
+<tr><td>6</td><td><code title="8435a10530fd588c7e860509b5f8d5004e0b487117d0fe9a8cf71079c9536962">8435a10530fd</code></td><td>Mô phỏng g2</td><td>1</td><td>0,765</td><td>1</td></tr>
+<tr><td>7</td><td><code title="a73879271a22fec0423ede7c7ec7f1b96288034849c9adc517e7f12a7abe2375">a73879271a22</code></td><td>Mô phỏng g2</td><td>1</td><td>0,625</td><td>1</td></tr>
+<tr><td>8</td><td><code title="f14685bebb5bd3633f323ab8168cf54f9fac5f8f1b8585d173bb86fe2f193ca4">f14685bebb5b</code></td><td>Mô phỏng g2</td><td>1</td><td>0,770</td><td>1</td></tr>
+<tr><td>9</td><td><code title="de6951157c44b9718488d1c663c02e1e6a2494a7fa43131851c819b32b8e9a0d">de6951157c44</code></td><td>Mô phỏng g2</td><td>1</td><td>0,740</td><td>1</td></tr>
+<tr><td>10</td><td><code title="77e4ae57d02b79520537c587b5d40bd8d7f867f26b68110cb9f8778087a9c346">77e4ae57d02b</code></td><td>Mô phỏng g2</td><td>1</td><td>0,675</td><td>1</td></tr>
+<tr><td>11</td><td><code title="bc0a0569d0de81182e394ead239e00477ba8f61fe406ca559b44bb96316b91b7">bc0a0569d0de</code></td><td>Mô phỏng g2</td><td>1</td><td>0,675</td><td>1</td></tr>
+<tr><td>12</td><td><code title="424b37c8f344ff18b85430890a00002f9d7d1dfcdc222e8648ae8a5120ce18e6">424b37c8f344</code></td><td>Mô phỏng g2</td><td>1</td><td>0,675</td><td>1</td></tr>
+<tr><td>13</td><td><code title="cd305930df9388ec4967affbfc72772e3844f7179363d5f65c9b9c984cd74ae5">cd305930df93</code></td><td>Mô phỏng g2</td><td>1</td><td>0,820</td><td>1</td></tr>
+<tr><td>14</td><td><code title="0a012905e9f11da5372452f122413aa533269e288bc64788d92d3c95a7965bd0">0a012905e9f1</code></td><td>Mô phỏng g2</td><td>1</td><td>0,825</td><td>1</td></tr>
+<tr><td>15</td><td><code title="07b1e4f411e38c6ff372086fef435be738687e69e24d9b6a3ec77cf88a2a8d93">07b1e4f411e3</code></td><td>Mô phỏng g2</td><td>1</td><td>0,825</td><td>1</td></tr>
+<tr><td>16</td><td><code title="bf515aa1bb9865424fa665d4e781980135cb44422a84e8c63ed18b000e7541b8">bf515aa1bb98</code></td><td>Windows</td><td>0</td><td>0,035</td><td>0</td></tr>
+<tr><td>17</td><td><code title="41907c0a44c8be740246d1bbf685a3e64427544050805fbaa11fe7d771334133">41907c0a44c8</code></td><td>Windows</td><td>0</td><td>0,380</td><td>0</td></tr>
+<tr><td>18</td><td><code title="6c21c0c38032da60fcb777cd1706d3630ec541a61d63bcc4c7a28a7008da16d4">6c21c0c38032</code></td><td>Windows</td><td>0</td><td>0,350</td><td>0</td></tr>
+<tr><td>19</td><td><code title="6abe94df833ec0e6d145429bba99fdca9ad3fcbb685a432b20c04f74de9a42a5">6abe94df833e</code></td><td>Windows</td><td>0</td><td>0,125</td><td>0</td></tr>
+<tr><td>20</td><td><code title="69c0d08149aee10f9a6ee68d19143e2ce80047ab9e07fbda5b2bf964e06a03ce">69c0d08149ae</code></td><td>Windows</td><td>0</td><td>0,130</td><td>0</td></tr>
+<tr><td>21</td><td><code title="cae8f881eafabab70fa54734afffcf5ba12518ec14467f6510c14f320603294b">cae8f881eafa</code></td><td>Windows</td><td>0</td><td>0,125</td><td>0</td></tr>
+<tr><td>22</td><td><code title="d3ca034f75c4c7e76c8d8e52a6dda1ef101352ba4d08cc15da7d014fd5421023">d3ca034f75c4</code></td><td>Windows</td><td>0</td><td>0,125</td><td>0</td></tr>
+<tr><td>23</td><td><code title="46149cc5f2bddf27196396f1e035f6431e0adc0bbce5b2a93de6d7b3589a690c">46149cc5f2bd</code></td><td>Windows</td><td>0</td><td>0,100</td><td>0</td></tr>
+<tr><td>24</td><td><code title="cf58e424b86775e6f2354291052126a646f842fff811b730714dfbbd8ebc71a4">cf58e424b867</code></td><td>Windows</td><td>0</td><td>0,125</td><td>0</td></tr>
+<tr><td>25</td><td><code title="9b259673b54169971e8807535e9d2965c88ac036a4787b80d27b6aeecf718738">9b259673b541</code></td><td>Windows</td><td>0</td><td>0,350</td><td>0</td></tr>
+<tr><td>26</td><td><code title="68362981887f900285a89e619e57a1c08fbcf93857abcd07e1e330cd4f2cc6bd">68362981887f</code></td><td>Windows</td><td>0</td><td>0,195</td><td>0</td></tr>
+<tr><td>27</td><td><code title="de18aad7759e1daf3fc2174a8d2f822a13523315098a7ac090ba676d810d31c3">de18aad7759e</code></td><td>Windows</td><td>0</td><td>0,325</td><td>0</td></tr>
+<tr><td>28</td><td><code title="637412c9ad1ba0e66cac1895d56cacc30426102b1a9a4f30bfc540958fc08933">637412c9ad1b</code></td><td>Windows</td><td>0</td><td>0,385</td><td>0</td></tr>
+<tr><td>29</td><td><code title="46ab141006c2672f91176080341eb6e13ecfa602223f68c7b770b036fc3ddece">46ab141006c2</code></td><td>Windows</td><td>0</td><td>0,235</td><td>0</td></tr>
+<tr><td>30</td><td><code title="c89f4d2342a3071c01279d11955aad4bbfc13d37030ee42bd9cb3c4160c107c5">c89f4d2342a3</code></td><td>Windows</td><td>0</td><td>0,145</td><td>0</td></tr>
+<tr><td>31</td><td><code title="16eb6a647d707bfe743f4c6478c49c15dd3516b217a0437bcdfe0b75c79904f7">16eb6a647d70</code></td><td>Windows</td><td>0</td><td>0,195</td><td>0</td></tr>
+<tr><td>32</td><td><code title="94fd6b3e17a22d78f2bb541858e040d3b2b770e06343cc00f48c98183e903104">94fd6b3e17a2</code></td><td>Windows</td><td>0</td><td>0,185</td><td>0</td></tr>
+<tr><td>33</td><td><code title="7b79171410482f410b7572c58edb7fd39326f7150c7c6882249b1cf9d7c970f0">7b7917141048</code></td><td>Windows</td><td>0</td><td>0,115</td><td>0</td></tr>
+<tr><td>34</td><td><code title="8755556c59b208248c80663886324fa4cd4b1f0f982d49c8f849f3ea637f7e4c">8755556c59b2</code></td><td>Windows</td><td>0</td><td>0,405</td><td>0</td></tr>
+<tr><td>35</td><td><code title="5b97c39d87ad627c53023bfebb0ea1b5227c3f4e86e3bf06b23f3e4b0d6726e2">5b97c39d87ad</code></td><td>Windows</td><td>0</td><td>0,125</td><td>0</td></tr>
+<tr><td>36</td><td><code title="ae7b1e298a6e38f0a3428151bfc5565ede50a8d98dafaa147b13cf89c61f2ddd">ae7b1e298a6e</code></td><td>Windows</td><td>0</td><td>0,375</td><td>0</td></tr>
+<tr><td>37</td><td><code title="1043111ff07814b0d3439561b4cee5d7ec1799a7a0a419949fee707666f6dded">1043111ff078</code></td><td>Windows</td><td>0</td><td>0,120</td><td>0</td></tr>
+<tr><td>38</td><td><code title="4eaffbc39de50e320a284298241e885820e8125b25da7cf453d35eeb4250b99d">4eaffbc39de5</code></td><td>Windows</td><td>0</td><td>0,195</td><td>0</td></tr>
+<tr><td>39</td><td><code title="d1c6ec7f394b59d067dfd47a6a65978e4c2cc73437457a4b78209e5f516471cc">d1c6ec7f394b</code></td><td>Windows</td><td>0</td><td>0,115</td><td>0</td></tr>
+<tr><td>40</td><td><code title="bb2930598067ccf0a4a0d30da17ae5bbb44639b300a9aa334c4e0857437883b1">bb2930598067</code></td><td>Windows</td><td>0</td><td>0,140</td><td>0</td></tr>
+<tr><td>41</td><td><code title="04fc7d9c0c6586ad5d08a3224b2afde2dab8203257a1499948870f5d4b06b6f2">04fc7d9c0c65</code></td><td>Windows</td><td>0</td><td>0,135</td><td>0</td></tr>
+<tr><td>42</td><td><code title="e6c20451167b160c70bd03f7fff6b40b20e69be567cddbcfc48a7aa7365fbaa1">e6c20451167b</code></td><td>Windows</td><td>0</td><td>0,135</td><td>0</td></tr>
+<tr><td>43</td><td><code title="4ad9e718008a7eb006a3659ec9fae8838860db6ac805e447f72d5f238143d35e">4ad9e718008a</code></td><td>Windows</td><td>0</td><td>0,135</td><td>0</td></tr>
+<tr><td>44</td><td><code title="23692fe79cb8e509356399155f22016e067c68b79c94cf149b4b3aadc7934469">23692fe79cb8</code></td><td>Windows</td><td>0</td><td>0,140</td><td>0</td></tr>
+<tr><td>45</td><td><code title="9f2251424d855579c2e2ca78486ff4dd1df807e6f02fd5e513065225e44ad4c6">9f2251424d85</code></td><td>Windows</td><td>0</td><td>0,150</td><td>0</td></tr>
+<tr><td>46</td><td><code title="20330d3ca71d58f4aeb432676cb6a3d5b97005954e45132fb083e90782efdd50">20330d3ca71d</code></td><td>Windows</td><td>0</td><td>0,105</td><td>0</td></tr>
+<tr><td>47</td><td><code title="bd5f35555de04ffcc3564dbe10711acb7010accc40132be616a519c29b9538b4">bd5f35555de0</code></td><td>Windows</td><td>0</td><td>0,090</td><td>0</td></tr>
+<tr><td>48</td><td><code title="340b7df12c0afc58708a5adba76e702613dee6c8c30399920efe72146e7e44d7">340b7df12c0a</code></td><td>Windows</td><td>0</td><td>0,230</td><td>0</td></tr>
+<tr><td>49</td><td><code title="bdd22eb9ccd52f0de20cb14fc0f4797177147328d3d512634d9713c33efd2069">bdd22eb9ccd5</code></td><td>Windows</td><td>0</td><td>0,180</td><td>0</td></tr>
+<tr><td>50</td><td><code title="1c68faaec49d0bd906cb90ece20ad2ee44f0339c8ae59a3128dcde6d25c71baa">1c68faaec49d</code></td><td>Windows</td><td>0</td><td>0,360</td><td>0</td></tr>
+<tr><td>51</td><td><code title="a6797c873af8f7fefe1352876113cd912e329759e838cf2f49ecd7bdf4bf4f26">a6797c873af8</code></td><td>Windows</td><td>0</td><td>0,190</td><td>0</td></tr>
+<tr><td>52</td><td><code title="a0aa24228552ce2538483b0299013f2d335ab91e6c81b86cd0d643c89bec58ee">a0aa24228552</code></td><td>Windows</td><td>0</td><td>0,210</td><td>0</td></tr>
+<tr><td>53</td><td><code title="dcfdd67bf3244ff86cadaaea50b43cce5479014ea2021c0c2fb40b7c856e5603">dcfdd67bf324</code></td><td>Windows</td><td>0</td><td>0,130</td><td>0</td></tr>
+<tr><td>54</td><td><code title="ccc68738cc7da7516a9c8b35c23cff8b9c278e8b059c698fa2c4be31c7a5a4e4">ccc68738cc7d</code></td><td>Windows</td><td>0</td><td>0,140</td><td>0</td></tr>
+<tr><td>55</td><td><code title="e9c4ba116346970f6c45589f899bcbb207c5fedab797fba1336761b64121b5ba">e9c4ba116346</code></td><td>Windows</td><td>0</td><td>0,380</td><td>0</td></tr>
+<tr><td>56</td><td><code title="2b34f8efb772639ed63069118b8b127b0d71619ad05a7429bddfe037778a0594">2b34f8efb772</code></td><td>Windows</td><td>0</td><td>0,085</td><td>0</td></tr>
+<tr><td>57</td><td><code title="d9f2ba1dcf3e56329de55f315eeec4bc196358bc0c3e3ddc635d1af862eb07a7">d9f2ba1dcf3e</code></td><td>Windows</td><td>0</td><td>0,095</td><td>0</td></tr>
+<tr><td>58</td><td><code title="739b2dd012ea183895cc01116906f339c9aa1c0baabf6f22c8e59e25a0c12917">739b2dd012ea</code></td><td>Windows</td><td>0</td><td>0,140</td><td>0</td></tr>
+<tr><td>59</td><td><code title="3ae4009d8722649281c1f352cfd65186198fc6ee8fd62b436869789f8d06d348">3ae4009d8722</code></td><td>Windows</td><td>0</td><td>0,125</td><td>0</td></tr>
+<tr><td>60</td><td><code title="99660e380163afbf4d66341364909f904e9695ba2872b5dc1df575498d2bd344">99660e380163</code></td><td>Windows</td><td>0</td><td>0,090</td><td>0</td></tr>
+<tr><td>61</td><td><code title="2d7ce2dd4a9ce5fbed2c150720280cf50808b0cd5d7d988cdaaf5bd1e9e292f3">2d7ce2dd4a9c</code></td><td>Windows</td><td>0</td><td>0,185</td><td>0</td></tr>
+<tr><td>62</td><td><code title="0dab54a90bf52eb64f8eb50d94298f2c55d04682369c93107315ad91a3c6d642">0dab54a90bf5</code></td><td>Windows</td><td>0</td><td>0,145</td><td>0</td></tr>
+<tr><td>63</td><td><code title="0698e50fc9e661a29476f737375753576d321ea6f15d19579f8fb8746db59e50">0698e50fc9e6</code></td><td>Windows</td><td>0</td><td>0,155</td><td>0</td></tr>
+<tr><td>64</td><td><code title="983502c17475814cccc6d8b41a87b62b28ded6dce680a67dd6ee44b367e20a1a">983502c17475</code></td><td>Windows</td><td>0</td><td>0,195</td><td>0</td></tr>
+<tr><td>65</td><td><code title="cf5ae95c9fdafe5f0cc9d7010412e84502fe66ad60f57dfdf68735b9315ff444">cf5ae95c9fda</code></td><td>Windows</td><td>0</td><td>0,145</td><td>0</td></tr>
+<tr><td>66</td><td><code title="5565739217384a518e938b75e5283a853f6a20132f39e74e90088dbbf5cb5108">556573921738</code></td><td>Windows</td><td>0</td><td>0,140</td><td>0</td></tr>
+<tr><td>67</td><td><code title="d6e40b4ed7c0bc8ac18b15d265ed2edab9efc260332ef0a98623f943be3a43fa">d6e40b4ed7c0</code></td><td>Windows</td><td>0</td><td>0,110</td><td>0</td></tr>
+<tr><td>68</td><td><code title="58189cbd4e6dc0c7d8e66b6a6f75652fc9f4afc7ce0eba7d67d8c3feb0d5381f">58189cbd4e6d</code></td><td>Windows</td><td>0</td><td>0,050</td><td>0</td></tr>
+<tr><td>69</td><td><code title="3bf20bc5a208dfa1ea26a042fd0010b1268dcfedc94ed775f11890bc1d95e717">3bf20bc5a208</code></td><td>Windows</td><td>0</td><td>0,080</td><td>0</td></tr>
+<tr><td>70</td><td><code title="d3254833f27c07aba89adf18df3d01baeec74d0983edf5b6045cadaa0e7d2419">d3254833f27c</code></td><td>Windows</td><td>0</td><td>0,115</td><td>0</td></tr>
+<tr><td>71</td><td><code title="c8ea4f69c1615a5d421a15c89ca9742c815063036cf397e67d416998e1960ed5">c8ea4f69c161</code></td><td>Windows</td><td>0</td><td>0,125</td><td>0</td></tr>
+<tr><td>72</td><td><code title="953d3fb33de86c0318e0e15cbdcb32c2f3682b96b723f2a84454f4ab13f09ed8">953d3fb33de8</code></td><td>Windows</td><td>0</td><td>0,135</td><td>0</td></tr>
+<tr><td>73</td><td><code title="22d1471ed17c681aa5580c59712005e1c70ef9c306cbcad245a64f7dfae47847">22d1471ed17c</code></td><td>Windows</td><td>0</td><td>0,460</td><td>0</td></tr>
+<tr><td>74</td><td><code title="d2df044b73e57cb2ffab4beae33355301b124b7ca45861c683b97d376019d717">d2df044b73e5</code></td><td>Windows</td><td>0</td><td>0,140</td><td>0</td></tr>
+<tr><td>75</td><td><code title="69644ab12ecc3a89bc2db5dc8198a506647d14f5b44745bced02eafac362e8cf">69644ab12ecc</code></td><td>Windows</td><td>0</td><td>0,410</td><td>0</td></tr>
+<tr><td>76</td><td><code title="fbeabc298ecdea381161a1da6881923b29fd7b1861a7b1779ce8011e401f8f81">fbeabc298ecd</code></td><td>Windows</td><td>0</td><td>0,325</td><td>0</td></tr>
+<tr><td>77</td><td><code title="f69d991e47258d5cc58be3a38881a4d849168c61b41e491b2eca05b0e6667ca3">f69d991e4725</code></td><td>Windows</td><td>0</td><td>0,115</td><td>0</td></tr>
+<tr><td>78</td><td><code title="a9cc2b03783896c6596d8f4e4cc3db555a9096264bc8253478d1f0f0fbb2b74b">a9cc2b037838</code></td><td>Windows</td><td>0</td><td>0,080</td><td>0</td></tr>
+<tr><td>79</td><td><code title="e68aa9ecd4ecf58618ef794a9b493b5d070ccd5b435b7b850c95a3302c39fa59">e68aa9ecd4ec</code></td><td>Windows</td><td>0</td><td>0,080</td><td>0</td></tr>
+<tr><td>80</td><td><code title="074b4a36e0cc697e4146ea3873bfd25ebb067f2a937930e4d8393340f84f0d32">074b4a36e0cc</code></td><td>Windows</td><td>0</td><td>0,080</td><td>0</td></tr>
+<tr><td>81</td><td><code title="f3f0645ed6cf3421520787846a8d0f66367522b4ec2c34021a1a11373d229712">f3f0645ed6cf</code></td><td>Windows</td><td>0</td><td>0,145</td><td>0</td></tr>
+<tr><td>82</td><td><code title="b11778898a18c8a6a24af153743060e1569f443ad73943bc4292eda844c80e2e">b11778898a18</code></td><td>Windows</td><td>0</td><td>0,080</td><td>0</td></tr>
+<tr><td>83</td><td><code title="b2191c32538842d3fdeff972e5a77527fa35d69fa400aad2aa2798b86fc6cf2a">b2191c325388</code></td><td>Windows</td><td>0</td><td>0,085</td><td>0</td></tr>
+<tr><td>84</td><td><code title="e9e387db5c134dd7779379f56e0eb4069e4d8196bdfcc6809197dcd3faaeca40">e9e387db5c13</code></td><td>Windows</td><td>0</td><td>0,110</td><td>0</td></tr>
+<tr><td>85</td><td><code title="a6b2cfde3e3de872d9edd6a16710ed6c8ee32a0dfcf57322b27b3da8d18ae71a">a6b2cfde3e3d</code></td><td>Windows</td><td>0</td><td>0,145</td><td>0</td></tr>
+<tr><td>86</td><td><code title="6f40d54bb080682873abe138800c0ecce4d7bd1983fdde100f17798a2291a90f">6f40d54bb080</code></td><td>Windows</td><td>0</td><td>0,150</td><td>0</td></tr>
+<tr><td>87</td><td><code title="5b223b5bd106ff17c7817858cb6c371a055b54486e4c351ca952d6cd83a2da88">5b223b5bd106</code></td><td>Windows</td><td>0</td><td>0,065</td><td>0</td></tr>
+<tr><td>88</td><td><code title="5ad606bcbbbdb95dda19c955e4129b436295cac249e2370fee3d0285d387cf55">5ad606bcbbbd</code></td><td>Windows</td><td>0</td><td>0,085</td><td>0</td></tr>
+<tr><td>89</td><td><code title="7dc657c7993a27458687ad84200fc27e4ce15a2276a70280a4bf5e95307eec1d">7dc657c7993a</code></td><td>Windows</td><td>0</td><td>0,130</td><td>0</td></tr>
+<tr><td>90</td><td><code title="554c1d741dd0a77140e1a9d4dc8e0a121f7ba6529b08e3b512aa1d65357f9ebc">554c1d741dd0</code></td><td>Windows</td><td>0</td><td>0,140</td><td>0</td></tr>
+<tr><td>91</td><td><code title="76cbfcc7affca93ba768b19a058c5459208ebf67a30ae9a81cb83401a52299a3">76cbfcc7affc</code></td><td>Windows</td><td>0</td><td>0,180</td><td>0</td></tr>
+<tr><td>92</td><td><code title="c09a976e22be8847e57a277ea54ef596b7f6f315e4e7297ca8f831079d4d904f">c09a976e22be</code></td><td>Windows</td><td>0</td><td>0,125</td><td>0</td></tr>
+<tr><td>93</td><td><code title="96e7e1a3f0f4f6fc6bda3527ab8a739d6dfcab8e534aa7a02b023daebb3c0775">96e7e1a3f0f4</code></td><td>Windows</td><td>0</td><td>0,360</td><td>0</td></tr>
+<tr><td>94</td><td><code title="b99d61d874728edc0918ca0eb10eab93d381e7367e377406e65963366c874450">b99d61d87472</code></td><td>Windows</td><td>0</td><td>0,180</td><td>0</td></tr>
+<tr><td>95</td><td><code title="14bcc1901c5cca8e91a6400050308752916ac861bdd52cf3a44dc7ef46830282">14bcc1901c5c</code></td><td>Windows</td><td>0</td><td>0,100</td><td>0</td></tr>
+</tbody></table></div></details>
+<h2>03 &nbsp; Đối chiếu các lượt chạy</h2><small>Mục 4.7.1 · Ba lượt đầu phân tích cùng một tệp .NET. Hai lượt cuối dùng mẫu bài 1b.</small>
+<div class="box"><table><tr><th>Lượt phân tích</th><th>Điểm RF</th><th>Thời gian</th><th>Nhận định</th><th>Hồ sơ</th></tr>
+<tr><td><a href="01_Agent_v1.8/desktop_report.md">Agent v1.8 · lượt chính</a></td><td>0,115</td><td>87,000 s</td><td>5</td><td><a href="01_Agent_v1.8/desktop_report.json">JSON</a></td></tr>
+<tr><td><a href="03_Doi_chieu/01_Agent_ban_dau/desktop_report.md">Agent trước khi kiểm tra bằng chứng</a></td><td>0,115</td><td>70,390 s</td><td>2</td><td><a href="03_Doi_chieu/01_Agent_ban_dau/desktop_report.json">JSON</a></td></tr>
+<tr><td><a href="03_Doi_chieu/02_Agent_v1.7/desktop_report.md">Agent v1.7 · lượt bổ sung</a></td><td>0,115</td><td>80,843 s</td><td>3</td><td><a href="03_Doi_chieu/02_Agent_v1.7/desktop_report.json">JSON</a></td></tr>
+<tr><td><a href="03_Doi_chieu/03_Bai1b_RF/desktop_report.md">Mẫu bài 1b · RF nhanh</a></td><td>0,860</td><td>0,187 s</td><td>—</td><td><a href="03_Doi_chieu/03_Bai1b_RF/desktop_report.json">JSON</a></td></tr>
+<tr><td><a href="03_Doi_chieu/04_Bai1b_Agent/desktop_report.md">Mẫu bài 1b · Agent</a></td><td>0,860</td><td>97,140 s</td><td>2</td><td><a href="03_Doi_chieu/04_Bai1b_Agent/desktop_report.json">JSON</a></td></tr>
+</table></div><p>Hai nhận định của bản đầu vượt quá bằng chứng do công cụ cung cấp. Khi trình bày phần cải tiến, hãy đối chiếu bản đầu với v1.8. Số nhận định chỉ cho biết số mục đã xuất.</p>
+<h2>04 &nbsp; Kiểm thử xử lý lỗi</h2><small>Mục 4.7.2 · Bảng 4.11</small><p>13 ca giả lập kiểm tra cách ứng dụng xử lý lỗi. Mười ca đầu dừng trước khi có dự đoán. Ba ca cuối giữ kết quả RF và không xuất nhận định của Agent. Cả 13 ca đều nằm ngoài phép đo E2.</p>
+<details><summary>Xem báo cáo của 13 ca kiểm thử</summary><table><tr><th>Ca</th><th>Tình huống</th><th>Trạng thái</th></tr>
+<tr><td>01</td><td><a href="04_Kiem_thu_gia_lap/01_test_bad_input_never_becomes_a0/desktop_report.json">Thiếu tệp đầu vào</a></td><td><code>error</code></td></tr>
+<tr><td>02</td><td><a href="04_Kiem_thu_gia_lap/02_test_bad_input_never_becomes_a1/desktop_report.json">Đầu vào là thư mục</a></td><td><code>error</code></td></tr>
+<tr><td>03</td><td><a href="04_Kiem_thu_gia_lap/03_test_bad_input_never_becomes_a2/desktop_report.json">Tệp vượt quá 20 MiB</a></td><td><code>error</code></td></tr>
+<tr><td>04</td><td><a href="04_Kiem_thu_gia_lap/04_test_bad_input_never_becomes_a3/desktop_report.json">Thiếu chữ ký MZ</a></td><td><code>error</code></td></tr>
+<tr><td>05</td><td><a href="04_Kiem_thu_gia_lap/05_test_bad_input_never_becomes_a4/desktop_report.json">Đường dẫn chuyển hướng</a></td><td><code>error</code></td></tr>
+<tr><td>06</td><td><a href="04_Kiem_thu_gia_lap/06_test_file_changed_while_copyin0/desktop_report.json">Tệp thay đổi khi sao chép · ca 1</a></td><td><code>error</code></td></tr>
+<tr><td>07</td><td><a href="04_Kiem_thu_gia_lap/07_test_file_changed_while_copyin1/desktop_report.json">Tệp thay đổi khi sao chép · ca 2</a></td><td><code>error</code></td></tr>
+<tr><td>08</td><td><a href="04_Kiem_thu_gia_lap/08_test_release_change_rejected_b0/desktop_report.json">Thay đổi bản ghi phiên bản</a></td><td><code>error</code></td></tr>
+<tr><td>09</td><td><a href="04_Kiem_thu_gia_lap/09_test_release_change_rejected_b1/desktop_report.json">Thay đổi mô hình</a></td><td><code>error</code></td></tr>
+<tr><td>10</td><td><a href="04_Kiem_thu_gia_lap/10_test_release_change_rejected_b2/desktop_report.json">Thay đổi cấu hình</a></td><td><code>error</code></td></tr>
+<tr><td>11</td><td><a href="04_Kiem_thu_gia_lap/11_test_agent_preparation_failure0/desktop_report.json">Dịch vụ Ollama không sẵn sàng</a></td><td><code>needs_review</code></td></tr>
+<tr><td>12</td><td><a href="04_Kiem_thu_gia_lap/12_test_real_core_agent_with_fake1/desktop_report.json">Phản hồi sai định dạng JSON</a></td><td><code>needs_review</code></td></tr>
+<tr><td>13</td><td><a href="04_Kiem_thu_gia_lap/13_test_real_core_agent_with_fake6/desktop_report.json">Phản hồi có trường ngoài quy định</a></td><td><code>needs_review</code></td></tr>
+</table></details><h2>05 &nbsp; Tài liệu và nguồn số liệu</h2>
+<details><summary>Dữ liệu và quy trình chia tập</summary><ul>
+<li><a href="05_Tai_lieu_thuc_nghiem/VM_INTAKE.md">Inventory bộ mẫu Buổi 02 trong FLARE VM</a></li>
+<li><a href="05_Tai_lieu_thuc_nghiem/VM_REVIEWED_DATASET.md">Dataset reviewed đầu tiên trong FLARE VM</a></li>
+<li><a href="05_Tai_lieu_thuc_nghiem/VM_DEV_FEATURES.md">Đặc trưng dev đầu tiên trong FLARE VM</a></li>
+</ul></details>
+<details><summary>Thí nghiệm Random Forest</summary><ul>
+<li><a href="05_Tai_lieu_thuc_nghiem/VM_RF_BASELINE.md">RF baseline đầu tiên trên dev trong FLARE VM</a></li>
+<li><a href="05_Tai_lieu_thuc_nghiem/VM_CV_PAIR.md">Hai lỗi CV và công cụ đã tìm thấy trong FLARE VM</a></li>
+<li><a href="05_Tai_lieu_thuc_nghiem/RF_DEV_EXPERIMENT.md">Phép thử cải tiến RF giới hạn trên dev</a></li>
+<li><a href="05_Tai_lieu_thuc_nghiem/RF_IMPORT_EXPERIMENT.md">Phép thử RF với import presence giới hạn trên dev</a></li>
+<li><a href="05_Tai_lieu_thuc_nghiem/RF_IMPORT_AUDIT.md">Rà báo cáo import trước khi fit candidate</a></li>
+<li><a href="05_Tai_lieu_thuc_nghiem/RF_IMPORT_CANDIDATE.md">Mô hình ứng viên RF với từ điển import cố định</a></li>
+<li><a href="05_Tai_lieu_thuc_nghiem/VM_CANDIDATE_RELEASE_READY.md">Hồ sơ khóa candidate đã tạo trong FLARE VM</a></li>
+</ul></details>
+<details><summary>Phân tích bằng Agent</summary><ul>
+<li><a href="05_Tai_lieu_thuc_nghiem/DANH_GIA_HAI_VONG_AGENT.md">Đánh giá thủ công hai vòng Agent trên DEV</a></li>
+<li><a href="05_Tai_lieu_thuc_nghiem/KET_QUA_AGENT_DESKTOP.md">Kết quả Agent + công cụ trong AgentRF Desktop</a></li>
+<li><a href="05_Tai_lieu_thuc_nghiem/DESKTOP_THREAT_EVIDENCE.md">Bằng chứng tĩnh trong AgentRF Desktop</a></li>
+</ul></details>
+<details><summary>Tài liệu đối chiếu bổ sung</summary><ul>
+<li><a href="05_Tai_lieu_thuc_nghiem/REVIEWED_DATASET.md">Duyệt bộ lab và bổ sung đối chứng Windows</a></li>
+<li><a href="05_Tai_lieu_thuc_nghiem/AGENT_IMPORT_INTEGRATION.md">Tích hợp RF import candidate vào Agent</a></li>
+<li><a href="05_Tai_lieu_thuc_nghiem/KET_QUA_KIEM_TRA.md">Trạng thái bản đầu và kết quả kiểm tra</a></li>
+</ul></details>
+<details><summary>Mã lượt chạy và thư mục xuất ban đầu</summary>
+<p><b>Agent v1.8 · lượt chính</b><br><code>desktop-8d45c0422ad647fdbb6edb93f2e172dd<br>agentrf-report-b2f1c0336693429496dc080302dcd99f</code></p>
+<p><b>Agent trước khi kiểm tra bằng chứng</b><br><code>desktop-8c01e276ce8c4c78a6e22e5ae7794807<br>agentrf-report-fa0dba62bc084b73ad83a874a9ef7eb1</code></p>
+<p><b>Agent v1.7 · lượt bổ sung</b><br><code>desktop-4a1ca6ec38424dcbacd7e56d75bf16b9<br>agentrf-report-3bf381699a7a45e5824b3140b0631136</code></p>
+<p><b>Mẫu bài 1b · RF nhanh</b><br><code>desktop-7baa67cbc8094e6c807ce1681e309ac4<br>agentrf-report-c47349f674ae403b8145bfe9b927efb6</code></p>
+<p><b>Mẫu bài 1b · Agent</b><br><code>desktop-4885bea5ecef41d6a536a50fe2cd5587<br>agentrf-report-2312907049b24346a6c52cd257e7a681</code></p>
+</details><p><small>Bản công khai đã ẩn tên tài khoản, đường dẫn cá nhân, mã tệp đính kèm và địa chỉ liên hệ trong một số nhật ký. Ba tệp E2 giữ nguyên từng byte. Các mã băm trong báo cáo cũ mô tả bản gốc. Dùng SHA256SUMS.txt để kiểm tra bản công khai. Tệp hậu kiểm DEV là phần JSON trích từ đầu ra PowerShell. Các ghi chú kỹ thuật phản ánh từng giai đoạn, một số liên kết trỏ về kho mã nguồn hoặc máy ảo. Gói này chỉ chứa tài liệu, nhật ký và luật dạng văn bản, không kèm tệp mẫu EXE hay mô hình thực thi.</small></p>
+<p><a href="SHA256SUMS.txt">Xem danh sách mã SHA-256</a></p></main></html>

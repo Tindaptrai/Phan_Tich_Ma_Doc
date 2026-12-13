@@ -1,0 +1,20 @@
+{
+  "backend": "ollama",
+  "ollama": {
+    "url": "http://127.0.0.1:11434",
+    "model": "qwen2.5:3b-instruct",
+    "mode": "schema",
+    "timeout_seconds": 120,
+    "cpu_only": true
+  },
+  "max_steps": 6,
+  "tools": {
+    "diec": "C:\\Tools\\die\\diec.exe",
+    "capa": "C:\\Tools\\capa\\capa.exe",
+    "floss": "C:\\Tools\\FLOSS\\floss.exe",
+    "yara": null,
+    "yara_rules": null,
+    "timeout_seconds": 120,
+    "max_output_bytes": 1048576
+  }
+}

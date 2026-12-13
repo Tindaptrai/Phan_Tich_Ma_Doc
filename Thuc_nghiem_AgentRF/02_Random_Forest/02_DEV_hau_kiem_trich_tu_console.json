@@ -1,0 +1,402 @@
+{
+  "output": "C:\\Lab\\AgentRF\\runs\\rf-import-audit-2d3f67c4727940d785f036b8e795d28f",
+  "status": "saved_report_audit_passed_no_model_published",
+  "domain": "course_lab",
+  "dev_rows": 45,
+  "held_out_rows": 95,
+  "split_fingerprint": "9aa8fc83c55e1ecf0e901675fb18401a535b2c41280c56d54b0998ceca0ea347",
+  "vocabularies_verified": 15,
+  "baseline_metrics": {
+    "tp": 11,
+    "fp": 3,
+    "tn": 27,
+    "fn": 4,
+    "support_positive": 15,
+    "support_negative": 30,
+    "precision": 0.7857142857142857,
+    "recall": 0.7333333333333333,
+    "f1": 0.7586206896551724,
+    "fpr": 0.1,
+    "accuracy": 0.8444444444444444,
+    "na_reasons": {}
+  },
+  "nested_metrics": {
+    "tp": 15,
+    "fp": 0,
+    "tn": 30,
+    "fn": 0,
+    "support_positive": 15,
+    "support_negative": 30,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "na_reasons": {}
+  },
+  "baseline_reproduced": true,
+  "promising_gate": {
+    "baseline_f1": 0.7586206896551724,
+    "maximum_fp": 3,
+    "minimum_tp": 11,
+    "passed": true,
+    "rule": "nested F1 > baseline F1 AND nested TP >= baseline TP AND nested FP <= baseline FP"
+  },
+  "outer_choices": [
+    {
+      "outer_fold": 1,
+      "representation": "baseline21_import_presence"
+    },
+    {
+      "outer_fold": 2,
+      "representation": "baseline21_import_presence"
+    },
+    {
+      "outer_fold": 3,
+      "representation": "baseline21_import_presence"
+    }
+  ],
+  "full_dev_selection": {
+    "representation": "baseline21_import_presence",
+    "metrics": {
+      "accuracy": 1.0,
+      "f1": 1.0,
+      "fn": 0,
+      "fp": 0,
+      "fpr": 0.0,
+      "na_reasons": {},
+      "precision": 1.0,
+      "recall": 1.0,
+      "support_negative": 30,
+      "support_positive": 15,
+      "tn": 30,
+      "tp": 15
+    },
+    "interpretation": "Full-DEV selection CV is optimistic; not an independent nested estimate or fitted model."
+  },
+  "baseline_error_count": 7,
+  "fixed_baseline_error_count": 7,
+  "baseline_error_cases": [
+    {
+      "sample_id": "s-20e1002549d95f9290a031fd631e330149aca0904637bb910cd1a1ceb59d33c9",
+      "sha256": "20e1002549d95f9290a031fd631e330149aca0904637bb910cd1a1ceb59d33c9",
+      "label": 1,
+      "fold": 3,
+      "baseline_score": 0.25,
+      "baseline_prediction": 0,
+      "nested_score": 0.595,
+      "nested_prediction": 1,
+      "selected_representation": "baseline21_import_presence",
+      "error_type": "FN",
+      "nested_fixed": true
+    },
+    {
+      "sample_id": "s-14888e3f625b789c7232b44b59107e1d6c2aa79795524522e31aab32f2c585d7",
+      "sha256": "14888e3f625b789c7232b44b59107e1d6c2aa79795524522e31aab32f2c585d7",
+      "label": 1,
+      "fold": 3,
+      "baseline_score": 0.13,
+      "baseline_prediction": 0,
+      "nested_score": 0.545,
+      "nested_prediction": 1,
+      "selected_representation": "baseline21_import_presence",
+      "error_type": "FN",
+      "nested_fixed": true
+    },
+    {
+      "sample_id": "s-2b18c3d08b005ea2663934123c303fa043c2961f6d14f7291204f556b1751ef7",
+      "sha256": "2b18c3d08b005ea2663934123c303fa043c2961f6d14f7291204f556b1751ef7",
+      "label": 1,
+      "fold": 3,
+      "baseline_score": 0.095,
+      "baseline_prediction": 0,
+      "nested_score": 0.545,
+      "nested_prediction": 1,
+      "selected_representation": "baseline21_import_presence",
+      "error_type": "FN",
+      "nested_fixed": true
+    },
+    {
+      "sample_id": "s-b186ea00a9a4a5fa20f998b93df4fab5f63a0727cc2208030062645ccc3f8b5f",
+      "sha256": "b186ea00a9a4a5fa20f998b93df4fab5f63a0727cc2208030062645ccc3f8b5f",
+      "label": 1,
+      "fold": 2,
+      "baseline_score": 0.255,
+      "baseline_prediction": 0,
+      "nested_score": 0.885,
+      "nested_prediction": 1,
+      "selected_representation": "baseline21_import_presence",
+      "error_type": "FN",
+      "nested_fixed": true
+    },
+    {
+      "sample_id": "s-b63e053ca2a1800517a3e08076660c61a40f4e80c77147f152e4b24392e820d3",
+      "sha256": "b63e053ca2a1800517a3e08076660c61a40f4e80c77147f152e4b24392e820d3",
+      "label": 0,
+      "fold": 3,
+      "baseline_score": 0.755,
+      "baseline_prediction": 1,
+      "nested_score": 0.165,
+      "nested_prediction": 0,
+      "selected_representation": "baseline21_import_presence",
+      "error_type": "FP",
+      "nested_fixed": true
+    },
+    {
+      "sample_id": "s-615aa906a909bc7e17332feb97eec1c684448b7d0763f1b690a450162048bd9d",
+      "sha256": "615aa906a909bc7e17332feb97eec1c684448b7d0763f1b690a450162048bd9d",
+      "label": 0,
+      "fold": 1,
+      "baseline_score": 0.67,
+      "baseline_prediction": 1,
+      "nested_score": 0.245,
+      "nested_prediction": 0,
+      "selected_representation": "baseline21_import_presence",
+      "error_type": "FP",
+      "nested_fixed": true
+    },
+    {
+      "sample_id": "s-280b33954cf6e1eda49f88d203548665f2951aacc0d38a722c1d58234788a786",
+      "sha256": "280b33954cf6e1eda49f88d203548665f2951aacc0d38a722c1d58234788a786",
+      "label": 0,
+      "fold": 1,
+      "baseline_score": 0.62,
+      "baseline_prediction": 1,
+      "nested_score": 0.3,
+      "nested_prediction": 0,
+      "selected_representation": "baseline21_import_presence",
+      "error_type": "FP",
+      "nested_fixed": true
+    }
+  ],
+  "token_audit_rows": 35,
+  "top_separating_tokens": [
+    {
+      "token": "api:kernel32.dll!GetComputerNameA",
+      "dev_positive_present": 15,
+      "dev_negative_present": 0,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 1.0,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:kernel32.dll!GetModuleFileNameA",
+      "dev_positive_present": 15,
+      "dev_negative_present": 0,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 1.0,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:advapi32.dll!RegSetValueExA",
+      "dev_positive_present": 10,
+      "dev_negative_present": 0,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.6666666666666666,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:kernel32.dll!CloseHandle",
+      "dev_positive_present": 9,
+      "dev_negative_present": 0,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.6,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:kernel32.dll!CreateToolhelp32Snapshot",
+      "dev_positive_present": 9,
+      "dev_negative_present": 0,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.6,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:kernel32.dll!FindClose",
+      "dev_positive_present": 0,
+      "dev_negative_present": 18,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.6,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:kernel32.dll!FindFirstFileA",
+      "dev_positive_present": 0,
+      "dev_negative_present": 18,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.6,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:kernel32.dll!Process32First",
+      "dev_positive_present": 9,
+      "dev_negative_present": 0,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.6,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:kernel32.dll!Process32Next",
+      "dev_positive_present": 9,
+      "dev_negative_present": 0,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.6,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:kernel32.dll!GetTickCount",
+      "dev_positive_present": 0,
+      "dev_negative_present": 17,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.5666666666666667,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:user32.dll!MessageBoxA",
+      "dev_positive_present": 0,
+      "dev_negative_present": 17,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.5666666666666667,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:wininet.dll!HttpOpenRequestA",
+      "dev_positive_present": 15,
+      "dev_negative_present": 13,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.5666666666666667,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:wininet.dll!HttpSendRequestA",
+      "dev_positive_present": 15,
+      "dev_negative_present": 13,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.5666666666666667,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:wininet.dll!InternetCloseHandle",
+      "dev_positive_present": 15,
+      "dev_negative_present": 13,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.5666666666666667,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:wininet.dll!InternetConnectA",
+      "dev_positive_present": 15,
+      "dev_negative_present": 13,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.5666666666666667,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:wininet.dll!InternetOpenA",
+      "dev_positive_present": 15,
+      "dev_negative_present": 13,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.5666666666666667,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:wininet.dll!InternetReadFile",
+      "dev_positive_present": 15,
+      "dev_negative_present": 13,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.5666666666666667,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "dll:user32.dll",
+      "dev_positive_present": 0,
+      "dev_negative_present": 17,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.5666666666666667,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "dll:wininet.dll",
+      "dev_positive_present": 15,
+      "dev_negative_present": 13,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.5666666666666667,
+      "flag_crt": false,
+      "flag_math": false,
+      "flag_runtime": false,
+      "flag_build_proxy": false
+    },
+    {
+      "token": "api:api-ms-win-crt-utility-l1-1-0.dll!qsort",
+      "dev_positive_present": 0,
+      "dev_negative_present": 16,
+      "outer_fold_count": 3,
+      "absolute_prevalence_gap": 0.5333333333333333,
+      "flag_crt": true,
+      "flag_math": false,
+      "flag_runtime": true,
+      "flag_build_proxy": true
+    }
+  ],
+  "warnings": [
+    "Saved-metadata consistency audit only; import tokens and RF scores were not independently regenerated.",
+    "No sample paths were opened, resolved or statted; no RF fitting, analyzers, model publication or promotion.",
+    "All 95 held-out source files remain unopened by this audit.",
+    "Adaptive DEV reuse and shared g1/benign templates remain exploratory; perfect DEV metrics do not establish held-out performance.",
+    "CRT/math/runtime/build-proxy flags are human review cues, not malware evidence or automatic removal/relabeling rules."
+  ]
+}

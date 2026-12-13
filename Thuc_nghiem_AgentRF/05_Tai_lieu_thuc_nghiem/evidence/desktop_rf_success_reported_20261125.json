@@ -1,0 +1,43 @@
+{
+  "source": "User-exported desktop report files from FLARE VM",
+  "reported_date": "2026-11-25",
+  "run_id": "desktop-7baa67cbc8094e6c807ce1681e309ac4",
+  "status": "completed",
+  "mode": "rf",
+  "elapsed_seconds": 0.187,
+  "input": {
+    "original_name": "mau_bai1b.exe",
+    "sha256": "edd71c4ea7b15ecf02ad1259cb3ade59407931a7366ae6557a4704e6826c4eda",
+    "size": 22016,
+    "known_role": "unregistered"
+  },
+  "prediction": {
+    "rf_score": 0.86,
+    "binary_prediction": 1,
+    "model_id": "rf-import-candidate-33538d8ba82b4f48961d18b6d2f111d2",
+    "schema_version": "features_v2_import_presence_v1",
+    "domain": "course_lab",
+    "status": "candidate_not_frozen",
+    "feature_count": 56,
+    "import_feature_count": 35
+  },
+  "observations": [
+    {
+      "tool": "inspect_pe",
+      "status": "ok"
+    },
+    {
+      "tool": "predict_rf",
+      "status": "ok"
+    }
+  ],
+  "error_count": 0,
+  "claim_count": 0,
+  "saved_events_match": true,
+  "report_hashes": {
+    "desktop_report.json": "30288f69ed9d48027f237631957790f43a7f02bd75b287a84c9c39d7623cdd99",
+    "desktop_report.md": "5f286ea33b53c145a688eb15d2053e38f392beb438ed578769e627be82edbc6c",
+    "app_events.jsonl": "1a36c8b3c6079aeef2e8d4b1c6206f256e699ecd372cfb4c2bc2a52439836203"
+  },
+  "meaning": "Guest RF-only analysis completed; no live Agent/tool cycle or accuracy estimate from this export."
+}

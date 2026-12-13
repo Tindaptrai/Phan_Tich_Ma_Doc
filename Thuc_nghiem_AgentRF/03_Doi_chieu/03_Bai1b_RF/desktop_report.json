@@ -1,0 +1,280 @@
+{
+  "schema": "agent_rf_desktop_result_v1",
+  "run_id": "desktop-7baa67cbc8094e6c807ce1681e309ac4",
+  "status": "completed",
+  "mode": "rf",
+  "run_dir": "C:\\Lab\\AgentRF\\runs\\desktop-7baa67cbc8094e6c807ce1681e309ac4",
+  "report_dir": "C:\\Lab\\AgentRF\\runs\\desktop-7baa67cbc8094e6c807ce1681e309ac4\\reports",
+  "elapsed_seconds": 0.187,
+  "input": {
+    "original_path": "C:\\Lab\\mau_bai1b.exe",
+    "original_name": "mau_bai1b.exe",
+    "sha256": "edd71c4ea7b15ecf02ad1259cb3ade59407931a7366ae6557a4704e6826c4eda",
+    "size": 22016,
+    "snapshot_path": "C:\\Lab\\AgentRF\\runs\\desktop-7baa67cbc8094e6c807ce1681e309ac4\\input\\sample.exe",
+    "known_role": "unregistered"
+  },
+  "prediction": {
+    "rf_score": 0.86,
+    "binary_prediction": 1,
+    "model_id": "rf-import-candidate-33538d8ba82b4f48961d18b6d2f111d2",
+    "schema_version": "features_v2_import_presence_v1",
+    "domain": "course_lab",
+    "status": "candidate_not_frozen",
+    "feature_count": 56,
+    "import_feature_count": 35
+  },
+  "features": {
+    "kich_thuoc": 22016,
+    "so_section": 11,
+    "entropy_max": 5.565,
+    "entropy_tb": 2.363,
+    "so_dll": 11,
+    "so_import": 61,
+    "so_export": 0,
+    "co_overlay": 0,
+    "kich_thuoc_overlay": 0,
+    "co_tai_nguyen": 1,
+    "so_chuoi": 126,
+    "so_url": 1,
+    "so_duong_dan_reg": 0,
+    "section_la": 1,
+    "api_reg": 0,
+    "api_net": 5,
+    "api_proc": 1,
+    "api_file": 0,
+    "api_dyn": 2,
+    "api_crypt": 0,
+    "api_anti": 1
+  },
+  "observations": [
+    {
+      "id": "o1",
+      "tool": "inspect_pe",
+      "source": "baseline",
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "sha256": "edd71c4ea7b15ecf02ad1259cb3ade59407931a7366ae6557a4704e6826c4eda",
+        "evidence": {
+          "kich_thuoc": {
+            "value": 22016,
+            "location": "Entire file, measured in bytes"
+          },
+          "so_section": {
+            "value": 11,
+            "location": "PE section table"
+          },
+          "entropy_max": {
+            "value": 5.565,
+            "location": "Raw section bytes, maximum Shannon entropy"
+          },
+          "entropy_tb": {
+            "value": 2.363,
+            "location": "Raw section bytes, unweighted mean Shannon entropy"
+          },
+          "so_dll": {
+            "value": 11,
+            "location": "PE import directory, DLL descriptors"
+          },
+          "so_import": {
+            "value": 61,
+            "location": "PE import directory, named and ordinal entries"
+          },
+          "so_export": {
+            "value": 0,
+            "location": "PE export directory, symbols"
+          },
+          "co_overlay": {
+            "value": 0,
+            "location": "pefile overlay start offset",
+            "offset": null
+          },
+          "kich_thuoc_overlay": {
+            "value": 0,
+            "location": "From pefile overlay start offset through end of file",
+            "offset": null
+          },
+          "co_tai_nguyen": {
+            "value": 1,
+            "location": "PE resource directory parsed by pefile"
+          },
+          "so_chuoi": {
+            "value": 126,
+            "location": "Entire file, printable ASCII runs of at least six bytes"
+          },
+          "so_url": {
+            "value": 1,
+            "location": "Printable ASCII runs matching the course URL expression"
+          },
+          "so_duong_dan_reg": {
+            "value": 0,
+            "location": "Printable ASCII runs matching the course registry expressions"
+          },
+          "section_la": {
+            "value": 1,
+            "location": "PE section table, names outside the course section list",
+            "matches": [
+              ".eh_fram"
+            ]
+          },
+          "api_reg": {
+            "value": 0,
+            "location": "PE import directory, names matching the course API group",
+            "matches": []
+          },
+          "api_net": {
+            "value": 5,
+            "location": "PE import directory, names matching the course API group",
+            "matches": [
+              "HttpOpenRequestA",
+              "HttpSendRequestA",
+              "InternetCloseHandle",
+              "InternetConnectA",
+              "InternetOpenA"
+            ]
+          },
+          "api_proc": {
+            "value": 1,
+            "location": "PE import directory, names matching the course API group",
+            "matches": [
+              "CreateProcessA"
+            ]
+          },
+          "api_file": {
+            "value": 0,
+            "location": "PE import directory, names matching the course API group",
+            "matches": []
+          },
+          "api_dyn": {
+            "value": 2,
+            "location": "PE import directory, names matching the course API group",
+            "matches": [
+              "GetProcAddress",
+              "LoadLibraryA"
+            ]
+          },
+          "api_crypt": {
+            "value": 0,
+            "location": "PE import directory, names matching the course API group",
+            "matches": []
+          },
+          "api_anti": {
+            "value": 1,
+            "location": "PE import directory, names matching the course API group",
+            "matches": [
+              "Sleep"
+            ]
+          }
+        },
+        "warnings": [],
+        "error": null,
+        "schema_version": "features_v1_course",
+        "features": {
+          "kich_thuoc": 22016,
+          "so_section": 11,
+          "entropy_max": 5.565,
+          "entropy_tb": 2.363,
+          "so_dll": 11,
+          "so_import": 61,
+          "so_export": 0,
+          "co_overlay": 0,
+          "kich_thuoc_overlay": 0,
+          "co_tai_nguyen": 1,
+          "so_chuoi": 126,
+          "so_url": 1,
+          "so_duong_dan_reg": 0,
+          "section_la": 1,
+          "api_reg": 0,
+          "api_net": 5,
+          "api_proc": 1,
+          "api_file": 0,
+          "api_dyn": 2,
+          "api_crypt": 0,
+          "api_anti": 1
+        }
+      },
+      "evidence_ids": [
+        "o1:kich_thuoc",
+        "o1:so_section",
+        "o1:entropy_max",
+        "o1:entropy_tb",
+        "o1:so_dll",
+        "o1:so_import",
+        "o1:so_export",
+        "o1:co_overlay",
+        "o1:kich_thuoc_overlay",
+        "o1:co_tai_nguyen",
+        "o1:so_chuoi",
+        "o1:so_url",
+        "o1:so_duong_dan_reg",
+        "o1:section_la",
+        "o1:api_reg",
+        "o1:api_net",
+        "o1:api_proc",
+        "o1:api_file",
+        "o1:api_dyn",
+        "o1:api_crypt",
+        "o1:api_anti"
+      ]
+    },
+    {
+      "id": "o2",
+      "tool": "predict_rf",
+      "source": "baseline",
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "prediction": {
+          "rf_score": 0.86,
+          "binary_prediction": 1,
+          "model_id": "rf-import-candidate-33538d8ba82b4f48961d18b6d2f111d2",
+          "schema_version": "features_v2_import_presence_v1",
+          "domain": "course_lab",
+          "status": "candidate_not_frozen",
+          "feature_count": 56,
+          "import_feature_count": 35
+        }
+      },
+      "evidence_ids": [
+        "o2"
+      ]
+    }
+  ],
+  "claims": [],
+  "errors": [],
+  "events": [
+    {
+      "phase": "release",
+      "message": "Verified the fixed external release and immutable RF bundle"
+    },
+    {
+      "phase": "input",
+      "message": "Capturing a bounded read-only input snapshot"
+    },
+    {
+      "phase": "features",
+      "message": "Measuring PE features from the snapshot"
+    },
+    {
+      "phase": "rf",
+      "message": "Scoring with the verified RF bundle; no SLM is used for this prediction"
+    },
+    {
+      "phase": "finished",
+      "message": "Analysis finished: completed"
+    }
+  ],
+  "release": {
+    "record": "C:\\Lab\\AgentRF\\runs\\candidate-release-b345b8f1f6934c58b97fa75c1c13908d\\release.json",
+    "record_sha256": "166315595bb3b035677c3f7a1e310ed90542de4948e3fb9e5027cd7154ce7159",
+    "model_id": "rf-import-candidate-33538d8ba82b4f48961d18b6d2f111d2",
+    "release_status": "frozen_for_course_e2",
+    "artifact_status": "candidate_not_frozen"
+  },
+  "report_files": {
+    "app_json": "C:\\Lab\\AgentRF\\runs\\desktop-7baa67cbc8094e6c807ce1681e309ac4\\reports\\desktop_report.json",
+    "app_md": "C:\\Lab\\AgentRF\\runs\\desktop-7baa67cbc8094e6c807ce1681e309ac4\\reports\\desktop_report.md",
+    "app_events": "C:\\Lab\\AgentRF\\runs\\desktop-7baa67cbc8094e6c807ce1681e309ac4\\reports\\app_events.jsonl"
+  }
+}

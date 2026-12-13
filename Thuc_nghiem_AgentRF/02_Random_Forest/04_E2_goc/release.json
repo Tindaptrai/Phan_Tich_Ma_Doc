@@ -1,0 +1,316 @@
+{
+  "candidate": {
+    "artifact_status": "candidate_not_frozen",
+    "domain": "course_lab",
+    "encoder_version": "ordinary_named_import_presence_v1",
+    "encoding_policy": {
+      "drop_training_constants": true,
+      "max_tokens": 64,
+      "min_df": 2
+    },
+    "feature_names": [
+      "kich_thuoc",
+      "so_section",
+      "entropy_max",
+      "entropy_tb",
+      "so_dll",
+      "so_import",
+      "so_export",
+      "co_overlay",
+      "kich_thuoc_overlay",
+      "co_tai_nguyen",
+      "so_chuoi",
+      "so_url",
+      "so_duong_dan_reg",
+      "section_la",
+      "api_reg",
+      "api_net",
+      "api_proc",
+      "api_file",
+      "api_dyn",
+      "api_crypt",
+      "api_anti",
+      "import_presence:api:api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vsprintf",
+      "import_presence:api:wininet.dll!HttpOpenRequestA",
+      "import_presence:api:wininet.dll!HttpSendRequestA",
+      "import_presence:api:wininet.dll!InternetCloseHandle",
+      "import_presence:api:wininet.dll!InternetConnectA",
+      "import_presence:api:wininet.dll!InternetOpenA",
+      "import_presence:api:wininet.dll!InternetReadFile",
+      "import_presence:dll:wininet.dll",
+      "import_presence:api:api-ms-win-crt-stdio-l1-1-0.dll!fclose",
+      "import_presence:api:api-ms-win-crt-stdio-l1-1-0.dll!fopen",
+      "import_presence:api:advapi32.dll!RegCloseKey",
+      "import_presence:api:advapi32.dll!RegOpenKeyExA",
+      "import_presence:dll:advapi32.dll",
+      "import_presence:api:kernel32.dll!FindClose",
+      "import_presence:api:kernel32.dll!FindFirstFileA",
+      "import_presence:api:kernel32.dll!GetTickCount",
+      "import_presence:api:user32.dll!MessageBoxA",
+      "import_presence:dll:user32.dll",
+      "import_presence:api:api-ms-win-crt-stdio-l1-1-0.dll!fwrite",
+      "import_presence:api:api-ms-win-crt-utility-l1-1-0.dll!qsort",
+      "import_presence:api:api-ms-win-crt-utility-l1-1-0.dll!rand",
+      "import_presence:api:api-ms-win-crt-utility-l1-1-0.dll!srand",
+      "import_presence:dll:api-ms-win-crt-utility-l1-1-0.dll",
+      "import_presence:api:kernel32.dll!GetComputerNameA",
+      "import_presence:api:kernel32.dll!GetModuleFileNameA",
+      "import_presence:api:api-ms-win-crt-math-l1-1-0.dll!sin",
+      "import_presence:api:advapi32.dll!RegQueryValueExA",
+      "import_presence:api:advapi32.dll!RegSetValueExA",
+      "import_presence:api:api-ms-win-crt-stdio-l1-1-0.dll!fputs",
+      "import_presence:api:kernel32.dll!CloseHandle",
+      "import_presence:api:kernel32.dll!CreateToolhelp32Snapshot",
+      "import_presence:api:kernel32.dll!Process32First",
+      "import_presence:api:kernel32.dll!Process32Next",
+      "import_presence:api:api-ms-win-crt-math-l1-1-0.dll!sqrt",
+      "import_presence:api:api-ms-win-crt-string-l1-1-0.dll!memset"
+    ],
+    "import_vocabulary": [
+      {
+        "df": 39,
+        "token": "api:api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vsprintf"
+      },
+      {
+        "df": 28,
+        "token": "api:wininet.dll!HttpOpenRequestA"
+      },
+      {
+        "df": 28,
+        "token": "api:wininet.dll!HttpSendRequestA"
+      },
+      {
+        "df": 28,
+        "token": "api:wininet.dll!InternetCloseHandle"
+      },
+      {
+        "df": 28,
+        "token": "api:wininet.dll!InternetConnectA"
+      },
+      {
+        "df": 28,
+        "token": "api:wininet.dll!InternetOpenA"
+      },
+      {
+        "df": 28,
+        "token": "api:wininet.dll!InternetReadFile"
+      },
+      {
+        "df": 28,
+        "token": "dll:wininet.dll"
+      },
+      {
+        "df": 25,
+        "token": "api:api-ms-win-crt-stdio-l1-1-0.dll!fclose"
+      },
+      {
+        "df": 25,
+        "token": "api:api-ms-win-crt-stdio-l1-1-0.dll!fopen"
+      },
+      {
+        "df": 23,
+        "token": "api:advapi32.dll!RegCloseKey"
+      },
+      {
+        "df": 23,
+        "token": "api:advapi32.dll!RegOpenKeyExA"
+      },
+      {
+        "df": 23,
+        "token": "dll:advapi32.dll"
+      },
+      {
+        "df": 18,
+        "token": "api:kernel32.dll!FindClose"
+      },
+      {
+        "df": 18,
+        "token": "api:kernel32.dll!FindFirstFileA"
+      },
+      {
+        "df": 17,
+        "token": "api:kernel32.dll!GetTickCount"
+      },
+      {
+        "df": 17,
+        "token": "api:user32.dll!MessageBoxA"
+      },
+      {
+        "df": 17,
+        "token": "dll:user32.dll"
+      },
+      {
+        "df": 16,
+        "token": "api:api-ms-win-crt-stdio-l1-1-0.dll!fwrite"
+      },
+      {
+        "df": 16,
+        "token": "api:api-ms-win-crt-utility-l1-1-0.dll!qsort"
+      },
+      {
+        "df": 16,
+        "token": "api:api-ms-win-crt-utility-l1-1-0.dll!rand"
+      },
+      {
+        "df": 16,
+        "token": "api:api-ms-win-crt-utility-l1-1-0.dll!srand"
+      },
+      {
+        "df": 16,
+        "token": "dll:api-ms-win-crt-utility-l1-1-0.dll"
+      },
+      {
+        "df": 15,
+        "token": "api:kernel32.dll!GetComputerNameA"
+      },
+      {
+        "df": 15,
+        "token": "api:kernel32.dll!GetModuleFileNameA"
+      },
+      {
+        "df": 14,
+        "token": "api:api-ms-win-crt-math-l1-1-0.dll!sin"
+      },
+      {
+        "df": 13,
+        "token": "api:advapi32.dll!RegQueryValueExA"
+      },
+      {
+        "df": 10,
+        "token": "api:advapi32.dll!RegSetValueExA"
+      },
+      {
+        "df": 9,
+        "token": "api:api-ms-win-crt-stdio-l1-1-0.dll!fputs"
+      },
+      {
+        "df": 9,
+        "token": "api:kernel32.dll!CloseHandle"
+      },
+      {
+        "df": 9,
+        "token": "api:kernel32.dll!CreateToolhelp32Snapshot"
+      },
+      {
+        "df": 9,
+        "token": "api:kernel32.dll!Process32First"
+      },
+      {
+        "df": 9,
+        "token": "api:kernel32.dll!Process32Next"
+      },
+      {
+        "df": 8,
+        "token": "api:api-ms-win-crt-math-l1-1-0.dll!sqrt"
+      },
+      {
+        "df": 5,
+        "token": "api:api-ms-win-crt-string-l1-1-0.dll!memset"
+      }
+    ],
+    "model_id": "rf-import-candidate-33538d8ba82b4f48961d18b6d2f111d2",
+    "schema_version": "features_v2_import_presence_v1",
+    "settings": {
+      "max_features": "sqrt",
+      "n_estimators": 200,
+      "n_jobs": 2,
+      "random_state": 198
+    },
+    "split_fingerprint": "9aa8fc83c55e1ecf0e901675fb18401a535b2c41280c56d54b0998ceca0ea347",
+    "threshold": 0.5
+  },
+  "created_at_utc": "2026-11-25T08:16:56.544972+00:00",
+  "files": {
+    "config": {
+      "path": "C:\\Lab\\AgentRF\\candidate-release-kit-5c00e57b3daf45ae878be228e7ffb710\\config\\agent.ollama.schema.cpu.example.json",
+      "sha256": "f81e30bed84e6e497c4273a7c63074a92151d35d2ac1c95ecab4cc90ccf97cf8"
+    },
+    "manual_review": {
+      "path": "C:\\Lab\\AgentRF\\candidate-release-kit-5c00e57b3daf45ae878be228e7ffb710\\review\\DANH_GIA_HAI_VONG_AGENT.md",
+      "sha256": "5c91b67b572f61529b4d5c9ef639360796cff389adcb6b4b26f281d5f7122df2"
+    },
+    "metadata": {
+      "path": "C:\\Lab\\AgentRF\\runs\\rf-import-candidate-6e179a4e5aa941f9a07ddbc6de523881\\rf_import_candidate.json",
+      "sha256": "f8821204e9f97060dd96c24df8de437d33d4d146847583887ee23459cea4dee6"
+    },
+    "model": {
+      "path": "C:\\Lab\\AgentRF\\runs\\rf-import-candidate-6e179a4e5aa941f9a07ddbc6de523881\\rf_import_candidate.joblib",
+      "sha256": "e99b58b5ef1dd765417927191d26ddf84884cd1387f4be1d75914cf4d47e1756"
+    },
+    "split": {
+      "path": "C:\\Lab\\AgentRF\\datasets\\reviewed-2618e2f8fee342dcb2a8d4f6b34b5ec4\\dataset\\e2_split.csv",
+      "sha256": "9e0248f1fdb9de2f4ed85c1bdba330deb2fdc842a6b4dd330c45a0a8f335d821"
+    }
+  },
+  "held_out_sources_opened": 0,
+  "label_review": {
+    "counts": {
+      "pending": 140
+    },
+    "independent_review_complete": false,
+    "meaning": "Recorded status only; no independent reviewer or attestation is invented."
+  },
+  "package_code": {
+    "__init__.py": "12a04db0dea20c881dd3f93b5dea3a70cb2300573ac766e88f20b461d32d0c37",
+    "__main__.py": "935a1c1166b0c1ea35a82256345000bf2c73ded718d77773bc27a71ecce28f7d",
+    "agent.py": "bbdf2cab367a03e9b7b05b4ec2b2229cfb3831e78e838e24262065c47b8163bc",
+    "backends.py": "4004cbd49105566340e0d6ca32f3de5781b77aa2ad4b4a704c30f70ee2c13add",
+    "candidate_evaluation.py": "6621d488be7dcf48462f6241f2264e9ed80dd9d2df7ca9993ed1a356e7d2d23f",
+    "cli.py": "cd0037a42f914849ec47c995dbc328d2babd768cc32fe03b02067e5b91fc24bc",
+    "dataset.py": "9f262e20f566fe4bb57ef61aab46cf53290bc2d24cfad43aece911134268cd58",
+    "features.py": "fea8a237c109856a827fe6426b6e8f4e812c7ea5edcbdd247056911edb3de98a",
+    "import_candidate.py": "f6cc1b28f67099814a97537496c472db7765b44e3b175e0446eb601292d0e6c2",
+    "model.py": "2d76736740c164bc407f6620c1f7f146180227ed27ff02e3954d96d93099af18",
+    "tools.py": "817d2dc28f47b332c76e811f3964df18f739e80f6fca52434564408ebe6724a3"
+  },
+  "protocol": {
+    "agent_claim_semantics": "manual_review_required_not_evaluated_here",
+    "attempt_policy": "reserve_once_before_first_holdout_source_access_no_silent_retry",
+    "baseline_comparison": "candidate_only_no_head_to_head_baseline_test_claim",
+    "dev_label_counts": {
+      "0": 30,
+      "1": 15
+    },
+    "dev_rows": 45,
+    "metric_population": "successfully_scored_rows_only_always_report_full_coverage_and_errors",
+    "metrics": [
+      "tp",
+      "fp",
+      "tn",
+      "fn",
+      "precision",
+      "recall",
+      "f1",
+      "fpr",
+      "accuracy"
+    ],
+    "no_test_tuning": true,
+    "scope": "course_e2_rf_only",
+    "source_failures": "record_each_error_never_fabricate_scores_or_benign_decisions",
+    "test_label_counts": {
+      "0": 80,
+      "1": 15
+    },
+    "test_rows": 95,
+    "threshold": 0.5,
+    "vocabulary": "stored_candidate_vocabulary_only_no_refit"
+  },
+  "release_directory": "C:\\Lab\\AgentRF\\runs\\candidate-release-b345b8f1f6934c58b97fa75c1c13908d",
+  "runtime_versions": {
+    "joblib": "1.6.0",
+    "numpy": "2.5.5",
+    "pefile": "2024.8.26",
+    "python": "3.12.10",
+    "scikit_learn": "1.9.1"
+  },
+  "schema": "agentrf_candidate_release_v1",
+  "status": "frozen_for_course_e2",
+  "warnings": [
+    "E2 shares a positive origin between g1 and g2; this is generation transfer within the lab, not independent-family validation.",
+    "Positive samples are course lab simulations; negative test sources differ from benign DEV sources.",
+    "Adaptive DEV reuse and import/compiler/template confounds limit interpretation.",
+    "RF scores are uncalibrated model scores, not verified real-world malware probabilities.",
+    "Freezing preserves experiment inputs; it does not certify labels or SLM claim semantics.",
+    "Independent label review is pending or not recorded; this release uses the existing single-reviewer approved labels."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "status": "saved_e2_consistency_passed",
+  "model_id": "rf-import-candidate-33538d8ba82b4f48961d18b6d2f111d2",
+  "test_rows_verified": 95,
+  "train_test_id_hash_overlap": 0,
+  "observations_verified": 95,
+  "recomputed_metrics": {
+    "tp": 15,
+    "fp": 0,
+    "tn": 80,
+    "fn": 0,
+    "support_positive": 15,
+    "support_negative": 80,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "na_reasons": {}
+  },
+  "record_sha256": "166315595bb3b035677c3f7a1e310ed90542de4948e3fb9e5027cd7154ce7159",
+  "evaluation_sha256": "b40340c95c67e26512d157a97352505b19917b83afdf130189d0bb7d659b3b49",
+  "observations_sha256": "fcf0861331645b4df3e5792c6216daad936880acf83fc1a97a62245339ea01a4",
+  "sample_sources_opened": 0,
+  "model_deserializations": 0,
+  "prediction_replays": 0,
+  "label_review": {
+    "counts": {
+      "pending": 140
+    },
+    "independent_review_complete": false,
+    "meaning": "Recorded status only; no independent reviewer or attestation is invented."
+  },
+  "meaning": "Saved arithmetic/provenance consistency only; not independent labels, prediction replay or generalization evidence."
+}

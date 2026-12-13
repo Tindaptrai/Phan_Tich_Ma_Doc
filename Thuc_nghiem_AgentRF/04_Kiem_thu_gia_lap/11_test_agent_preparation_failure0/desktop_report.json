@@ -1,0 +1,433 @@
+{
+  "schema": "agent_rf_desktop_result_v2",
+  "run_id": "desktop-a219f43301384f68b787cceddb55e023",
+  "status": "needs_review",
+  "mode": "agent",
+  "run_dir": "PROJECT_ROOT\\agent_rf\\runs\\v18_desktop_final_194270cf\\test_agent_preparation_failure0\\desktop-runs\\desktop-a219f43301384f68b787cceddb55e023",
+  "report_dir": "PROJECT_ROOT\\agent_rf\\runs\\v18_desktop_final_194270cf\\test_agent_preparation_failure0\\desktop-runs\\desktop-a219f43301384f68b787cceddb55e023\\reports",
+  "elapsed_seconds": 0.25,
+  "input": {
+    "original_path": "PROJECT_ROOT\\agent_rf\\runs\\v18_desktop_final_194270cf\\desktop_harmless_source0\\sources\\dev\\numeric-000.pe",
+    "original_name": "numeric-000.pe",
+    "sha256": "a0a8c80e295832bc6578e2bbe8281122d417eee776fc248e01008008f84cb6cf",
+    "size": 2189,
+    "snapshot_path": "PROJECT_ROOT\\agent_rf\\runs\\v18_desktop_final_194270cf\\test_agent_preparation_failure0\\desktop-runs\\desktop-a219f43301384f68b787cceddb55e023\\input\\sample.exe",
+    "known_role": "dev"
+  },
+  "prediction": {
+    "rf_score": 1.0,
+    "binary_prediction": 1,
+    "model_id": "rf-import-candidate-befdfaf7cd8c417bb215af5edcc9ee03",
+    "schema_version": "features_v2_import_presence_v1",
+    "domain": "course_lab",
+    "status": "candidate_not_frozen",
+    "feature_count": 23,
+    "import_feature_count": 2
+  },
+  "features": {
+    "kich_thuoc": 2189,
+    "so_section": 3,
+    "entropy_max": 8.0,
+    "entropy_tb": 3.44,
+    "so_dll": 1,
+    "so_import": 19,
+    "so_export": 0,
+    "co_overlay": 1,
+    "kich_thuoc_overlay": 141,
+    "co_tai_nguyen": 0,
+    "so_chuoi": 28,
+    "so_url": 2,
+    "so_duong_dan_reg": 3,
+    "section_la": 1,
+    "api_reg": 1,
+    "api_net": 1,
+    "api_proc": 1,
+    "api_file": 2,
+    "api_dyn": 1,
+    "api_crypt": 1,
+    "api_anti": 10
+  },
+  "observations": [
+    {
+      "id": "o1",
+      "tool": "inspect_pe",
+      "source": "baseline",
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "sha256": "a0a8c80e295832bc6578e2bbe8281122d417eee776fc248e01008008f84cb6cf",
+        "evidence": {
+          "kich_thuoc": {
+            "value": 2189,
+            "location": "Entire file, measured in bytes"
+          },
+          "so_section": {
+            "value": 3,
+            "location": "PE section table"
+          },
+          "entropy_max": {
+            "value": 8.0,
+            "location": "Raw section bytes, maximum Shannon entropy"
+          },
+          "entropy_tb": {
+            "value": 3.44,
+            "location": "Raw section bytes, unweighted mean Shannon entropy"
+          },
+          "so_dll": {
+            "value": 1,
+            "location": "PE import directory, DLL descriptors"
+          },
+          "so_import": {
+            "value": 19,
+            "location": "PE import directory, named and ordinal entries"
+          },
+          "so_export": {
+            "value": 0,
+            "location": "PE export directory, symbols"
+          },
+          "co_overlay": {
+            "value": 1,
+            "location": "pefile overlay start offset",
+            "offset": 2048
+          },
+          "kich_thuoc_overlay": {
+            "value": 141,
+            "location": "From pefile overlay start offset through end of file",
+            "offset": 2048
+          },
+          "co_tai_nguyen": {
+            "value": 0,
+            "location": "PE resource directory parsed by pefile"
+          },
+          "so_chuoi": {
+            "value": 28,
+            "location": "Entire file, printable ASCII runs of at least six bytes"
+          },
+          "so_url": {
+            "value": 2,
+            "location": "Printable ASCII runs matching the course URL expression"
+          },
+          "so_duong_dan_reg": {
+            "value": 3,
+            "location": "Printable ASCII runs matching the course registry expressions"
+          },
+          "section_la": {
+            "value": 1,
+            "location": "PE section table, names outside the course section list",
+            "matches": [
+              ".odd"
+            ]
+          },
+          "api_reg": {
+            "value": 1,
+            "location": "PE import directory, names matching the course API group",
+            "matches": [
+              "PrefixRegOpenKeyExW"
+            ]
+          },
+          "api_net": {
+            "value": 1,
+            "location": "PE import directory, names matching the course API group",
+            "matches": [
+              "WinHttpSendRequest"
+            ]
+          },
+          "api_proc": {
+            "value": 1,
+            "location": "PE import directory, names matching the course API group",
+            "matches": [
+              "CreateProcessW"
+            ]
+          },
+          "api_file": {
+            "value": 2,
+            "location": "PE import directory, names matching the course API group",
+            "matches": [
+              "CreateFileW",
+              "DeleteFileW"
+            ]
+          },
+          "api_dyn": {
+            "value": 1,
+            "location": "PE import directory, names matching the course API group",
+            "matches": [
+              "GetProcAddress"
+            ]
+          },
+          "api_crypt": {
+            "value": 1,
+            "location": "PE import directory, names matching the course API group",
+            "matches": [
+              "BCryptGenRandom"
+            ]
+          },
+          "api_anti": {
+            "value": 10,
+            "location": "PE import directory, names matching the course API group",
+            "matches": [
+              "SleepEx",
+              "NotSleep1",
+              "NotSleep2",
+              "NotSleep3",
+              "NotSleep4",
+              "NotSleep5",
+              "NotSleep6",
+              "NotSleep7"
+            ]
+          }
+        },
+        "warnings": [
+          "SizeOfHeaders is smaller than AddressOfEntryPoint: this file cannot run under Windows 8.",
+          "AddressOfEntryPoint lies outside the sections' boundaries. AddressOfEntryPoint: 0x0"
+        ],
+        "error": null,
+        "schema_version": "features_v1_course",
+        "features": {
+          "kich_thuoc": 2189,
+          "so_section": 3,
+          "entropy_max": 8.0,
+          "entropy_tb": 3.44,
+          "so_dll": 1,
+          "so_import": 19,
+          "so_export": 0,
+          "co_overlay": 1,
+          "kich_thuoc_overlay": 141,
+          "co_tai_nguyen": 0,
+          "so_chuoi": 28,
+          "so_url": 2,
+          "so_duong_dan_reg": 3,
+          "section_la": 1,
+          "api_reg": 1,
+          "api_net": 1,
+          "api_proc": 1,
+          "api_file": 2,
+          "api_dyn": 1,
+          "api_crypt": 1,
+          "api_anti": 10
+        }
+      },
+      "evidence_ids": [
+        "o1:kich_thuoc",
+        "o1:so_section",
+        "o1:entropy_max",
+        "o1:entropy_tb",
+        "o1:so_dll",
+        "o1:so_import",
+        "o1:so_export",
+        "o1:co_overlay",
+        "o1:kich_thuoc_overlay",
+        "o1:co_tai_nguyen",
+        "o1:so_chuoi",
+        "o1:so_url",
+        "o1:so_duong_dan_reg",
+        "o1:section_la",
+        "o1:api_reg",
+        "o1:api_net",
+        "o1:api_proc",
+        "o1:api_file",
+        "o1:api_dyn",
+        "o1:api_crypt",
+        "o1:api_anti"
+      ]
+    },
+    {
+      "id": "o2",
+      "tool": "predict_rf",
+      "source": "baseline",
+      "status": "ok",
+      "result": {
+        "status": "ok",
+        "prediction": {
+          "rf_score": 1.0,
+          "binary_prediction": 1,
+          "model_id": "rf-import-candidate-befdfaf7cd8c417bb215af5edcc9ee03",
+          "schema_version": "features_v2_import_presence_v1",
+          "domain": "course_lab",
+          "status": "candidate_not_frozen",
+          "feature_count": 23,
+          "import_feature_count": 2
+        }
+      },
+      "evidence_ids": [
+        "o2"
+      ]
+    }
+  ],
+  "claims": [],
+  "errors": [
+    {
+      "stage": "prepare_agent",
+      "status": "error",
+      "message": "trusted runtime unavailable"
+    }
+  ],
+  "events": [
+    {
+      "phase": "release",
+      "message": "Verified the fixed external release and immutable RF bundle"
+    },
+    {
+      "phase": "input",
+      "message": "Capturing a bounded read-only input snapshot"
+    },
+    {
+      "phase": "features",
+      "message": "Measuring PE features from the snapshot"
+    },
+    {
+      "phase": "rf",
+      "message": "Scoring with the verified RF bundle; no SLM is used for this prediction"
+    },
+    {
+      "phase": "static_evidence",
+      "message": "Collecting IOC candidates, ATT&CK hypotheses and YARA drafts from the verified snapshot"
+    },
+    {
+      "phase": "prepare_agent",
+      "message": "Preparing the trusted local CPU Ollama runtime"
+    },
+    {
+      "phase": "prepare_agent",
+      "message": "trusted runtime unavailable"
+    },
+    {
+      "phase": "assessment",
+      "message": "Evidence assessment: review_required; actual malware label not established; core workflow: not_run"
+    },
+    {
+      "phase": "finished",
+      "message": "Analysis finished: needs_review"
+    }
+  ],
+  "release": {
+    "record": "PROJECT_ROOT\\agent_rf\\runs\\v18_desktop_final_194270cf\\test_agent_preparation_failure0\\release\\release.json",
+    "record_sha256": "bb8d1036ed4eb42de4dcc8502eefb69eb0cc3d046279f7e3cd1f4256211208fc",
+    "model_id": "rf-import-candidate-befdfaf7cd8c417bb215af5edcc9ee03",
+    "release_status": "frozen_for_course_e2",
+    "artifact_status": "candidate_not_frozen"
+  },
+  "report_files": {
+    "yara_draft": "PROJECT_ROOT\\agent_rf\\runs\\v18_desktop_final_194270cf\\test_agent_preparation_failure0\\desktop-runs\\desktop-a219f43301384f68b787cceddb55e023\\reports\\yara_draft.yar",
+    "app_json": "PROJECT_ROOT\\agent_rf\\runs\\v18_desktop_final_194270cf\\test_agent_preparation_failure0\\desktop-runs\\desktop-a219f43301384f68b787cceddb55e023\\reports\\desktop_report.json",
+    "app_md": "PROJECT_ROOT\\agent_rf\\runs\\v18_desktop_final_194270cf\\test_agent_preparation_failure0\\desktop-runs\\desktop-a219f43301384f68b787cceddb55e023\\reports\\desktop_report.md",
+    "app_events": "PROJECT_ROOT\\agent_rf\\runs\\v18_desktop_final_194270cf\\test_agent_preparation_failure0\\desktop-runs\\desktop-a219f43301384f68b787cceddb55e023\\reports\\app_events.jsonl"
+  },
+  "assessment": {
+    "schema": "desktop_assessment_v1",
+    "status": "review_required",
+    "malware_verdict": "not_established",
+    "rf_output": {
+      "binary_prediction": 1,
+      "rf_score": 1.0
+    },
+    "protection": {
+      "status": "unavailable",
+      "packer_hits": null,
+      "protector_hits": null,
+      "unknown_hits": null,
+      "scan_inconclusive": true,
+      "detections": [],
+      "heuristics_disabled": null
+    },
+    "review_reasons": [
+      "Chưa có kết thúc Agent với lựa chọn bằng chứng hợp lệ; chưa có đánh giá mô hình được ràng buộc bằng chứng.",
+      "Chưa có kết quả DIE để kiểm tra đóng gói/bảo vệ."
+    ],
+    "limitations": [
+      "Chỉ phân tích tĩnh; không thực thi mẫu.",
+      "RF score là đầu ra mô hình, không phải xác suất hay xác nhận nhãn mã độc.",
+      "Không có chữ ký khớp, api_anti=0 hay số đo entropy/import không chứng minh không có kỹ thuật che giấu.",
+      "Công cụ thiếu, lỗi hoặc kết quả Unknown không chứng minh sự vắng mặt.",
+      "Tên và thông tin DIE là dữ liệu do công cụ báo, không phải chỉ dẫn hay xác nhận nhãn mã độc.",
+      "Vai trò dữ liệu đã ghi nhận: dev; vai trò này không xác minh nhãn của mẫu."
+    ],
+    "measured_findings": [
+      "RF trả về Class 1, rf_score=1.0; nhãn mã độc thực tế chưa xác lập."
+    ],
+    "grounding_valid": false
+  },
+  "threat_evidence": {
+    "schema": "agentrf_threat_evidence_v1",
+    "status": "ok",
+    "sample_sha256": "a0a8c80e295832bc6578e2bbe8281122d417eee776fc248e01008008f84cb6cf",
+    "indicators": [
+      {
+        "id": "sha256_verified_sample_0",
+        "kind": "sha256",
+        "value": "a0a8c80e295832bc6578e2bbe8281122d417eee776fc248e01008008f84cb6cf",
+        "source": "verified_sample",
+        "offset": 0
+      },
+      {
+        "id": "url_ascii_string_2049",
+        "kind": "url",
+        "value": "http://demo.test.com",
+        "source": "ascii_string",
+        "offset": 2049
+      },
+      {
+        "id": "url_ascii_string_2070",
+        "kind": "url",
+        "value": "https://upper.com",
+        "source": "ascii_string",
+        "offset": 2070
+      }
+    ],
+    "attack_hypotheses": [],
+    "evidence": [
+      {
+        "id": "sha256_verified_sample_0",
+        "kind": "sha256",
+        "value": "a0a8c80e295832bc6578e2bbe8281122d417eee776fc248e01008008f84cb6cf",
+        "source": "verified_sample",
+        "offset": 0
+      },
+      {
+        "id": "url_ascii_string_2049",
+        "kind": "url",
+        "value": "http://demo.test.com",
+        "source": "ascii_string",
+        "offset": 2049
+      },
+      {
+        "id": "url_ascii_string_2070",
+        "kind": "url",
+        "value": "https://upper.com",
+        "source": "ascii_string",
+        "offset": 2070
+      }
+    ],
+    "yara": {
+      "status": "draft",
+      "candidates": [
+        {
+          "id": "AgentRF_Exact_a0a8c80e295832bc",
+          "scope": "exact_sample",
+          "evidence_ids": [
+            "sha256_verified_sample_0"
+          ],
+          "reason": "Matches the verified SHA-256 of this exact sample."
+        }
+      ],
+      "source": "import \"hash\"\n\nrule AgentRF_Exact_a0a8c80e295832bc {\n    meta:\n        status = \"draft\"\n        scope = \"exact_sample\"\n    condition:\n        hash.sha256(0, filesize) == \"a0a8c80e295832bc6578e2bbe8281122d417eee776fc248e01008008f84cb6cf\"\n}\n"
+    },
+    "limitations": [
+      "A SHA-256 fingerprint identifies these bytes. It cannot establish whether the sample is malicious.",
+      "Static co-occurrence can also occur in benign software and cannot confirm runtime behavior.",
+      "Detection is limited to ordinary named PE imports and selected visible ASCII or UTF-16LE strings.",
+      "HTTP(S) candidates retain only the origin. String indicators may be incidental and remain unverified.",
+      "Draft YARA rules require analyst review and validation before use.",
+      "The scan found no paired import and marker for T1547.001 (Registry Run Keys / Startup Folder).",
+      "The scan found no paired import and marker for T1059.003 (Windows Command Shell)."
+    ],
+    "agent_review": "not_selected"
+  },
+  "agent_policy": {
+    "policy_id": "desktop_grounded_ollama_v1",
+    "backend": "desktop_grounded_ollama_v1",
+    "claims_mode": "fact_catalog_selection",
+    "core_workflow_status": "not_run",
+    "renderer": "fact_catalogue_v1",
+    "audit_file": "grounded_actions.jsonl"
+  }
+}

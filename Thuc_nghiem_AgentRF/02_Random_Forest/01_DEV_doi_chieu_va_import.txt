@@ -1,0 +1,287 @@
+RUNNING: SUA_DIE_FLOSS.ps1
+{
+  "module_update": "applied",
+  "module": "C:\\Lab\\AgentRF\\agent_rf\\src\\agent_rf\\tools.py",
+  "sha256": "726932c63a1cb7b15b4084e0c7d2155b50c8a5e9d798b12466c6e2786f7a0f37",
+  "backup": "C:\\Lab\\AgentRF\\runs\\tool-parser-fix-a2f572dd20bb441baa3187f4cb48c200",
+  "candidate_smoke": "passed"
+}
+FRESH IMPORT OK: C:\Lab\AgentRF\agent_rf\src\agent_rf\tools.py
+RUNNING: DOI_CHIEU_2_MAU_DEV.ps1
+FN bienthe_g1_12.exe -> inspect_packing
+FN bienthe_g1_12.exe -> inspect_capabilities
+FN bienthe_g1_12.exe -> extract_strings
+FP lanhtinh_05.exe -> inspect_packing
+FP lanhtinh_05.exe -> inspect_capabilities
+FP lanhtinh_05.exe -> extract_strings
+{
+  "output": "C:\\Lab\\AgentRF\\runs\\rf-baseline-021916cece254766b8931bcdf1601463\\review-408138ce40a145eea14a5093f9c16804\\static-pair-d9f2b782c0d74a45bb4b7d6660d92bea",
+  "cases": [
+    {
+      "error_type": "FN",
+      "file_name": "bienthe_g1_12.exe",
+      "sha256": "2b18c3d08b005ea2663934123c303fa043c2961f6d14f7291204f556b1751ef7",
+      "oof_score": 0.095,
+      "features": {
+        "kich_thuoc": 23552,
+        "so_section": 11,
+        "entropy_max": 5.53,
+        "entropy_tb": 2.36,
+        "so_dll": 10,
+        "so_import": 55,
+        "so_export": 0,
+        "co_overlay": 0,
+        "kich_thuoc_overlay": 0,
+        "co_tai_nguyen": 1,
+        "so_chuoi": 114,
+        "so_url": 2,
+        "so_duong_dan_reg": 0,
+        "section_la": 1,
+        "api_reg": 0,
+        "api_net": 6,
+        "api_proc": 0,
+        "api_file": 0,
+        "api_dyn": 2,
+        "api_crypt": 0,
+        "api_anti": 1
+      },
+      "tool_statuses": {
+        "inspect_packing": "ok",
+        "inspect_capabilities": "ok",
+        "extract_strings": "ok"
+      },
+      "findings": {
+        "inspect_packing": {
+          "parse_status": "ok",
+          "findings": {
+            "packer_hits": 0,
+            "protector_hits": 0,
+            "unknown_hits": 1,
+            "scan_inconclusive": true
+          }
+        },
+        "inspect_capabilities": {
+          "parse_status": "ok",
+          "matched_rule_count": 16,
+          "first30_rule_names": [
+            "calculate modulo 256 via x86 assembly",
+            "change memory protection",
+            "connect to HTTP server",
+            "contain a thread local storage (.tls) section",
+            "contain loop",
+            "create HTTP request",
+            "delay execution",
+            "enumerate PE sections",
+            "get common file path",
+            "get hostname",
+            "get thread local storage value",
+            "link function at runtime on Windows",
+            "parse PE header",
+            "send HTTP request",
+            "send data",
+            "terminate process"
+          ]
+        },
+        "extract_strings": {
+          "parse_status": "ok",
+          "string_counts": {
+            "static_strings": 151,
+            "decoded_strings": 1,
+            "stack_strings": 0,
+            "tight_strings": 0
+          },
+          "note": "FLOSS categories/minimum lengths differ from raw ASCII>=6 so_chuoi; compare semantics, not totals."
+        }
+      },
+      "report_directory": "C:\\Lab\\AgentRF\\runs\\rf-baseline-021916cece254766b8931bcdf1601463\\review-408138ce40a145eea14a5093f9c16804\\static-pair-d9f2b782c0d74a45bb4b7d6660d92bea\\FN"
+    },
+    {
+      "error_type": "FP",
+      "file_name": "lanhtinh_05.exe",
+      "sha256": "b63e053ca2a1800517a3e08076660c61a40f4e80c77147f152e4b24392e820d3",
+      "oof_score": 0.755,
+      "features": {
+        "kich_thuoc": 23552,
+        "so_section": 11,
+        "entropy_max": 5.626,
+        "entropy_tb": 2.404,
+        "so_dll": 11,
+        "so_import": 61,
+        "so_export": 0,
+        "co_overlay": 0,
+        "kich_thuoc_overlay": 0,
+        "co_tai_nguyen": 1,
+        "so_chuoi": 120,
+        "so_url": 2,
+        "so_duong_dan_reg": 1,
+        "section_la": 1,
+        "api_reg": 2,
+        "api_net": 6,
+        "api_proc": 0,
+        "api_file": 0,
+        "api_dyn": 2,
+        "api_crypt": 0,
+        "api_anti": 1
+      },
+      "tool_statuses": {
+        "inspect_packing": "ok",
+        "inspect_capabilities": "ok",
+        "extract_strings": "ok"
+      },
+      "findings": {
+        "inspect_packing": {
+          "parse_status": "ok",
+          "findings": {
+            "packer_hits": 0,
+            "protector_hits": 0,
+            "unknown_hits": 1,
+            "scan_inconclusive": true
+          }
+        },
+        "inspect_capabilities": {
+          "parse_status": "ok",
+          "matched_rule_count": 20,
+          "first30_rule_names": [
+            "calculate modulo 256 via x86 assembly",
+            "change memory protection",
+            "connect to HTTP server",
+            "contain a thread local storage (.tls) section",
+            "contain loop",
+            "create HTTP request",
+            "create or open file",
+            "create or open registry key",
+            "delay execution",
+            "enumerate PE sections",
+            "get common file path",
+            "get thread local storage value",
+            "link function at runtime on Windows",
+            "parse PE header",
+            "query or enumerate registry value",
+            "read data from Internet",
+            "receive data",
+            "send HTTP request",
+            "send data",
+            "terminate process"
+          ]
+        },
+        "extract_strings": {
+          "parse_status": "ok",
+          "string_counts": {
+            "static_strings": 169,
+            "decoded_strings": 1,
+            "stack_strings": 0,
+            "tight_strings": 0
+          },
+          "note": "FLOSS categories/minimum lengths differ from raw ASCII>=6 so_chuoi; compare semantics, not totals."
+        }
+      },
+      "report_directory": "C:\\Lab\\AgentRF\\runs\\rf-baseline-021916cece254766b8931bcdf1601463\\review-408138ce40a145eea14a5093f9c16804\\static-pair-d9f2b782c0d74a45bb4b7d6660d92bea\\FP"
+    }
+  ],
+  "context": "Two selected DEV cases; human diagnostic only. No predict_rf call, model fitting or held-out PE reads. Static analyzer findings do not establish maliciousness."
+}
+
+PAIR REVIEW READY: C:\Lab\AgentRF\runs\rf-baseline-021916cece254766b8931bcdf1601463\review-408138ce40a145eea14a5093f9c16804\static-pair-d9f2b782c0d74a45bb4b7d6660d92bea
+RUNNING: THU_DAC_TRUNG_IMPORT_RF.ps1
+[DEV imports] Validating baseline provenance and the approved 45 DEV IDs
+[DEV imports] Reading/hash-checking only the 45 DEV sources and remeasuring all 21 features
+[DEV imports] Outer fold 1/3: training-only vocabulary and two-representation selection
+[DEV imports] Outer fold 2/3: training-only vocabulary and two-representation selection
+[DEV imports] Outer fold 3/3: training-only vocabulary and two-representation selection
+[DEV imports] Full-DEV selection CV on the saved three folds; no final model fit
+[DEV imports] Published report only: C:\Lab\AgentRF\runs\rf-dev-imports-a7c66e915d174cc38d8e667b5879dd85
+{
+  "output": "C:\\Lab\\AgentRF\\runs\\rf-dev-imports-a7c66e915d174cc38d8e667b5879dd85",
+  "status": "report_only_no_model_published",
+  "domain": "course_lab",
+  "dev_rows": 45,
+  "baseline_reproduced": true,
+  "baseline_metrics": {
+    "tp": 11,
+    "fp": 3,
+    "tn": 27,
+    "fn": 4,
+    "support_positive": 15,
+    "support_negative": 30,
+    "precision": 0.7857142857142857,
+    "recall": 0.7333333333333333,
+    "f1": 0.7586206896551724,
+    "fpr": 0.1,
+    "accuracy": 0.8444444444444444,
+    "na_reasons": {}
+  },
+  "nested_metrics": {
+    "tp": 15,
+    "fp": 0,
+    "tn": 30,
+    "fn": 0,
+    "support_positive": 15,
+    "support_negative": 30,
+    "precision": 1.0,
+    "recall": 1.0,
+    "f1": 1.0,
+    "fpr": 0.0,
+    "accuracy": 1.0,
+    "na_reasons": {}
+  },
+  "metric_delta": {
+    "precision": 0.2142857142857143,
+    "recall": 0.2666666666666667,
+    "f1": 0.24137931034482762,
+    "fpr": -0.1,
+    "accuracy": 0.15555555555555556,
+    "tp": 4,
+    "fp": -3,
+    "tn": 3,
+    "fn": -4
+  },
+  "promising_gate": {
+    "rule": "nested F1 > baseline F1 AND nested TP >= baseline TP AND nested FP <= baseline FP",
+    "baseline_f1": 0.7586206896551724,
+    "minimum_tp": 11,
+    "maximum_fp": 3,
+    "passed": true
+  },
+  "warnings": [
+    "Small same-origin DEV sample: 15 positive and 30 negative; no independent-family claim or 90% promise.",
+    "Feature-family design followed observed DEV errors: adaptive DEV reuse remains exploratory even with training-only nested vocabularies.",
+    "95 test source files and test feature vectors were never opened; only split metadata was validated.",
+    "Adding columns changes sqrt feature subsampling; the comparison evaluates complete fixed pipelines, not causal API importance.",
+    "Ordinary imports miss dynamically resolved and delayed APIs; parsing failure is rejected, never encoded as absence.",
+    "Full-DEV selection CV is optimistic. No final model or production adoption is published; baseline files are preserved."
+  ],
+  "full_dev_selection": {
+    "representation": "baseline21_import_presence",
+    "metrics": {
+      "tp": 15,
+      "fp": 0,
+      "tn": 30,
+      "fn": 0,
+      "support_positive": 15,
+      "support_negative": 30,
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "fpr": 0.0,
+      "accuracy": 1.0,
+      "na_reasons": {}
+    },
+    "interpretation": "selection CV (optimistic), not a nested estimate of this single final representation; no final model fitted."
+  },
+  "outer_choices": [
+    {
+      "outer_fold": 1,
+      "representation": "baseline21_import_presence"
+    },
+    {
+      "outer_fold": 2,
+      "representation": "baseline21_import_presence"
+    },
+    {
+      "outer_fold": 3,
+      "representation": "baseline21_import_presence"
+    }
+  ]
+}
+
+RF IMPORT EXPERIMENT READY: C:\Lab\AgentRF\runs\rf-dev-imports-a7c66e915d174cc38d8e667b5879dd85

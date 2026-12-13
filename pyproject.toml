@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-rf"
+version = "0.1.0"
+description = "Static PE feature extraction and Random Forest classification for the course lab"
+requires-python = ">=3.10"
+dependencies = ["pefile", "scikit-learn", "joblib", "numpy", "httpx"]
+
+[project.optional-dependencies]
+dev = ["pytest>=7"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

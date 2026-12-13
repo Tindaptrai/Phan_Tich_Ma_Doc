@@ -1,0 +1,28 @@
+{
+  "source": "User-copied read_saved_preparation_logs_only output from FLARE VM",
+  "reported_date": "2026-11-25",
+  "run_id": "desktop-610c78a04ab0486c934419631eb218c7",
+  "mode": "agent",
+  "status": "needs_review",
+  "elapsed_seconds": 43.266,
+  "errors": [
+    {
+      "stage": "prepare_agent",
+      "status": "error",
+      "message": "CPU preparation exited with code 1; see local preparation logs"
+    }
+  ],
+  "preparation_stderr": {
+    "path": "C:\\Lab\\AgentRF\\runs\\desktop-610c78a04ab0486c934419631eb218c7\\logs\\prepare_agent.stderr.log",
+    "exists": true,
+    "message": "Another process owns port 11434; no process was stopped.",
+    "script": "C:\\Lab\\AgentRF\\desktop-app-56567fab7f07470aa17e861ab2fa0b05\\helpers\\PREPARE_OLLAMA_CPU.ps1",
+    "line": 34
+  },
+  "preparation_stdout": {
+    "path": "C:\\Lab\\AgentRF\\runs\\desktop-610c78a04ab0486c934419631eb218c7\\logs\\prepare_agent.stdout.log",
+    "exists": true,
+    "message": "Verifying original model: models/blobs/sha256-5ee4f07cdb9beadbbb293e85803c569b01bd37ed059d2715faa7bb405f31caa6"
+  },
+  "meaning": "The preparation helper could not validate the saved server session while a TCP listener existed. Actual current owner identity has not yet been reported. Core Agent/SLM execution was not reached."
+}

@@ -1,0 +1,19 @@
+{
+  "backend": "fixture",
+  "max_steps": 6,
+  "ollama": {
+    "url": "http://127.0.0.1:11434",
+    "model": null,
+    "mode": "tools",
+    "timeout_seconds": 20
+  },
+  "tools": {
+    "diec": null,
+    "floss": null,
+    "capa": null,
+    "yara": null,
+    "yara_rules": null,
+    "timeout_seconds": 20,
+    "max_output_bytes": 32768
+  }
+}

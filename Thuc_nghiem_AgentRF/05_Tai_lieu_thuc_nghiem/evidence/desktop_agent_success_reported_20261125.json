@@ -1,0 +1,115 @@
+{
+  "source": "User-exported desktop/core reports and traces; saved-record audit only",
+  "reported_date": "2026-11-25",
+  "run_id": "desktop-4885bea5ecef41d6a536a50fe2cd5587",
+  "status": "completed",
+  "mode": "agent",
+  "elapsed_seconds": 97.14,
+  "core_elapsed_seconds": 82.703,
+  "core_started_utc": "2026-11-25T10:06:19.159391+00:00",
+  "input": {
+    "original_name": "mau_bai1b.exe",
+    "sha256": "edd71c4ea7b15ecf02ad1259cb3ade59407931a7366ae6557a4704e6826c4eda",
+    "size": 22016,
+    "known_role": "unregistered"
+  },
+  "prediction": {
+    "rf_score": 0.86,
+    "binary_prediction": 1,
+    "model_id": "rf-import-candidate-33538d8ba82b4f48961d18b6d2f111d2",
+    "schema_version": "features_v2_import_presence_v1",
+    "domain": "course_lab",
+    "status": "candidate_not_frozen",
+    "feature_count": 56,
+    "import_feature_count": 35
+  },
+  "release": {
+    "record": "C:\\Lab\\AgentRF\\runs\\candidate-release-b345b8f1f6934c58b97fa75c1c13908d\\release.json",
+    "record_sha256": "166315595bb3b035677c3f7a1e310ed90542de4948e3fb9e5027cd7154ce7159",
+    "model_id": "rf-import-candidate-33538d8ba82b4f48961d18b6d2f111d2",
+    "release_status": "frozen_for_course_e2",
+    "artifact_status": "candidate_not_frozen"
+  },
+  "backend": "ollama",
+  "backend_model": "qwen2.5:3b-instruct",
+  "actions": [
+    {
+      "step": 1,
+      "tool": "inspect_packing",
+      "elapsed_seconds": 41.859
+    },
+    {
+      "step": 2,
+      "tool": "finish",
+      "elapsed_seconds": 82.703
+    }
+  ],
+  "packing": {
+    "observation_id": "o3",
+    "elapsed_seconds": 4.797,
+    "status": "ok",
+    "exit_code": 0,
+    "summary": {
+      "packer_hits": 0,
+      "protector_hits": 0,
+      "unknown_hits": 1,
+      "scan_inconclusive": true
+    },
+    "heuristic_scan_disabled_in_raw_output": true
+  },
+  "claims": [
+    {
+      "text": "The sample has a high Random Forest score of 0.86, suggesting it is likely malicious.",
+      "evidence_ids": [
+        "o2"
+      ]
+    },
+    {
+      "text": "The sample is predicted to be malicious by the Random Forest model.",
+      "evidence_ids": [
+        "o2"
+      ]
+    }
+  ],
+  "manual_claim_review": [
+    {
+      "index": 1,
+      "assessment": "Measured RF score supported; likely-malicious wording exceeds an uncalibrated model score."
+    },
+    {
+      "index": 2,
+      "assessment": "Supported as an attributed RF class-1 prediction; actual label is not established."
+    }
+  ],
+  "review_policy": {
+    "require_external_tool": true,
+    "external_attempts": [
+      "inspect_packing"
+    ],
+    "satisfied": true
+  },
+  "errors": [],
+  "consistency": {
+    "desktop_events_match_jsonl": true,
+    "core_trace_matches_embedded_events": true,
+    "desktop_core_observations_predictions_claims_match": true,
+    "sample_hash_matches": true,
+    "event_count": 14,
+    "core_trace_event_count": 7
+  },
+  "report_hashes": {
+    "desktop_report.json": "3d40aba2bfb9309b1ae1f3bfc5f73500e691de577a0dcf81b665518fa87f29f8",
+    "desktop_report.md": "d77f38a65e59fbc9090e79b98ca83bcf39cb653fed7b71fd722c74335f98b3d1",
+    "app_events.jsonl": "3738aa86b98c620735c74e8cae01d02b7cec0e8ba6cf07fa0e5bfeba5aab374f",
+    "core/report.json": "078e9e9925eefccbac77db798e5ebc33b43b66b5be56283bbac2bf0f1fe43115",
+    "core/report.md": "426d5901bb67a7584903c4add7623c02d982829dc7a3d367cfdf19218c046f43",
+    "core/agent_trace.jsonl": "a9e9499f833a7c7218d8c0cffab8246c8ab5b07b900b24b873b74997ee3d4584"
+  },
+  "limitations": [
+    "No EXE/model/tool/backend was executed for this audit.",
+    "One unregistered sample without verified ground-truth label; no accuracy estimate.",
+    "Both final claims cite o2 only; the new packing result is not discussed in the final claims.",
+    "Successful tool execution returned Unknown/inconclusive; it does not prove the absence of packing or obfuscation.",
+    "CPU/GPU residency and GUI elevation are not independently measured in this export."
+  ]
+}

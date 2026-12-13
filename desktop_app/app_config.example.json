@@ -1,0 +1,8 @@
+{
+  "release_record": "C:\\Lab\\AgentRF\\runs\\candidate-release-b345b8f1f6934c58b97fa75c1c13908d\\release.json",
+  "release_sha256": "166315595bb3b035677c3f7a1e310ed90542de4948e3fb9e5027cd7154ce7159",
+  "runs_root": "C:\\Lab\\AgentRF\\runs",
+  "prepare_script": null,
+  "prepare_sha256": null,
+  "prepare_endpoint": null
+}

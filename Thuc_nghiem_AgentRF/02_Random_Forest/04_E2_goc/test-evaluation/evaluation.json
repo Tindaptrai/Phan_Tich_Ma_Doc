@@ -1,0 +1,1321 @@
+{
+  "agent_claim_semantics": "manual_review_required_not_evaluated_here",
+  "always_negative_reference_accuracy": 0.8421052631578947,
+  "by_domain": {
+    "synthetic_lab": {
+      "counts": {
+        "errors": 0,
+        "scored": 15,
+        "selected": 15
+      },
+      "coverage": {
+        "negative": null,
+        "overall": 1.0,
+        "positive": 1.0,
+        "scored_by_label": {
+          "0": 0,
+          "1": 15
+        },
+        "selected_by_label": {
+          "0": 0,
+          "1": 15
+        }
+      },
+      "metrics": {
+        "accuracy": 1.0,
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "fpr": null,
+        "na_reasons": {
+          "fpr": "No scored negative labels"
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "support_negative": 0,
+        "support_positive": 15,
+        "tn": 0,
+        "tp": 15
+      }
+    },
+    "windows_baseline": {
+      "counts": {
+        "errors": 0,
+        "scored": 80,
+        "selected": 80
+      },
+      "coverage": {
+        "negative": 1.0,
+        "overall": 1.0,
+        "positive": null,
+        "scored_by_label": {
+          "0": 80,
+          "1": 0
+        },
+        "selected_by_label": {
+          "0": 80,
+          "1": 0
+        }
+      },
+      "metrics": {
+        "accuracy": 1.0,
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "fpr": 0.0,
+        "na_reasons": {
+          "f1": "No scored or predicted positives",
+          "precision": "No predicted positives",
+          "recall": "No scored positive labels"
+        },
+        "precision": null,
+        "recall": null,
+        "support_negative": 80,
+        "support_positive": 0,
+        "tn": 80,
+        "tp": 0
+      }
+    }
+  },
+  "by_source": {
+    "teacher_original_zip_user_attested": {
+      "counts": {
+        "errors": 0,
+        "scored": 15,
+        "selected": 15
+      },
+      "coverage": {
+        "negative": null,
+        "overall": 1.0,
+        "positive": 1.0,
+        "scored_by_label": {
+          "0": 0,
+          "1": 15
+        },
+        "selected_by_label": {
+          "0": 0,
+          "1": 15
+        }
+      },
+      "metrics": {
+        "accuracy": 1.0,
+        "f1": 1.0,
+        "fn": 0,
+        "fp": 0,
+        "fpr": null,
+        "na_reasons": {
+          "fpr": "No scored negative labels"
+        },
+        "precision": 1.0,
+        "recall": 1.0,
+        "support_negative": 0,
+        "support_positive": 15,
+        "tn": 0,
+        "tp": 15
+      }
+    },
+    "windows_vm_system32_authenticode_collector": {
+      "counts": {
+        "errors": 0,
+        "scored": 80,
+        "selected": 80
+      },
+      "coverage": {
+        "negative": 1.0,
+        "overall": 1.0,
+        "positive": null,
+        "scored_by_label": {
+          "0": 80,
+          "1": 0
+        },
+        "selected_by_label": {
+          "0": 80,
+          "1": 0
+        }
+      },
+      "metrics": {
+        "accuracy": 1.0,
+        "f1": null,
+        "fn": 0,
+        "fp": 0,
+        "fpr": 0.0,
+        "na_reasons": {
+          "f1": "No scored or predicted positives",
+          "precision": "No predicted positives",
+          "recall": "No scored positive labels"
+        },
+        "precision": null,
+        "recall": null,
+        "support_negative": 80,
+        "support_positive": 0,
+        "tn": 80,
+        "tp": 0
+      }
+    }
+  },
+  "candidate": {
+    "artifact_status": "candidate_not_frozen",
+    "domain": "course_lab",
+    "encoder_version": "ordinary_named_import_presence_v1",
+    "encoding_policy": {
+      "drop_training_constants": true,
+      "max_tokens": 64,
+      "min_df": 2
+    },
+    "feature_names": [
+      "kich_thuoc",
+      "so_section",
+      "entropy_max",
+      "entropy_tb",
+      "so_dll",
+      "so_import",
+      "so_export",
+      "co_overlay",
+      "kich_thuoc_overlay",
+      "co_tai_nguyen",
+      "so_chuoi",
+      "so_url",
+      "so_duong_dan_reg",
+      "section_la",
+      "api_reg",
+      "api_net",
+      "api_proc",
+      "api_file",
+      "api_dyn",
+      "api_crypt",
+      "api_anti",
+      "import_presence:api:api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vsprintf",
+      "import_presence:api:wininet.dll!HttpOpenRequestA",
+      "import_presence:api:wininet.dll!HttpSendRequestA",
+      "import_presence:api:wininet.dll!InternetCloseHandle",
+      "import_presence:api:wininet.dll!InternetConnectA",
+      "import_presence:api:wininet.dll!InternetOpenA",
+      "import_presence:api:wininet.dll!InternetReadFile",
+      "import_presence:dll:wininet.dll",
+      "import_presence:api:api-ms-win-crt-stdio-l1-1-0.dll!fclose",
+      "import_presence:api:api-ms-win-crt-stdio-l1-1-0.dll!fopen",
+      "import_presence:api:advapi32.dll!RegCloseKey",
+      "import_presence:api:advapi32.dll!RegOpenKeyExA",
+      "import_presence:dll:advapi32.dll",
+      "import_presence:api:kernel32.dll!FindClose",
+      "import_presence:api:kernel32.dll!FindFirstFileA",
+      "import_presence:api:kernel32.dll!GetTickCount",
+      "import_presence:api:user32.dll!MessageBoxA",
+      "import_presence:dll:user32.dll",
+      "import_presence:api:api-ms-win-crt-stdio-l1-1-0.dll!fwrite",
+      "import_presence:api:api-ms-win-crt-utility-l1-1-0.dll!qsort",
+      "import_presence:api:api-ms-win-crt-utility-l1-1-0.dll!rand",
+      "import_presence:api:api-ms-win-crt-utility-l1-1-0.dll!srand",
+      "import_presence:dll:api-ms-win-crt-utility-l1-1-0.dll",
+      "import_presence:api:kernel32.dll!GetComputerNameA",
+      "import_presence:api:kernel32.dll!GetModuleFileNameA",
+      "import_presence:api:api-ms-win-crt-math-l1-1-0.dll!sin",
+      "import_presence:api:advapi32.dll!RegQueryValueExA",
+      "import_presence:api:advapi32.dll!RegSetValueExA",
+      "import_presence:api:api-ms-win-crt-stdio-l1-1-0.dll!fputs",
+      "import_presence:api:kernel32.dll!CloseHandle",
+      "import_presence:api:kernel32.dll!CreateToolhelp32Snapshot",
+      "import_presence:api:kernel32.dll!Process32First",
+      "import_presence:api:kernel32.dll!Process32Next",
+      "import_presence:api:api-ms-win-crt-math-l1-1-0.dll!sqrt",
+      "import_presence:api:api-ms-win-crt-string-l1-1-0.dll!memset"
+    ],
+    "import_vocabulary": [
+      {
+        "df": 39,
+        "token": "api:api-ms-win-crt-stdio-l1-1-0.dll!__stdio_common_vsprintf"
+      },
+      {
+        "df": 28,
+        "token": "api:wininet.dll!HttpOpenRequestA"
+      },
+      {
+        "df": 28,
+        "token": "api:wininet.dll!HttpSendRequestA"
+      },
+      {
+        "df": 28,
+        "token": "api:wininet.dll!InternetCloseHandle"
+      },
+      {
+        "df": 28,
+        "token": "api:wininet.dll!InternetConnectA"
+      },
+      {
+        "df": 28,
+        "token": "api:wininet.dll!InternetOpenA"
+      },
+      {
+        "df": 28,
+        "token": "api:wininet.dll!InternetReadFile"
+      },
+      {
+        "df": 28,
+        "token": "dll:wininet.dll"
+      },
+      {
+        "df": 25,
+        "token": "api:api-ms-win-crt-stdio-l1-1-0.dll!fclose"
+      },
+      {
+        "df": 25,
+        "token": "api:api-ms-win-crt-stdio-l1-1-0.dll!fopen"
+      },
+      {
+        "df": 23,
+        "token": "api:advapi32.dll!RegCloseKey"
+      },
+      {
+        "df": 23,
+        "token": "api:advapi32.dll!RegOpenKeyExA"
+      },
+      {
+        "df": 23,
+        "token": "dll:advapi32.dll"
+      },
+      {
+        "df": 18,
+        "token": "api:kernel32.dll!FindClose"
+      },
+      {
+        "df": 18,
+        "token": "api:kernel32.dll!FindFirstFileA"
+      },
+      {
+        "df": 17,
+        "token": "api:kernel32.dll!GetTickCount"
+      },
+      {
+        "df": 17,
+        "token": "api:user32.dll!MessageBoxA"
+      },
+      {
+        "df": 17,
+        "token": "dll:user32.dll"
+      },
+      {
+        "df": 16,
+        "token": "api:api-ms-win-crt-stdio-l1-1-0.dll!fwrite"
+      },
+      {
+        "df": 16,
+        "token": "api:api-ms-win-crt-utility-l1-1-0.dll!qsort"
+      },
+      {
+        "df": 16,
+        "token": "api:api-ms-win-crt-utility-l1-1-0.dll!rand"
+      },
+      {
+        "df": 16,
+        "token": "api:api-ms-win-crt-utility-l1-1-0.dll!srand"
+      },
+      {
+        "df": 16,
+        "token": "dll:api-ms-win-crt-utility-l1-1-0.dll"
+      },
+      {
+        "df": 15,
+        "token": "api:kernel32.dll!GetComputerNameA"
+      },
+      {
+        "df": 15,
+        "token": "api:kernel32.dll!GetModuleFileNameA"
+      },
+      {
+        "df": 14,
+        "token": "api:api-ms-win-crt-math-l1-1-0.dll!sin"
+      },
+      {
+        "df": 13,
+        "token": "api:advapi32.dll!RegQueryValueExA"
+      },
+      {
+        "df": 10,
+        "token": "api:advapi32.dll!RegSetValueExA"
+      },
+      {
+        "df": 9,
+        "token": "api:api-ms-win-crt-stdio-l1-1-0.dll!fputs"
+      },
+      {
+        "df": 9,
+        "token": "api:kernel32.dll!CloseHandle"
+      },
+      {
+        "df": 9,
+        "token": "api:kernel32.dll!CreateToolhelp32Snapshot"
+      },
+      {
+        "df": 9,
+        "token": "api:kernel32.dll!Process32First"
+      },
+      {
+        "df": 9,
+        "token": "api:kernel32.dll!Process32Next"
+      },
+      {
+        "df": 8,
+        "token": "api:api-ms-win-crt-math-l1-1-0.dll!sqrt"
+      },
+      {
+        "df": 5,
+        "token": "api:api-ms-win-crt-string-l1-1-0.dll!memset"
+      }
+    ],
+    "model_id": "rf-import-candidate-33538d8ba82b4f48961d18b6d2f111d2",
+    "schema_version": "features_v2_import_presence_v1",
+    "settings": {
+      "max_features": "sqrt",
+      "n_estimators": 200,
+      "n_jobs": 2,
+      "random_state": 198
+    },
+    "split_fingerprint": "9aa8fc83c55e1ecf0e901675fb18401a535b2c41280c56d54b0998ceca0ea347",
+    "threshold": 0.5
+  },
+  "completed_at_utc": "2026-11-25T08:24:12.293843+00:00",
+  "counts": {
+    "errors": 0,
+    "scored": 95,
+    "selected": 95
+  },
+  "coverage": {
+    "negative": 1.0,
+    "overall": 1.0,
+    "positive": 1.0,
+    "scored_by_label": {
+      "0": 80,
+      "1": 15
+    },
+    "selected_by_label": {
+      "0": 80,
+      "1": 15
+    }
+  },
+  "errors": [],
+  "label_review": {
+    "counts": {
+      "pending": 140
+    },
+    "independent_review_complete": false,
+    "meaning": "Recorded status only; no independent reviewer or attestation is invented."
+  },
+  "metric_interpretation": "Conditional on successfully scored rows; report coverage/errors alongside every metric.",
+  "metrics": {
+    "accuracy": 1.0,
+    "f1": 1.0,
+    "fn": 0,
+    "fp": 0,
+    "fpr": 0.0,
+    "na_reasons": {},
+    "precision": 1.0,
+    "recall": 1.0,
+    "support_negative": 80,
+    "support_positive": 15,
+    "tn": 80,
+    "tp": 15
+  },
+  "model_id": "rf-import-candidate-33538d8ba82b4f48961d18b6d2f111d2",
+  "output": "C:\\Lab\\AgentRF\\runs\\candidate-release-b345b8f1f6934c58b97fa75c1c13908d\\test-evaluation",
+  "predictions": [
+    {
+      "binary_prediction": 1,
+      "domain": "synthetic_lab",
+      "label": 1,
+      "rf_score": 0.54,
+      "sample_id": "s-cfd4d568d4f3a3f7d9cf8b534519dfdf91a4b00e20ed1767350dbb69bbd27223",
+      "sha256": "cfd4d568d4f3a3f7d9cf8b534519dfdf91a4b00e20ed1767350dbb69bbd27223",
+      "source": "teacher_original_zip_user_attested"
+    },
+    {
+      "binary_prediction": 1,
+      "domain": "synthetic_lab",
+      "label": 1,
+      "rf_score": 0.795,
+      "sample_id": "s-88b2d814b2c7b47e08d841b3c596bc795a2de4f09d3fcac84849e1a0af578a7d",
+      "sha256": "88b2d814b2c7b47e08d841b3c596bc795a2de4f09d3fcac84849e1a0af578a7d",
+      "source": "teacher_original_zip_user_attested"
+    },
+    {
+      "binary_prediction": 1,
+      "domain": "synthetic_lab",
+      "label": 1,
+      "rf_score": 0.795,
+      "sample_id": "s-3a01ef742c5f1618a320b7adb65f3484573a4b8712d5a3f5d80355a9e5665cd4",
+      "sha256": "3a01ef742c5f1618a320b7adb65f3484573a4b8712d5a3f5d80355a9e5665cd4",
+      "source": "teacher_original_zip_user_attested"
+    },
+    {
+      "binary_prediction": 1,
+      "domain": "synthetic_lab",
+      "label": 1,
+      "rf_score": 0.68,
+      "sample_id": "s-d2a36b7972d81ce7c02484e9a13d6e3481c77678f2da9985b40b36488322fe5e",
+      "sha256": "d2a36b7972d81ce7c02484e9a13d6e3481c77678f2da9985b40b36488322fe5e",
+      "source": "teacher_original_zip_user_attested"
+    },
+    {
+      "binary_prediction": 1,
+      "domain": "synthetic_lab",
+      "label": 1,
+      "rf_score": 0.535,
+      "sample_id": "s-5f3fd7824647a88fc3b9e5a5a549023e139634c635ed66f2553366b34fe2090c",
+      "sha256": "5f3fd7824647a88fc3b9e5a5a549023e139634c635ed66f2553366b34fe2090c",
+      "source": "teacher_original_zip_user_attested"
+    },
+    {
+      "binary_prediction": 1,
+      "domain": "synthetic_lab",
+      "label": 1,
+      "rf_score": 0.765,
+      "sample_id": "s-8435a10530fd588c7e860509b5f8d5004e0b487117d0fe9a8cf71079c9536962",
+      "sha256": "8435a10530fd588c7e860509b5f8d5004e0b487117d0fe9a8cf71079c9536962",
+      "source": "teacher_original_zip_user_attested"
+    },
+    {
+      "binary_prediction": 1,
+      "domain": "synthetic_lab",
+      "label": 1,
+      "rf_score": 0.625,
+      "sample_id": "s-a73879271a22fec0423ede7c7ec7f1b96288034849c9adc517e7f12a7abe2375",
+      "sha256": "a73879271a22fec0423ede7c7ec7f1b96288034849c9adc517e7f12a7abe2375",
+      "source": "teacher_original_zip_user_attested"
+    },
+    {
+      "binary_prediction": 1,
+      "domain": "synthetic_lab",
+      "label": 1,
+      "rf_score": 0.77,
+      "sample_id": "s-f14685bebb5bd3633f323ab8168cf54f9fac5f8f1b8585d173bb86fe2f193ca4",
+      "sha256": "f14685bebb5bd3633f323ab8168cf54f9fac5f8f1b8585d173bb86fe2f193ca4",
+      "source": "teacher_original_zip_user_attested"
+    },
+    {
+      "binary_prediction": 1,
+      "domain": "synthetic_lab",
+      "label": 1,
+      "rf_score": 0.74,
+      "sample_id": "s-de6951157c44b9718488d1c663c02e1e6a2494a7fa43131851c819b32b8e9a0d",
+      "sha256": "de6951157c44b9718488d1c663c02e1e6a2494a7fa43131851c819b32b8e9a0d",
+      "source": "teacher_original_zip_user_attested"
+    },
+    {
+      "binary_prediction": 1,
+      "domain": "synthetic_lab",
+      "label": 1,
+      "rf_score": 0.675,
+      "sample_id": "s-77e4ae57d02b79520537c587b5d40bd8d7f867f26b68110cb9f8778087a9c346",
+      "sha256": "77e4ae57d02b79520537c587b5d40bd8d7f867f26b68110cb9f8778087a9c346",
+      "source": "teacher_original_zip_user_attested"
+    },
+    {
+      "binary_prediction": 1,
+      "domain": "synthetic_lab",
+      "label": 1,
+      "rf_score": 0.675,
+      "sample_id": "s-bc0a0569d0de81182e394ead239e00477ba8f61fe406ca559b44bb96316b91b7",
+      "sha256": "bc0a0569d0de81182e394ead239e00477ba8f61fe406ca559b44bb96316b91b7",
+      "source": "teacher_original_zip_user_attested"
+    },
+    {
+      "binary_prediction": 1,
+      "domain": "synthetic_lab",
+      "label": 1,
+      "rf_score": 0.675,
+      "sample_id": "s-424b37c8f344ff18b85430890a00002f9d7d1dfcdc222e8648ae8a5120ce18e6",
+      "sha256": "424b37c8f344ff18b85430890a00002f9d7d1dfcdc222e8648ae8a5120ce18e6",
+      "source": "teacher_original_zip_user_attested"
+    },
+    {
+      "binary_prediction": 1,
+      "domain": "synthetic_lab",
+      "label": 1,
+      "rf_score": 0.82,
+      "sample_id": "s-cd305930df9388ec4967affbfc72772e3844f7179363d5f65c9b9c984cd74ae5",
+      "sha256": "cd305930df9388ec4967affbfc72772e3844f7179363d5f65c9b9c984cd74ae5",
+      "source": "teacher_original_zip_user_attested"
+    },
+    {
+      "binary_prediction": 1,
+      "domain": "synthetic_lab",
+      "label": 1,
+      "rf_score": 0.825,
+      "sample_id": "s-0a012905e9f11da5372452f122413aa533269e288bc64788d92d3c95a7965bd0",
+      "sha256": "0a012905e9f11da5372452f122413aa533269e288bc64788d92d3c95a7965bd0",
+      "source": "teacher_original_zip_user_attested"
+    },
+    {
+      "binary_prediction": 1,
+      "domain": "synthetic_lab",
+      "label": 1,
+      "rf_score": 0.825,
+      "sample_id": "s-07b1e4f411e38c6ff372086fef435be738687e69e24d9b6a3ec77cf88a2a8d93",
+      "sha256": "07b1e4f411e38c6ff372086fef435be738687e69e24d9b6a3ec77cf88a2a8d93",
+      "source": "teacher_original_zip_user_attested"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.035,
+      "sample_id": "s-bf515aa1bb9865424fa665d4e781980135cb44422a84e8c63ed18b000e7541b8",
+      "sha256": "bf515aa1bb9865424fa665d4e781980135cb44422a84e8c63ed18b000e7541b8",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.38,
+      "sample_id": "s-41907c0a44c8be740246d1bbf685a3e64427544050805fbaa11fe7d771334133",
+      "sha256": "41907c0a44c8be740246d1bbf685a3e64427544050805fbaa11fe7d771334133",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.35,
+      "sample_id": "s-6c21c0c38032da60fcb777cd1706d3630ec541a61d63bcc4c7a28a7008da16d4",
+      "sha256": "6c21c0c38032da60fcb777cd1706d3630ec541a61d63bcc4c7a28a7008da16d4",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.125,
+      "sample_id": "s-6abe94df833ec0e6d145429bba99fdca9ad3fcbb685a432b20c04f74de9a42a5",
+      "sha256": "6abe94df833ec0e6d145429bba99fdca9ad3fcbb685a432b20c04f74de9a42a5",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.13,
+      "sample_id": "s-69c0d08149aee10f9a6ee68d19143e2ce80047ab9e07fbda5b2bf964e06a03ce",
+      "sha256": "69c0d08149aee10f9a6ee68d19143e2ce80047ab9e07fbda5b2bf964e06a03ce",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.125,
+      "sample_id": "s-cae8f881eafabab70fa54734afffcf5ba12518ec14467f6510c14f320603294b",
+      "sha256": "cae8f881eafabab70fa54734afffcf5ba12518ec14467f6510c14f320603294b",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.125,
+      "sample_id": "s-d3ca034f75c4c7e76c8d8e52a6dda1ef101352ba4d08cc15da7d014fd5421023",
+      "sha256": "d3ca034f75c4c7e76c8d8e52a6dda1ef101352ba4d08cc15da7d014fd5421023",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.1,
+      "sample_id": "s-46149cc5f2bddf27196396f1e035f6431e0adc0bbce5b2a93de6d7b3589a690c",
+      "sha256": "46149cc5f2bddf27196396f1e035f6431e0adc0bbce5b2a93de6d7b3589a690c",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.125,
+      "sample_id": "s-cf58e424b86775e6f2354291052126a646f842fff811b730714dfbbd8ebc71a4",
+      "sha256": "cf58e424b86775e6f2354291052126a646f842fff811b730714dfbbd8ebc71a4",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.35,
+      "sample_id": "s-9b259673b54169971e8807535e9d2965c88ac036a4787b80d27b6aeecf718738",
+      "sha256": "9b259673b54169971e8807535e9d2965c88ac036a4787b80d27b6aeecf718738",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.195,
+      "sample_id": "s-68362981887f900285a89e619e57a1c08fbcf93857abcd07e1e330cd4f2cc6bd",
+      "sha256": "68362981887f900285a89e619e57a1c08fbcf93857abcd07e1e330cd4f2cc6bd",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.325,
+      "sample_id": "s-de18aad7759e1daf3fc2174a8d2f822a13523315098a7ac090ba676d810d31c3",
+      "sha256": "de18aad7759e1daf3fc2174a8d2f822a13523315098a7ac090ba676d810d31c3",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.385,
+      "sample_id": "s-637412c9ad1ba0e66cac1895d56cacc30426102b1a9a4f30bfc540958fc08933",
+      "sha256": "637412c9ad1ba0e66cac1895d56cacc30426102b1a9a4f30bfc540958fc08933",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.235,
+      "sample_id": "s-46ab141006c2672f91176080341eb6e13ecfa602223f68c7b770b036fc3ddece",
+      "sha256": "46ab141006c2672f91176080341eb6e13ecfa602223f68c7b770b036fc3ddece",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.145,
+      "sample_id": "s-c89f4d2342a3071c01279d11955aad4bbfc13d37030ee42bd9cb3c4160c107c5",
+      "sha256": "c89f4d2342a3071c01279d11955aad4bbfc13d37030ee42bd9cb3c4160c107c5",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.195,
+      "sample_id": "s-16eb6a647d707bfe743f4c6478c49c15dd3516b217a0437bcdfe0b75c79904f7",
+      "sha256": "16eb6a647d707bfe743f4c6478c49c15dd3516b217a0437bcdfe0b75c79904f7",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.185,
+      "sample_id": "s-94fd6b3e17a22d78f2bb541858e040d3b2b770e06343cc00f48c98183e903104",
+      "sha256": "94fd6b3e17a22d78f2bb541858e040d3b2b770e06343cc00f48c98183e903104",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.115,
+      "sample_id": "s-7b79171410482f410b7572c58edb7fd39326f7150c7c6882249b1cf9d7c970f0",
+      "sha256": "7b79171410482f410b7572c58edb7fd39326f7150c7c6882249b1cf9d7c970f0",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.405,
+      "sample_id": "s-8755556c59b208248c80663886324fa4cd4b1f0f982d49c8f849f3ea637f7e4c",
+      "sha256": "8755556c59b208248c80663886324fa4cd4b1f0f982d49c8f849f3ea637f7e4c",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.125,
+      "sample_id": "s-5b97c39d87ad627c53023bfebb0ea1b5227c3f4e86e3bf06b23f3e4b0d6726e2",
+      "sha256": "5b97c39d87ad627c53023bfebb0ea1b5227c3f4e86e3bf06b23f3e4b0d6726e2",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.375,
+      "sample_id": "s-ae7b1e298a6e38f0a3428151bfc5565ede50a8d98dafaa147b13cf89c61f2ddd",
+      "sha256": "ae7b1e298a6e38f0a3428151bfc5565ede50a8d98dafaa147b13cf89c61f2ddd",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.12,
+      "sample_id": "s-1043111ff07814b0d3439561b4cee5d7ec1799a7a0a419949fee707666f6dded",
+      "sha256": "1043111ff07814b0d3439561b4cee5d7ec1799a7a0a419949fee707666f6dded",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.195,
+      "sample_id": "s-4eaffbc39de50e320a284298241e885820e8125b25da7cf453d35eeb4250b99d",
+      "sha256": "4eaffbc39de50e320a284298241e885820e8125b25da7cf453d35eeb4250b99d",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.115,
+      "sample_id": "s-d1c6ec7f394b59d067dfd47a6a65978e4c2cc73437457a4b78209e5f516471cc",
+      "sha256": "d1c6ec7f394b59d067dfd47a6a65978e4c2cc73437457a4b78209e5f516471cc",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.14,
+      "sample_id": "s-bb2930598067ccf0a4a0d30da17ae5bbb44639b300a9aa334c4e0857437883b1",
+      "sha256": "bb2930598067ccf0a4a0d30da17ae5bbb44639b300a9aa334c4e0857437883b1",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.135,
+      "sample_id": "s-04fc7d9c0c6586ad5d08a3224b2afde2dab8203257a1499948870f5d4b06b6f2",
+      "sha256": "04fc7d9c0c6586ad5d08a3224b2afde2dab8203257a1499948870f5d4b06b6f2",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.135,
+      "sample_id": "s-e6c20451167b160c70bd03f7fff6b40b20e69be567cddbcfc48a7aa7365fbaa1",
+      "sha256": "e6c20451167b160c70bd03f7fff6b40b20e69be567cddbcfc48a7aa7365fbaa1",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.135,
+      "sample_id": "s-4ad9e718008a7eb006a3659ec9fae8838860db6ac805e447f72d5f238143d35e",
+      "sha256": "4ad9e718008a7eb006a3659ec9fae8838860db6ac805e447f72d5f238143d35e",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.14,
+      "sample_id": "s-23692fe79cb8e509356399155f22016e067c68b79c94cf149b4b3aadc7934469",
+      "sha256": "23692fe79cb8e509356399155f22016e067c68b79c94cf149b4b3aadc7934469",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.15,
+      "sample_id": "s-9f2251424d855579c2e2ca78486ff4dd1df807e6f02fd5e513065225e44ad4c6",
+      "sha256": "9f2251424d855579c2e2ca78486ff4dd1df807e6f02fd5e513065225e44ad4c6",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.105,
+      "sample_id": "s-20330d3ca71d58f4aeb432676cb6a3d5b97005954e45132fb083e90782efdd50",
+      "sha256": "20330d3ca71d58f4aeb432676cb6a3d5b97005954e45132fb083e90782efdd50",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.09,
+      "sample_id": "s-bd5f35555de04ffcc3564dbe10711acb7010accc40132be616a519c29b9538b4",
+      "sha256": "bd5f35555de04ffcc3564dbe10711acb7010accc40132be616a519c29b9538b4",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.23,
+      "sample_id": "s-340b7df12c0afc58708a5adba76e702613dee6c8c30399920efe72146e7e44d7",
+      "sha256": "340b7df12c0afc58708a5adba76e702613dee6c8c30399920efe72146e7e44d7",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.18,
+      "sample_id": "s-bdd22eb9ccd52f0de20cb14fc0f4797177147328d3d512634d9713c33efd2069",
+      "sha256": "bdd22eb9ccd52f0de20cb14fc0f4797177147328d3d512634d9713c33efd2069",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.36,
+      "sample_id": "s-1c68faaec49d0bd906cb90ece20ad2ee44f0339c8ae59a3128dcde6d25c71baa",
+      "sha256": "1c68faaec49d0bd906cb90ece20ad2ee44f0339c8ae59a3128dcde6d25c71baa",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.19,
+      "sample_id": "s-a6797c873af8f7fefe1352876113cd912e329759e838cf2f49ecd7bdf4bf4f26",
+      "sha256": "a6797c873af8f7fefe1352876113cd912e329759e838cf2f49ecd7bdf4bf4f26",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.21,
+      "sample_id": "s-a0aa24228552ce2538483b0299013f2d335ab91e6c81b86cd0d643c89bec58ee",
+      "sha256": "a0aa24228552ce2538483b0299013f2d335ab91e6c81b86cd0d643c89bec58ee",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.13,
+      "sample_id": "s-dcfdd67bf3244ff86cadaaea50b43cce5479014ea2021c0c2fb40b7c856e5603",
+      "sha256": "dcfdd67bf3244ff86cadaaea50b43cce5479014ea2021c0c2fb40b7c856e5603",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.14,
+      "sample_id": "s-ccc68738cc7da7516a9c8b35c23cff8b9c278e8b059c698fa2c4be31c7a5a4e4",
+      "sha256": "ccc68738cc7da7516a9c8b35c23cff8b9c278e8b059c698fa2c4be31c7a5a4e4",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.38,
+      "sample_id": "s-e9c4ba116346970f6c45589f899bcbb207c5fedab797fba1336761b64121b5ba",
+      "sha256": "e9c4ba116346970f6c45589f899bcbb207c5fedab797fba1336761b64121b5ba",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.085,
+      "sample_id": "s-2b34f8efb772639ed63069118b8b127b0d71619ad05a7429bddfe037778a0594",
+      "sha256": "2b34f8efb772639ed63069118b8b127b0d71619ad05a7429bddfe037778a0594",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.095,
+      "sample_id": "s-d9f2ba1dcf3e56329de55f315eeec4bc196358bc0c3e3ddc635d1af862eb07a7",
+      "sha256": "d9f2ba1dcf3e56329de55f315eeec4bc196358bc0c3e3ddc635d1af862eb07a7",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.14,
+      "sample_id": "s-739b2dd012ea183895cc01116906f339c9aa1c0baabf6f22c8e59e25a0c12917",
+      "sha256": "739b2dd012ea183895cc01116906f339c9aa1c0baabf6f22c8e59e25a0c12917",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.125,
+      "sample_id": "s-3ae4009d8722649281c1f352cfd65186198fc6ee8fd62b436869789f8d06d348",
+      "sha256": "3ae4009d8722649281c1f352cfd65186198fc6ee8fd62b436869789f8d06d348",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.09,
+      "sample_id": "s-99660e380163afbf4d66341364909f904e9695ba2872b5dc1df575498d2bd344",
+      "sha256": "99660e380163afbf4d66341364909f904e9695ba2872b5dc1df575498d2bd344",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.185,
+      "sample_id": "s-2d7ce2dd4a9ce5fbed2c150720280cf50808b0cd5d7d988cdaaf5bd1e9e292f3",
+      "sha256": "2d7ce2dd4a9ce5fbed2c150720280cf50808b0cd5d7d988cdaaf5bd1e9e292f3",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.145,
+      "sample_id": "s-0dab54a90bf52eb64f8eb50d94298f2c55d04682369c93107315ad91a3c6d642",
+      "sha256": "0dab54a90bf52eb64f8eb50d94298f2c55d04682369c93107315ad91a3c6d642",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.155,
+      "sample_id": "s-0698e50fc9e661a29476f737375753576d321ea6f15d19579f8fb8746db59e50",
+      "sha256": "0698e50fc9e661a29476f737375753576d321ea6f15d19579f8fb8746db59e50",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.195,
+      "sample_id": "s-983502c17475814cccc6d8b41a87b62b28ded6dce680a67dd6ee44b367e20a1a",
+      "sha256": "983502c17475814cccc6d8b41a87b62b28ded6dce680a67dd6ee44b367e20a1a",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.145,
+      "sample_id": "s-cf5ae95c9fdafe5f0cc9d7010412e84502fe66ad60f57dfdf68735b9315ff444",
+      "sha256": "cf5ae95c9fdafe5f0cc9d7010412e84502fe66ad60f57dfdf68735b9315ff444",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.14,
+      "sample_id": "s-5565739217384a518e938b75e5283a853f6a20132f39e74e90088dbbf5cb5108",
+      "sha256": "5565739217384a518e938b75e5283a853f6a20132f39e74e90088dbbf5cb5108",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.11,
+      "sample_id": "s-d6e40b4ed7c0bc8ac18b15d265ed2edab9efc260332ef0a98623f943be3a43fa",
+      "sha256": "d6e40b4ed7c0bc8ac18b15d265ed2edab9efc260332ef0a98623f943be3a43fa",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.05,
+      "sample_id": "s-58189cbd4e6dc0c7d8e66b6a6f75652fc9f4afc7ce0eba7d67d8c3feb0d5381f",
+      "sha256": "58189cbd4e6dc0c7d8e66b6a6f75652fc9f4afc7ce0eba7d67d8c3feb0d5381f",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.08,
+      "sample_id": "s-3bf20bc5a208dfa1ea26a042fd0010b1268dcfedc94ed775f11890bc1d95e717",
+      "sha256": "3bf20bc5a208dfa1ea26a042fd0010b1268dcfedc94ed775f11890bc1d95e717",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.115,
+      "sample_id": "s-d3254833f27c07aba89adf18df3d01baeec74d0983edf5b6045cadaa0e7d2419",
+      "sha256": "d3254833f27c07aba89adf18df3d01baeec74d0983edf5b6045cadaa0e7d2419",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.125,
+      "sample_id": "s-c8ea4f69c1615a5d421a15c89ca9742c815063036cf397e67d416998e1960ed5",
+      "sha256": "c8ea4f69c1615a5d421a15c89ca9742c815063036cf397e67d416998e1960ed5",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.135,
+      "sample_id": "s-953d3fb33de86c0318e0e15cbdcb32c2f3682b96b723f2a84454f4ab13f09ed8",
+      "sha256": "953d3fb33de86c0318e0e15cbdcb32c2f3682b96b723f2a84454f4ab13f09ed8",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.46,
+      "sample_id": "s-22d1471ed17c681aa5580c59712005e1c70ef9c306cbcad245a64f7dfae47847",
+      "sha256": "22d1471ed17c681aa5580c59712005e1c70ef9c306cbcad245a64f7dfae47847",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.14,
+      "sample_id": "s-d2df044b73e57cb2ffab4beae33355301b124b7ca45861c683b97d376019d717",
+      "sha256": "d2df044b73e57cb2ffab4beae33355301b124b7ca45861c683b97d376019d717",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.41,
+      "sample_id": "s-69644ab12ecc3a89bc2db5dc8198a506647d14f5b44745bced02eafac362e8cf",
+      "sha256": "69644ab12ecc3a89bc2db5dc8198a506647d14f5b44745bced02eafac362e8cf",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.325,
+      "sample_id": "s-fbeabc298ecdea381161a1da6881923b29fd7b1861a7b1779ce8011e401f8f81",
+      "sha256": "fbeabc298ecdea381161a1da6881923b29fd7b1861a7b1779ce8011e401f8f81",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.115,
+      "sample_id": "s-f69d991e47258d5cc58be3a38881a4d849168c61b41e491b2eca05b0e6667ca3",
+      "sha256": "f69d991e47258d5cc58be3a38881a4d849168c61b41e491b2eca05b0e6667ca3",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.08,
+      "sample_id": "s-a9cc2b03783896c6596d8f4e4cc3db555a9096264bc8253478d1f0f0fbb2b74b",
+      "sha256": "a9cc2b03783896c6596d8f4e4cc3db555a9096264bc8253478d1f0f0fbb2b74b",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.08,
+      "sample_id": "s-e68aa9ecd4ecf58618ef794a9b493b5d070ccd5b435b7b850c95a3302c39fa59",
+      "sha256": "e68aa9ecd4ecf58618ef794a9b493b5d070ccd5b435b7b850c95a3302c39fa59",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.08,
+      "sample_id": "s-074b4a36e0cc697e4146ea3873bfd25ebb067f2a937930e4d8393340f84f0d32",
+      "sha256": "074b4a36e0cc697e4146ea3873bfd25ebb067f2a937930e4d8393340f84f0d32",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.145,
+      "sample_id": "s-f3f0645ed6cf3421520787846a8d0f66367522b4ec2c34021a1a11373d229712",
+      "sha256": "f3f0645ed6cf3421520787846a8d0f66367522b4ec2c34021a1a11373d229712",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.08,
+      "sample_id": "s-b11778898a18c8a6a24af153743060e1569f443ad73943bc4292eda844c80e2e",
+      "sha256": "b11778898a18c8a6a24af153743060e1569f443ad73943bc4292eda844c80e2e",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.085,
+      "sample_id": "s-b2191c32538842d3fdeff972e5a77527fa35d69fa400aad2aa2798b86fc6cf2a",
+      "sha256": "b2191c32538842d3fdeff972e5a77527fa35d69fa400aad2aa2798b86fc6cf2a",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.11,
+      "sample_id": "s-e9e387db5c134dd7779379f56e0eb4069e4d8196bdfcc6809197dcd3faaeca40",
+      "sha256": "e9e387db5c134dd7779379f56e0eb4069e4d8196bdfcc6809197dcd3faaeca40",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.145,
+      "sample_id": "s-a6b2cfde3e3de872d9edd6a16710ed6c8ee32a0dfcf57322b27b3da8d18ae71a",
+      "sha256": "a6b2cfde3e3de872d9edd6a16710ed6c8ee32a0dfcf57322b27b3da8d18ae71a",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.15,
+      "sample_id": "s-6f40d54bb080682873abe138800c0ecce4d7bd1983fdde100f17798a2291a90f",
+      "sha256": "6f40d54bb080682873abe138800c0ecce4d7bd1983fdde100f17798a2291a90f",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.065,
+      "sample_id": "s-5b223b5bd106ff17c7817858cb6c371a055b54486e4c351ca952d6cd83a2da88",
+      "sha256": "5b223b5bd106ff17c7817858cb6c371a055b54486e4c351ca952d6cd83a2da88",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.085,
+      "sample_id": "s-5ad606bcbbbdb95dda19c955e4129b436295cac249e2370fee3d0285d387cf55",
+      "sha256": "5ad606bcbbbdb95dda19c955e4129b436295cac249e2370fee3d0285d387cf55",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.13,
+      "sample_id": "s-7dc657c7993a27458687ad84200fc27e4ce15a2276a70280a4bf5e95307eec1d",
+      "sha256": "7dc657c7993a27458687ad84200fc27e4ce15a2276a70280a4bf5e95307eec1d",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.14,
+      "sample_id": "s-554c1d741dd0a77140e1a9d4dc8e0a121f7ba6529b08e3b512aa1d65357f9ebc",
+      "sha256": "554c1d741dd0a77140e1a9d4dc8e0a121f7ba6529b08e3b512aa1d65357f9ebc",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.18,
+      "sample_id": "s-76cbfcc7affca93ba768b19a058c5459208ebf67a30ae9a81cb83401a52299a3",
+      "sha256": "76cbfcc7affca93ba768b19a058c5459208ebf67a30ae9a81cb83401a52299a3",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.125,
+      "sample_id": "s-c09a976e22be8847e57a277ea54ef596b7f6f315e4e7297ca8f831079d4d904f",
+      "sha256": "c09a976e22be8847e57a277ea54ef596b7f6f315e4e7297ca8f831079d4d904f",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.36,
+      "sample_id": "s-96e7e1a3f0f4f6fc6bda3527ab8a739d6dfcab8e534aa7a02b023daebb3c0775",
+      "sha256": "96e7e1a3f0f4f6fc6bda3527ab8a739d6dfcab8e534aa7a02b023daebb3c0775",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.18,
+      "sample_id": "s-b99d61d874728edc0918ca0eb10eab93d381e7367e377406e65963366c874450",
+      "sha256": "b99d61d874728edc0918ca0eb10eab93d381e7367e377406e65963366c874450",
+      "source": "windows_vm_system32_authenticode_collector"
+    },
+    {
+      "binary_prediction": 0,
+      "domain": "windows_baseline",
+      "label": 0,
+      "rf_score": 0.1,
+      "sample_id": "s-14bcc1901c5cca8e91a6400050308752916ac861bdd52cf3a44dc7ef46830282",
+      "sha256": "14bcc1901c5cca8e91a6400050308752916ac861bdd52cf3a44dc7ef46830282",
+      "source": "windows_vm_system32_authenticode_collector"
+    }
+  ],
+  "protocol": {
+    "agent_claim_semantics": "manual_review_required_not_evaluated_here",
+    "attempt_policy": "reserve_once_before_first_holdout_source_access_no_silent_retry",
+    "baseline_comparison": "candidate_only_no_head_to_head_baseline_test_claim",
+    "dev_label_counts": {
+      "0": 30,
+      "1": 15
+    },
+    "dev_rows": 45,
+    "metric_population": "successfully_scored_rows_only_always_report_full_coverage_and_errors",
+    "metrics": [
+      "tp",
+      "fp",
+      "tn",
+      "fn",
+      "precision",
+      "recall",
+      "f1",
+      "fpr",
+      "accuracy"
+    ],
+    "no_test_tuning": true,
+    "scope": "course_e2_rf_only",
+    "source_failures": "record_each_error_never_fabricate_scores_or_benign_decisions",
+    "test_label_counts": {
+      "0": 80,
+      "1": 15
+    },
+    "test_rows": 95,
+    "threshold": 0.5,
+    "vocabulary": "stored_candidate_vocabulary_only_no_refit"
+  },
+  "record": "C:\\Lab\\AgentRF\\runs\\candidate-release-b345b8f1f6934c58b97fa75c1c13908d\\release.json",
+  "record_sha256": "166315595bb3b035677c3f7a1e310ed90542de4948e3fb9e5027cd7154ce7159",
+  "schema_version": "features_v2_import_presence_v1",
+  "status": "completed",
+  "warnings": [
+    "E2 shares a positive origin between g1 and g2; this is generation transfer within the lab, not independent-family validation.",
+    "Positive samples are course lab simulations; negative test sources differ from benign DEV sources.",
+    "Adaptive DEV reuse and import/compiler/template confounds limit interpretation.",
+    "RF scores are uncalibrated model scores, not verified real-world malware probabilities.",
+    "Freezing preserves experiment inputs; it does not certify labels or SLM claim semantics.",
+    "Independent label review is pending or not recorded; this release uses the existing single-reviewer approved labels."
+  ]
+}

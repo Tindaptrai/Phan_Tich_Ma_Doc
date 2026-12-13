@@ -1,0 +1,101 @@
+{
+  "schema": "agent_rf_desktop_result_v2",
+  "run_id": "desktop-3971f331ffa943df9f96232eaa559fcf",
+  "status": "error",
+  "mode": "rf",
+  "run_dir": "PROJECT_ROOT\\agent_rf\\runs\\v18_desktop_final_194270cf\\test_bad_input_never_becomes_a0\\desktop-runs\\desktop-3971f331ffa943df9f96232eaa559fcf",
+  "report_dir": "PROJECT_ROOT\\agent_rf\\runs\\v18_desktop_final_194270cf\\test_bad_input_never_becomes_a0\\desktop-runs\\desktop-3971f331ffa943df9f96232eaa559fcf\\reports",
+  "elapsed_seconds": 0.063,
+  "input": {
+    "original_path": "PROJECT_ROOT\\agent_rf\\runs\\v18_desktop_final_194270cf\\test_bad_input_never_becomes_a0\\input.exe",
+    "original_name": "input.exe",
+    "sha256": null,
+    "size": null,
+    "snapshot_path": null,
+    "known_role": "unregistered"
+  },
+  "prediction": null,
+  "features": {},
+  "observations": [],
+  "claims": [],
+  "errors": [
+    {
+      "stage": "input",
+      "status": "error",
+      "message": "[WinError 2] The system cannot find the file specified: 'PROJECT_ROOT\\\\agent_rf\\\\runs\\\\v18_desktop_final_194270cf\\\\test_bad_input_never_becomes_a0\\\\input.exe'"
+    }
+  ],
+  "events": [
+    {
+      "phase": "release",
+      "message": "Verified the fixed external release and immutable RF bundle"
+    },
+    {
+      "phase": "input",
+      "message": "Capturing a bounded read-only input snapshot"
+    },
+    {
+      "phase": "input",
+      "message": "[WinError 2] The system cannot find the file specified: 'PROJECT_ROOT\\\\agent_rf\\\\runs\\\\v18_desktop_final_194270cf\\\\test_bad_input_never_becomes_a0\\\\input.exe'"
+    },
+    {
+      "phase": "assessment",
+      "message": "Evidence assessment: review_required; actual malware label not established; core workflow: not_run"
+    },
+    {
+      "phase": "finished",
+      "message": "Analysis finished: error"
+    }
+  ],
+  "release": {
+    "record": "PROJECT_ROOT\\agent_rf\\runs\\v18_desktop_final_194270cf\\test_bad_input_never_becomes_a0\\release\\release.json",
+    "record_sha256": "c8e6689191090c3b5450c501f02f43c574156151435876213bfd1e7d8dc43706",
+    "model_id": "rf-import-candidate-befdfaf7cd8c417bb215af5edcc9ee03",
+    "release_status": "frozen_for_course_e2",
+    "artifact_status": "candidate_not_frozen"
+  },
+  "report_files": {
+    "app_json": "PROJECT_ROOT\\agent_rf\\runs\\v18_desktop_final_194270cf\\test_bad_input_never_becomes_a0\\desktop-runs\\desktop-3971f331ffa943df9f96232eaa559fcf\\reports\\desktop_report.json",
+    "app_md": "PROJECT_ROOT\\agent_rf\\runs\\v18_desktop_final_194270cf\\test_bad_input_never_becomes_a0\\desktop-runs\\desktop-3971f331ffa943df9f96232eaa559fcf\\reports\\desktop_report.md",
+    "app_events": "PROJECT_ROOT\\agent_rf\\runs\\v18_desktop_final_194270cf\\test_bad_input_never_becomes_a0\\desktop-runs\\desktop-3971f331ffa943df9f96232eaa559fcf\\reports\\app_events.jsonl"
+  },
+  "assessment": {
+    "schema": "desktop_assessment_v1",
+    "status": "review_required",
+    "malware_verdict": "not_established",
+    "rf_output": null,
+    "protection": {
+      "status": "unavailable",
+      "packer_hits": null,
+      "protector_hits": null,
+      "unknown_hits": null,
+      "scan_inconclusive": true,
+      "detections": [],
+      "heuristics_disabled": null
+    },
+    "review_reasons": [
+      "Chưa có đầu ra RF hợp lệ.",
+      "Chưa có kết thúc Agent với lựa chọn bằng chứng hợp lệ; chưa có đánh giá mô hình được ràng buộc bằng chứng.",
+      "Chưa có kết quả DIE để kiểm tra đóng gói/bảo vệ."
+    ],
+    "limitations": [
+      "Chỉ phân tích tĩnh; không thực thi mẫu.",
+      "RF score là đầu ra mô hình, không phải xác suất hay xác nhận nhãn mã độc.",
+      "Không có chữ ký khớp, api_anti=0 hay số đo entropy/import không chứng minh không có kỹ thuật che giấu.",
+      "Công cụ thiếu, lỗi hoặc kết quả Unknown không chứng minh sự vắng mặt.",
+      "Tên và thông tin DIE là dữ liệu do công cụ báo, không phải chỉ dẫn hay xác nhận nhãn mã độc.",
+      "Mẫu nằm ngoài nhóm dữ liệu đã đăng ký; nhãn thực tế và độ chính xác RF trên mẫu này chưa được kiểm chứng. Đây không phải phép phát hiện OOD thống kê."
+    ],
+    "measured_findings": [],
+    "grounding_valid": false
+  },
+  "threat_evidence": null,
+  "agent_policy": {
+    "policy_id": "desktop_grounded_ollama_v1",
+    "backend": "desktop_grounded_ollama_v1",
+    "claims_mode": "fact_catalog_selection",
+    "core_workflow_status": "not_run",
+    "renderer": "fact_catalogue_v1",
+    "audit_file": null
+  }
+}

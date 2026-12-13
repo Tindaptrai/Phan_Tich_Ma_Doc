@@ -1,0 +1,221 @@
+RUNNING: one fixed RF evaluation on 95 reserved test sources. Wait for the result JSON.
+{
+    "kind":  "one_fixed_candidate_e2_rf_evaluation",
+    "stage_exit_code":  0,
+    "status":  "completed",
+    "model_id":  "rf-import-candidate-33538d8ba82b4f48961d18b6d2f111d2",
+    "schema_version":  "features_v2_import_presence_v1",
+    "counts":  {
+                   "errors":  0,
+                   "scored":  95,
+                   "selected":  95
+               },
+    "coverage":  {
+                     "negative":  1.0,
+                     "overall":  1.0,
+                     "positive":  1.0,
+                     "scored_by_label":  {
+                                             "0":  80,
+                                             "1":  15
+                                         },
+                     "selected_by_label":  {
+                                               "0":  80,
+                                               "1":  15
+                                           }
+                 },
+    "metrics":  {
+                    "accuracy":  1.0,
+                    "f1":  1.0,
+                    "fn":  0,
+                    "fp":  0,
+                    "fpr":  0.0,
+                    "na_reasons":  {
+
+                                   },
+                    "precision":  1.0,
+                    "recall":  1.0,
+                    "support_negative":  80,
+                    "support_positive":  15,
+                    "tn":  80,
+                    "tp":  15
+                },
+    "always_negative_reference_accuracy":  0.8421052631578947,
+    "metric_interpretation":  "Conditional on successfully scored rows; report coverage/errors alongside every metric.",
+    "by_domain":  {
+                      "synthetic_lab":  {
+                                            "counts":  {
+                                                           "errors":  0,
+                                                           "scored":  15,
+                                                           "selected":  15
+                                                       },
+                                            "coverage":  {
+                                                             "negative":  null,
+                                                             "overall":  1.0,
+                                                             "positive":  1.0,
+                                                             "scored_by_label":  {
+                                                                                     "0":  0,
+                                                                                     "1":  15
+                                                                                 },
+                                                             "selected_by_label":  {
+                                                                                       "0":  0,
+                                                                                       "1":  15
+                                                                                   }
+                                                         },
+                                            "metrics":  {
+                                                            "accuracy":  1.0,
+                                                            "f1":  1.0,
+                                                            "fn":  0,
+                                                            "fp":  0,
+                                                            "fpr":  null,
+                                                            "na_reasons":  {
+                                                                               "fpr":  "No scored negative labels"
+                                                                           },
+                                                            "precision":  1.0,
+                                                            "recall":  1.0,
+                                                            "support_negative":  0,
+                                                            "support_positive":  15,
+                                                            "tn":  0,
+                                                            "tp":  15
+                                                        }
+                                        },
+                      "windows_baseline":  {
+                                               "counts":  {
+                                                              "errors":  0,
+                                                              "scored":  80,
+                                                              "selected":  80
+                                                          },
+                                               "coverage":  {
+                                                                "negative":  1.0,
+                                                                "overall":  1.0,
+                                                                "positive":  null,
+                                                                "scored_by_label":  {
+                                                                                        "0":  80,
+                                                                                        "1":  0
+                                                                                    },
+                                                                "selected_by_label":  {
+                                                                                          "0":  80,
+                                                                                          "1":  0
+                                                                                      }
+                                                            },
+                                               "metrics":  {
+                                                               "accuracy":  1.0,
+                                                               "f1":  null,
+                                                               "fn":  0,
+                                                               "fp":  0,
+                                                               "fpr":  0.0,
+                                                               "na_reasons":  {
+                                                                                  "f1":  "No scored or predicted positives",
+                                                                                  "precision":  "No predicted positives",
+                                                                                  "recall":  "No scored positive labels"
+                                                                              },
+                                                               "precision":  null,
+                                                               "recall":  null,
+                                                               "support_negative":  80,
+                                                               "support_positive":  0,
+                                                               "tn":  80,
+                                                               "tp":  0
+                                                           }
+                                           }
+                  },
+    "by_source":  {
+                      "teacher_original_zip_user_attested":  {
+                                                                 "counts":  {
+                                                                                "errors":  0,
+                                                                                "scored":  15,
+                                                                                "selected":  15
+                                                                            },
+                                                                 "coverage":  {
+                                                                                  "negative":  null,
+                                                                                  "overall":  1.0,
+                                                                                  "positive":  1.0,
+                                                                                  "scored_by_label":  {
+                                                                                                          "0":  0,
+                                                                                                          "1":  15
+                                                                                                      },
+                                                                                  "selected_by_label":  {
+                                                                                                            "0":  0,
+                                                                                                            "1":  15
+                                                                                                        }
+                                                                              },
+                                                                 "metrics":  {
+                                                                                 "accuracy":  1.0,
+                                                                                 "f1":  1.0,
+                                                                                 "fn":  0,
+                                                                                 "fp":  0,
+                                                                                 "fpr":  null,
+                                                                                 "na_reasons":  {
+                                                                                                    "fpr":  "No scored negative labels"
+                                                                                                },
+                                                                                 "precision":  1.0,
+                                                                                 "recall":  1.0,
+                                                                                 "support_negative":  0,
+                                                                                 "support_positive":  15,
+                                                                                 "tn":  0,
+                                                                                 "tp":  15
+                                                                             }
+                                                             },
+                      "windows_vm_system32_authenticode_collector":  {
+                                                                         "counts":  {
+                                                                                        "errors":  0,
+                                                                                        "scored":  80,
+                                                                                        "selected":  80
+                                                                                    },
+                                                                         "coverage":  {
+                                                                                          "negative":  1.0,
+                                                                                          "overall":  1.0,
+                                                                                          "positive":  null,
+                                                                                          "scored_by_label":  {
+                                                                                                                  "0":  80,
+                                                                                                                  "1":  0
+                                                                                                              },
+                                                                                          "selected_by_label":  {
+                                                                                                                    "0":  80,
+                                                                                                                    "1":  0
+                                                                                                                }
+                                                                                      },
+                                                                         "metrics":  {
+                                                                                         "accuracy":  1.0,
+                                                                                         "f1":  null,
+                                                                                         "fn":  0,
+                                                                                         "fp":  0,
+                                                                                         "fpr":  0.0,
+                                                                                         "na_reasons":  {
+                                                                                                            "f1":  "No scored or predicted positives",
+                                                                                                            "precision":  "No predicted positives",
+                                                                                                            "recall":  "No scored positive labels"
+                                                                                                        },
+                                                                                         "precision":  null,
+                                                                                         "recall":  null,
+                                                                                         "support_negative":  80,
+                                                                                         "support_positive":  0,
+                                                                                         "tn":  80,
+                                                                                         "tp":  0
+                                                                                     }
+                                                                     }
+                  },
+    "label_review":  {
+                         "counts":  {
+                                        "pending":  140
+                                    },
+                         "independent_review_complete":  false,
+                         "meaning":  "Recorded status only; no independent reviewer or attestation is invented."
+                     },
+    "warnings":  [
+                     "E2 shares a positive origin between g1 and g2; this is generation transfer within the lab, not independent-family validation.",
+                     "Positive samples are course lab simulations; negative test sources differ from benign DEV sources.",
+                     "Adaptive DEV reuse and import/compiler/template confounds limit interpretation.",
+                     "RF scores are uncalibrated model scores, not verified real-world malware probabilities.",
+                     "Freezing preserves experiment inputs; it does not certify labels or SLM claim semantics.",
+                     "Independent label review is pending or not recorded; this release uses the existing single-reviewer approved labels."
+                 ],
+    "agent_claim_semantics":  "manual_review_required_not_evaluated_here",
+    "error_preview_first_10":  [
+
+                               ],
+    "evaluation_json":  "C:\\Lab\\AgentRF\\runs\\candidate-release-b345b8f1f6934c58b97fa75c1c13908d\\test-evaluation\\evaluation.json",
+    "evaluation_sha256":  "b40340c95c67e26512d157a97352505b19917b83afdf130189d0bb7d659b3b49",
+    "stdout_log":  "C:\\Lab\\AgentRF\\runs\\candidate-release-b345b8f1f6934c58b97fa75c1c13908d\\test-console-4cc0e0fe3d804879b1f5e40eab035d14.stdout.log",
+    "stderr_log":  "C:\\Lab\\AgentRF\\runs\\candidate-release-b345b8f1f6934c58b97fa75c1c13908d\\test-console-4cc0e0fe3d804879b1f5e40eab035d14.stderr.log"
+}
+RF TEST REPORT RECORDED. Paste the compact JSON into chat; full per-sample results remain in evaluation.json.
+FLARE-VM 11/25/2026 15:24:13
