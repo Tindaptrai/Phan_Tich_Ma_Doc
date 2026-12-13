@@ -8,8 +8,9 @@ from pathlib import Path
 
 
 REPO = Path(__file__).resolve().parents[1]
-PACKAGE = 'AgentRF_Desktop_v1_8.zip'
-LAUNCHER = 'CAP_NHAT_AGENT_RF_V1_8.txt'
+PACKAGE = 'AgentRF_Desktop_v1_9.zip'
+LAUNCHER = 'CAP_NHAT_AGENT_RF_V1_9.txt'
+INSTALLER = 'AgentRF_v1_9_FLARE_VM.zip'
 PREPARE_ENDPOINT = 'http://127.0.0.1:11435'
 
 
@@ -107,8 +108,8 @@ __VERIFY__
     $ShortcutPath = $null
     if (-not $NoShortcut) {
         $Desktop = [Environment]::GetFolderPath('Desktop')
-        $ShortcutPath = Join-Path $Desktop 'AgentRF - Phan tich EXE v1.8.lnk'
-        if (Test-Path -LiteralPath $ShortcutPath) { $ShortcutPath = Join-Path $Desktop ('AgentRF - Phan tich EXE v1.8-' + [guid]::NewGuid().ToString('N').Substring(0,8) + '.lnk') }
+        $ShortcutPath = Join-Path $Desktop 'AgentRF - Phan tich EXE v1.9.lnk'
+        if (Test-Path -LiteralPath $ShortcutPath) { $ShortcutPath = Join-Path $Desktop ('AgentRF - Phan tich EXE v1.9-' + [guid]::NewGuid().ToString('N').Substring(0,8) + '.lnk') }
         $ShellPath = if ([Environment]::Is64BitProcess) { Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe' } else { Join-Path $env:WINDIR 'Sysnative\WindowsPowerShell\v1.0\powershell.exe' }
         $Wsh = New-Object -ComObject WScript.Shell
         $Link = $Wsh.CreateShortcut($ShortcutPath)
@@ -124,16 +125,64 @@ __VERIFY__
 '''
 
 
+def _bundle_installer(destination, archive, launch_block):
+    """One transfer into the existing course VM. Keep the verified app ZIP intact."""
+    old = "    $Archive = 'C:\\Lab\\AgentRF\\" + PACKAGE + "'"
+    assert old in launch_block
+    script = launch_block.replace(old, "    $Archive = Join-Path $PSScriptRoot '" + PACKAGE + "'")
+    script = script.encode("utf-8-sig")
+    cmd = r'''@echo off
+setlocal DisableDelayedExpansion
+set "AGENTRF_SETUP=%~dp0goi\install.ps1"
+set "SHELLPS=%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe"
+if not exist "%AGENTRF_SETUP%" (
+    echo Extract the entire AgentRF ZIP first.
+    pause
+    exit /b 1
+)
+"%SHELLPS%" -NoProfile -NonInteractive -Command "Import-Module Microsoft.PowerShell.Utility; if ((Get-FileHash -LiteralPath $env:AGENTRF_SETUP -Algorithm SHA256).Hash -ne '__SCRIPT_SHA__') { exit 1 }"
+if errorlevel 1 (
+    echo Could not verify the installation script.
+    pause
+    exit /b 1
+)
+"%SHELLPS%" -NoProfile -ExecutionPolicy Bypass -File "%AGENTRF_SETUP%"
+if errorlevel 1 (
+    echo Setup did not finish. Check the error above.
+    pause
+    exit /b 1
+)
+exit /b 0
+'''.replace('__SCRIPT_SHA__', sha(script)).replace('\n', '\r\n').encode('ascii')
+    note = """AgentRF v1.9 cho FLARE VM đã có bộ v1.8
+
+1. Đóng cửa sổ AgentRF cũ và giải nén toàn bộ gói vào một thư mục mới trong VM.
+2. Nhấp chuột phải vào CAI_DAT.cmd và chọn Run as administrator một lần.
+3. Từ lần sau mở shortcut AgentRF - Phan tich EXE v1.9 trên Desktop.
+
+Ứng dụng tự kiểm tra phiên Ollama khi mở. Khi chọn Agent + công cụ, ứng dụng
+xác minh lại tiến trình, cổng và mô hình trước khi gửi yêu cầu. RF nhanh
+hoạt động độc lập. Nếu cần quay lại bản cũ, shortcut v1.8 vẫn được giữ.
+Không cần kết nối Internet, chạy script khôi phục riêng hay huấn luyện lại RF.
+"""
+    with zipfile.ZipFile(destination, 'x', compression=zipfile.ZIP_DEFLATED) as outer:
+        outer.writestr('CAI_DAT.cmd', cmd)
+        outer.writestr('HUONG_DAN.txt', note.encode('utf-8-sig'))
+        outer.writestr('goi/install.ps1', script)
+        outer.write(archive, 'goi/' + PACKAGE, compress_type=zipfile.ZIP_STORED)
+
+
 def build(output_dir):
     output = Path(output_dir)
     output.mkdir(parents=True, exist_ok=True)
     archive, launcher = output / PACKAGE, output / LAUNCHER
-    if archive.exists() or launcher.exists():
+    installer = output / INSTALLER
+    if archive.exists() or launcher.exists() or installer.exists():
         raise FileExistsError('Preserve published desktop package')
     helper = cpu_helper()
     config = json.loads((REPO / 'desktop_app/app_config.example.json').read_text())
     config.update(prepare_script='../helpers/PREPARE_OLLAMA_CPU.ps1', prepare_sha256=sha(helper),
-                  prepare_endpoint=PREPARE_ENDPOINT)
+                  prepare_endpoint="portable-loopback")
     files = {'CHAY_AGENT_RF.ps1': RUN.replace('__VERIFY__', VERIFY.rstrip()).encode('utf-8-sig'),
              'CAI_DAT_AGENT_RF.ps1': INSTALL.replace('__VERIFY__', VERIFY.rstrip()).encode('utf-8-sig'),
              'helpers/PREPARE_OLLAMA_CPU.ps1': helper,
@@ -143,6 +192,9 @@ def build(output_dir):
                  'agent_rf_desktop/grounded_backend.py', 'agent_rf_desktop/assessment.py',
                  'agent_rf_desktop/threat_evidence.py', 'agent_rf_desktop/capa_evidence.py'):
         raw = (REPO / 'desktop_app' / name).read_bytes()
+        if name == "launch.py":
+            assert raw.count(b"__PACKAGED_HELPER_PIN__") == 1
+            raw = raw.replace(b"__PACKAGED_HELPER_PIN__", sha(helper).encode("ascii"))
         compile(raw, name, 'exec')
         files['app/' + name] = raw
     records = {name: {'size': len(raw), 'sha256': sha(raw)} for name, raw in files.items()}
@@ -171,7 +223,7 @@ def build(output_dir):
     $Code = @'
 __EXTRACT__
 '@
-    $Code | & $Python -B -u - $Archive $Kit
+    $Code | & $Python -I -B -u - $Archive $Kit
     if ($LASTEXITCODE -ne 0) { throw 'Desktop extraction failed.' }
     $Shell = if ([Environment]::Is64BitProcess) { Join-Path $env:WINDIR 'System32\WindowsPowerShell\v1.0\powershell.exe' } else { Join-Path $env:WINDIR 'Sysnative\WindowsPowerShell\v1.0\powershell.exe' }
     & $Shell -NoProfile -ExecutionPolicy Bypass -File (Join-Path $Kit 'CAI_DAT_AGENT_RF.ps1') -ManifestHash '__MANIFEST_SHA__'
@@ -179,7 +231,9 @@ __EXTRACT__
 }
 '''.replace('__PACKAGE__', PACKAGE).replace('__ZIP_SHA__', archive_hash).replace('__EXTRACT__', extract.rstrip()).replace('__MANIFEST_SHA__', manifest_hash)
     launcher.write_text(block, encoding='utf-8-sig')
+    _bundle_installer(installer, archive, block)
     return {'package':str(archive), 'bytes':archive.stat().st_size, 'sha256':archive_hash,
+            'installer':str(installer), 'installer_sha256':sha(installer.read_bytes()),
             'manifest_sha256':manifest_hash, 'launcher':str(launcher), 'launcher_sha256':sha(launcher.read_bytes()),
             'helper_sha256':sha(helper), 'member_count':len(files)}
 

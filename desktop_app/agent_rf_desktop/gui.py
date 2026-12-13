@@ -203,7 +203,7 @@ class DesktopApp:
     """
 
     def __init__(self, root, settings, *, analyze=None, exporter=None,
-                 open_folder=None, dialogs=None):
+                 open_folder=None, dialogs=None, session_check=None):
         self.root = root
         self.settings = settings
         self._analyze = analyze or _analyze
@@ -221,7 +221,7 @@ class DesktopApp:
         self.selected_path = None
         self._live_events = []
 
-        root.title("AgentRF v1.8 · Phân tích EXE")
+        root.title("AgentRF v1.9 · Phân tích EXE")
         root.geometry("1040x700")
         root.minsize(900, 620)
         root.configure(background=BACKGROUND)
@@ -230,6 +230,8 @@ class DesktopApp:
 
         self.path_var = tk.StringVar(root, "Chưa chọn tệp EXE")
         self.mode_var = tk.StringVar(root, "rf")
+        self.session_var = tk.StringVar(root, "Ollama CPU · Có thể mất vài phút")
+        self._agent_started = False
         self.progress_var = tk.StringVar(root, "Sẵn sàng · Chọn một tệp EXE để bắt đầu")
         self.rf_class_var = tk.StringVar(root, "Chưa có kết quả")
         self.rf_score_var = tk.StringVar(root, "—")
@@ -246,6 +248,22 @@ class DesktopApp:
         root.bind("<Control-Return>", lambda event: self.start_analysis())
         root.bind("<Destroy>", self._on_destroy, add="+")
         self._after_id = root.after(60, self._poll_queue)
+        if session_check is not None:
+            self.session_var.set("Đang kiểm tra phiên Ollama…")
+            try:
+                threading.Thread(target=self._check_session, args=(session_check,),
+                                 name="AgentRF-session", daemon=True).start()
+            except RuntimeError:
+                self._messages.put(("session", "deferred"))
+
+    def _check_session(self, check):
+        # Do not touch Tk, the selected input or an analysis report from this thread.
+        try:
+            action = check(self.settings)
+        except Exception:
+            # Normal Agent preparation verifies again, with a per-run log.
+            action = "deferred"
+        self._messages.put(("session", action))
 
     def _style(self):
         style = ttk.Style(self.root)
@@ -312,7 +330,8 @@ class DesktopApp:
         )):
             button = ttk.Radiobutton(modes, text=title, variable=self.mode_var, value=value)
             button.grid(row=0, column=index, sticky="w", padx=(0, 32))
-            ttk.Label(modes, text=hint, style="Muted.TLabel").grid(
+            opts = {"textvariable": self.session_var} if value == "agent" else {"text": hint}
+            ttk.Label(modes, **opts, style="Muted.TLabel").grid(
                 row=1, column=index, sticky="w", padx=(22, 32), pady=(3, 0))
             self.mode_buttons.append(button)
         self.analyze_button = ttk.Button(controls, text="Phân tích", style="Accent.TButton",
@@ -609,6 +628,9 @@ class DesktopApp:
             return False
         self._clear_result()
         self._set_busy(True)
+        if mode == "agent":
+            self._agent_started = True
+            self.session_var.set("Ollama CPU · Đang chuẩn bị phiên…")
         self.progress_var.set("Đang phân tích · " + ("RF nhanh" if mode == "rf" else "Agent + công cụ · CPU"))
         self.notebook.select(0)
         self._worker = threading.Thread(target=self._run_worker,
@@ -635,7 +657,12 @@ class DesktopApp:
         try:
             while True:
                 kind, payload = self._messages.get_nowait()
-                if kind == "progress":
+                if kind == "session":
+                    if not self._agent_started:
+                        label = {"none": "Khởi động khi phân tích", "archived": "Đã lưu phiên cũ",
+                                 "preserved": "Đã tìm thấy phiên", "deferred": "Kiểm tra lại khi phân tích"}
+                        self.session_var.set("Ollama CPU · " + label[payload])
+                elif kind == "progress":
                     self.progress_var.set(payload)
                     self._live_events.append({"phase": "progress", "message": payload})
                     self._set_text(self.events_text, "\n\n".join(_json(item) for item in self._live_events))
@@ -655,6 +682,8 @@ class DesktopApp:
             self._after_id = self.root.after(60, self._poll_queue)
 
     def _show_worker_error(self, error):
+        if self.mode_var.get() == "agent":
+            self.session_var.set("Ollama CPU · Kiểm tra lại khi phân tích")
         self.result = None
         self.status_var.set(_status("error"))
         self.progress_var.set("Phân tích lỗi · Xem Sự kiện / Trace")
@@ -680,6 +709,11 @@ class DesktopApp:
         grounded = result["schema"] == "agent_rf_desktop_result_v2"
         self.status_var.set(_status(result.get("status"), include_code=not grounded))
         policy = result.get("agent_policy") or {}
+        if result.get("mode") == "agent":
+            if policy.get("core_workflow_status") == "completed":
+                self.session_var.set("Ollama CPU · Đã chạy Agent")
+            else:
+                self.session_var.set("Ollama CPU · Xem Sự kiện / Trace")
         self.workflow_var.set(_status(policy.get("core_workflow_status"), include_code=False) if grounded else "Legacy v1 · không ghi trạng thái core riêng")
         self.progress_var.set(_status(result.get("status"), include_code=not grounded) + " · Báo cáo được lưu cục bộ")
         input_data = result.get("input") or {}

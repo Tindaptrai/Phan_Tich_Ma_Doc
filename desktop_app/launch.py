@@ -12,6 +12,7 @@ from pathlib import Path
 
 
 APP_DIR = Path(__file__).resolve().parent
+PACKAGED_HELPER_SHA256 = "__PACKAGED_HELPER_PIN__"
 if str(APP_DIR) not in sys.path:
     sys.path.insert(0, str(APP_DIR))
 
@@ -59,11 +60,16 @@ def main(argv=None):
         from agent_rf_desktop.service import AppSettings
 
         settings = AppSettings.from_file(args.config.resolve())
+        from agent_rf_desktop.service import check_startup_session
         import tkinter as tk
         from agent_rf_desktop.gui import DesktopApp
 
         root = tk.Tk()
-        DesktopApp(root, settings)
+        # A custom configuration is never permission to run a helper on startup.
+        trusted = (args.config.resolve() == APP_DIR / "app_config.json"
+                   and settings.prepare_sha256 == PACKAGED_HELPER_SHA256
+                   and settings.prepare_script == APP_DIR.parent / "helpers/PREPARE_OLLAMA_CPU.ps1")
+        DesktopApp(root, settings, session_check=check_startup_session if trusted else None)
         root.mainloop()
         return 0
     except Exception as error:

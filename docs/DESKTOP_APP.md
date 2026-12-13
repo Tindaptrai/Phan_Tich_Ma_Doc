@@ -1,15 +1,22 @@
-# AgentRF Desktop v1.8 — phân tích tĩnh một EXE
+# AgentRF Desktop v1.9 · Phân tích tĩnh một tệp EXE
 
-> Ghi chú về môi trường môn học. Các bước cài đặt bên dưới dành cho máy ảo đã có gói nội bộ và mô hình đã huấn luyện. Để thử từ mã nguồn công khai, xem [hướng dẫn chạy demo](../README.md#demo).
+Bản cập nhật này dành cho FLARE VM đã có AgentRF v1.8, bộ Ollama CPU và mô hình RF của môn học. Nếu cài từ kho GitHub trên máy sạch, làm theo [hướng dẫn cho giảng viên](../README.md#cài-trên-máy-giảng-viên).
 
+## Cài một lần trong FLARE VM
 
-Ứng dụng Windows chạy trong FLARE VM, dùng Python/Tkinter, RF đã khóa và Qwen2.5 3B qua Ollama CPU. Đầu vào là một tệp EXE tối đa 20 MiB; ứng dụng đọc snapshot riêng và không thực thi mẫu. Mỗi lần tạo run mới, giữ nguyên báo cáo cũ.
+1. Đóng ứng dụng cũ và giải nén toàn bộ `AgentRF_v1_9_FLARE_VM.zip` vào thư mục mới trong máy ảo.
+2. Nhấp chuột phải vào `CAI_DAT.cmd` và chọn **Run as administrator**. Giữ nguyên thư mục `goi` bên cạnh tệp này. Trình cài kiểm tra gói, tạo thư mục riêng và mở ứng dụng.
+3. Từ lần sau, mở **AgentRF - Phan tich EXE v1.9** trên Desktop. Windows có thể yêu cầu quyền quản trị để đọc mô hình của phòng lab. Shortcut v1.8 và các báo cáo cũ vẫn còn nguyên.
 
-## Cài và mở
+## Tự kiểm tra phiên Ollama
 
-Chép ZIP v1.8 vào `C:\Lab\AgentRF` trong FLARE VM. Dán toàn bộ khối TXT đi kèm vào PowerShell Run as Administrator. Installer xác minh gói và release, tạo thư mục và shortcut mới rồi mở ứng dụng.
+Dưới **Agent + công cụ**, ứng dụng hiện trạng thái phiên khi mở. Bước này chạy nền, chưa gọi Qwen hay đọc tệp mẫu. Có thể chọn tệp ngay.
 
-Mở lại bằng shortcut **AgentRF - Phan tich EXE v1.8**. Sau khi kiểm pin gói, launcher yêu cầu nâng quyền qua UAC khi cần để đọc model có quyền truy cập hạn chế. Xác nhận cửa sổ UAC của Windows để mở app. Hủy yêu cầu sẽ kết thúc lần mở đó. Quyền file/model được giữ nguyên.
+- **Đã lưu phiên cũ** nghĩa là ứng dụng xác minh phiên đã kết thúc và lưu bản ghi dự phòng trong bộ Ollama. Khi phân tích, ứng dụng sẽ chuẩn bị phiên mới nếu cần.
+- **Đã tìm thấy phiên** nghĩa là ứng dụng giữ lại bản ghi để xác minh đầy đủ khi phân tích.
+- **Kiểm tra lại khi phân tích** nghĩa là chưa thể xác minh phiên ngay. Chọn **Agent + công cụ** như bình thường. Ứng dụng giữ nguyên tiến trình chưa xác minh và có thể dùng cổng dự phòng.
+
+Nếu có lỗi ở bước `prepare_agent`, mở **Sự kiện / Trace** và xem `logs/prepare_agent.stderr.log` trong thư mục lượt chạy. Không cần xóa tệp phiên, dừng tiến trình bằng PID hoặc chạy script khôi phục trước mỗi lần mở.
 
 ## Phân tích một tệp
 
@@ -19,7 +26,7 @@ Mở lại bằng shortcut **AgentRF - Phan tich EXE v1.8**. Sau khi kiểm pin 
 4. Mở **IOC / ATT&CK / YARA** để đọc dấu vân tay, IOC ứng viên, ánh xạ tĩnh và luật đề xuất. Tab **Đánh giá bằng chứng** ghi trạng thái Agent và các lý do cần xem xét.
 5. Mở thư mục báo cáo hoặc xuất JSON, Markdown, JSONL và bản nháp YARA nếu có. Export chỉ mang báo cáo, không kèm EXE hoặc joblib.
 
-RF nhanh không gọi Ollama. **Agent + công cụ** dùng phiên Ollama CPU riêng tại `127.0.0.1:11435` và dùng bộ runtime/model offline đã cài trong FLARE VM. Phiên Ollama thông thường vẫn có thể lắng nghe trên `11434`. Helper xác minh PID, đường dẫn, thời điểm khởi chạy và model của phiên riêng trước khi app gọi Ollama. Nếu `11435` có tiến trình khác, helper báo lỗi và app giữ nhật ký chuẩn bị trong thư mục của lượt chạy.
+RF nhanh hoạt động độc lập. Khi chọn **Agent + công cụ**, ứng dụng kiểm tra lại bộ Ollama, tiến trình, cổng cục bộ và mô hình. Cổng chính là `11435`. Nếu phiên không lắng nghe nhưng chưa xác minh được đã kết thúc, ứng dụng có thể dùng `21435` hoặc `31435` trên `127.0.0.1`. Nếu phát hiện dịch vụ lạ đang lắng nghe trên cổng chính, bản FLARE dừng bước chuẩn bị và ghi nhật ký. Ứng dụng giữ nguyên Ollama mặc định trên `11434`.
 
 Ollama có thể tạo cache GGUF trong `models\metadata` khi đọc blob. Helper chấp nhận cache JSON mang đúng tên một blob đã kiểm SHA-256 và tệp tạm có tên do Ollama dùng trong thư mục đó. Runtime, model manifest và blob tiếp tục được đối chiếu với manifest của bộ offline. [Mã nguồn cache GGUF của Ollama v0.40.17](https://github.com/ollama/ollama/blob/v0.40.17/server/gguf_metadata.go#L94-L166)
 

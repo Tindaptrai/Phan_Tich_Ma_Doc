@@ -1,8 +1,10 @@
 # Windows PowerShell 5.1. Invoked in a fresh process by AgentRF Desktop.
 # Do not reuse an existing Ollama app on 11434, change user settings or fetch models.
+[CmdletBinding()]
+param([switch]$CheckSessionOnly)
 $ErrorActionPreference = 'Stop'
 Import-Module Microsoft.PowerShell.Utility -Scope Local -ErrorAction Stop
-Import-Module NetTCPIP -Scope Local -ErrorAction Stop
+if (-not $CheckSessionOnly) { Import-Module NetTCPIP -Scope Local -ErrorAction Stop }
 $Ports = @(11435, 21435, 31435)
 $Model = 'qwen2.5:3b-instruct'
 $ModelDigest = '357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b'
@@ -145,6 +147,97 @@ function Confirm-AgentCPU($Session) {
     Assert-AgentOwner $Session
 }
 
+
+function Read-AgentSession {
+    Assert-LocalPath $Pointer
+    $Info = Get-Item -LiteralPath $Pointer -Force
+    if ($Info.PSIsContainer -or $Info.Length -gt 4096) { throw 'Invalid Ollama session file.' }
+    $Saved = Get-Content -LiteralPath $Pointer -Encoding UTF8 -Raw | ConvertFrom-Json
+    $ValidExe = @(
+        (Join-Path $Offline 'ollama_v0.40.17\cpu_runtime\ollama.exe'),
+        (Join-Path $env:LOCALAPPDATA 'Programs\Ollama\ollama.exe'),
+        (Join-Path $env:ProgramFiles 'Ollama\ollama.exe')
+    )
+    $ValidStores = @(
+        (Join-Path $Offline 'qwen25_3b_instruct\models'),
+        (Join-Path $env:USERPROFILE '.ollama\models')
+    )
+    if ($env:OLLAMA_MODELS -match '^[a-z]:[\\/]') {
+        $ValidStores += [IO.Path]::GetFullPath($env:OLLAMA_MODELS).TrimEnd('\')
+    }
+    if ($Saved -isnot [pscustomobject] -or
+        ($Saved.pid -isnot [int] -and $Saved.pid -isnot [long]) -or $Saved.pid -le 0 -or $Saved.pid -gt [int]::MaxValue -or
+        $Saved.ticks -isnot [long] -or $Saved.ticks -le 0 -or $Saved.ticks -gt [datetime]::UtcNow.Ticks -or
+        $Saved.exe -isnot [string] -or $Saved.exe -notin $ValidExe -or
+        $Saved.store -isnot [string] -or $Saved.store -notin $ValidStores -or
+        $Saved.sha256 -isnot [string] -or $Saved.sha256 -notmatch '\A[0-9a-f]{64}\z') {
+        throw 'Invalid Ollama session record. Original preserved.'
+    }
+    # The first portable release wrote no port field.
+    if ($null -eq $Saved.PSObject.Properties['port']) { $Saved | Add-Member -NotePropertyName port -NotePropertyValue 11435 }
+    if (($Saved.port -isnot [int] -and $Saved.port -isnot [long]) -or $Saved.port -notin $Ports) {
+        throw 'Invalid portable session port. Original preserved.'
+    }
+    return $Saved
+}
+
+function Get-RecordedIdentity($Saved) {
+    try {
+        $Current = Get-Process -Id $Saved.pid -ErrorAction Stop
+        $Started = $Current.StartTime
+        if ($Started -isnot [datetime]) { return 'unknown' }
+        if ($Started.ToUniversalTime().Ticks -ne $Saved.ticks) { return 'stale' }
+        if ($Current.Path -ieq $Saved.exe) { return 'match' }
+    } catch {
+        if ($_.FullyQualifiedErrorId -eq 'NoProcessFoundForGivenId,Microsoft.PowerShell.Commands.GetProcessCommand') {
+            return 'stale'
+        }
+    }
+    return 'unknown'
+}
+
+function Test-AgentPortPresent([int]$Number) {
+    $Endpoints = [Net.NetworkInformation.IPGlobalProperties]::GetIPGlobalProperties().GetActiveTcpListeners()
+    return @($Endpoints | Where-Object Port -eq $Number).Count -gt 0
+}
+
+function Get-AgentPointerHash {
+    Assert-LocalPath $Pointer
+    $Info = Get-Item -LiteralPath $Pointer -Force
+    if ($Info.PSIsContainer -or $Info.Length -gt 4096) { throw 'Invalid Ollama session file.' }
+    return (Get-FileHash -LiteralPath $Pointer -Algorithm SHA256).Hash
+}
+
+function Check-AgentSession {
+    # Startup housekeeping only. It never asserts readiness or contacts a service.
+    $Action = 'deferred'
+    $Port = 11435
+    try {
+        if ($Held -and -not (Test-Path -LiteralPath $Pointer)) {
+            $Action = 'none'
+        } elseif ($Held) {
+            $Before = Get-AgentPointerHash
+            $Saved = Read-AgentSession
+            $Port = $Saved.port
+            $Identity = Get-RecordedIdentity $Saved
+            if (Test-AgentPortPresent $Port) {
+                if ($Identity -eq 'match') {
+                    $Listeners = @(Get-AgentListeners)
+                    if ($Listeners.Count -eq 1 -and $Listeners[0].LocalAddress -ceq '127.0.0.1' -and
+                        $Listeners[0].OwningProcess -eq $Saved.pid) { $Action = 'preserved' }
+                }
+            } elseif ($Identity -eq 'stale' -and (Get-AgentPointerHash) -ceq $Before -and
+                      -not (Test-AgentPortPresent $Port)) {
+                $Previous = Join-Path $State ([guid]::NewGuid().ToString('N')+'.previous.json')
+                [IO.File]::Move($Pointer, $Previous)
+                $Action = 'archived'
+            }
+        }
+    } catch { $Action = 'deferred' }
+    [pscustomobject]@{status='session_checked'; action=$Action; endpoint="http://127.0.0.1:$Port"} | ConvertTo-Json -Compress
+}
+
+
 function Start-AgentOllama {
     if (-not [Environment]::Is64BitProcess) { throw 'Run the 64-bit version of PowerShell.' }
     $Executable = Get-CpuRuntime
@@ -154,27 +247,29 @@ function Start-AgentOllama {
     Assert-LocalPath $State
     # Reuse only a session matching the exact process identity, runtime and store.
     $Session = $null
-    if (Test-Path -LiteralPath $Pointer -PathType Leaf) {
-        Assert-LocalPath $Pointer
-        if ((Get-Item -LiteralPath $Pointer).Length -gt 4096) { throw 'Invalid Ollama session file.' }
-        $Saved = Get-Content -LiteralPath $Pointer -Encoding UTF8 -Raw | ConvertFrom-Json
-        $Port = if ($null -eq $Saved.port) { 11435 } else { $Saved.port }
-        if (($Saved.pid -is [int] -or $Saved.pid -is [long]) -and $Saved.pid -gt 0 -and
-            ($Port -is [int] -or $Port -is [long]) -and $Port -in $Ports -and
-            $Saved.ticks -is [long] -and $Saved.exe -ieq $Executable -and
-            $Saved.sha256 -ceq $ExeHash -and $Saved.store -ieq $Store) {
+    $SkipPort = $null
+    $Before = $null
+    if (Test-Path -LiteralPath $Pointer) {
+        $Before = Get-AgentPointerHash
+        $Saved = Read-AgentSession
+        $Port = $Saved.port
+        $Identity = Get-RecordedIdentity $Saved
+        if ($Identity -eq 'match' -and $Saved.exe -ieq $Executable -and $Saved.sha256 -ceq $ExeHash -and
+            $Saved.store -ieq $Store -and (Test-AgentPortPresent $Port)) {
             $Endpoint = "http://127.0.0.1:$Port"
-            $Existing = Get-Process -Id $Saved.pid -ErrorAction SilentlyContinue
-            if ($Existing -and $Existing.StartTime.ToUniversalTime().Ticks -eq $Saved.ticks) {
-                Assert-AgentOwner $Saved
-                $Session = $Saved
-            }
+            Assert-AgentOwner $Saved
+            $Session = $Saved
+        } elseif ($Identity -ne 'stale') {
+            # A live or unreadable PID may still be starting. Leave it alone.
+            $SkipPort = $Port
         }
     }
+
     if (-not $Session) {
         # A free-looking port may still belong to a Windows excluded range.
         $Port = $null
         foreach ($Candidate in $Ports) {
+            if ($SkipPort -eq $Candidate) { continue }
             $Probe = [Net.Sockets.TcpListener]::new([Net.IPAddress]::Loopback, $Candidate)
             try {
                 $Probe.ExclusiveAddressUse = $true
@@ -213,8 +308,8 @@ function Start-AgentOllama {
             Assert-AgentOwner $Session
             $NewPointer = $Log+'.json'
             $Session | ConvertTo-Json -Compress | Set-Content -LiteralPath $NewPointer -Encoding UTF8
-            if ([IO.File]::Exists($Pointer)) {
-                Assert-LocalPath $Pointer
+            if ($null -ne $Before) {
+                if ((Get-AgentPointerHash) -cne $Before) { throw 'Ollama session changed during preparation.' }
                 [IO.File]::Replace($NewPointer, $Pointer, ($Log+'.previous.json'))
             } else { [IO.File]::Move($NewPointer, $Pointer) }
         } catch {
@@ -230,8 +325,10 @@ $Lock = [Threading.Mutex]::new($false, 'Local\AgentRFPortableOllamaCPU11435')
 $Held = $false
 $Proxy = [Net.WebRequest]::DefaultWebProxy
 try {
-    try { $Held = $Lock.WaitOne([TimeSpan]::FromSeconds(45)) }
+    $WaitMs = if ($CheckSessionOnly) { 0 } else { 45000 }
+    try { $Held = $Lock.WaitOne($WaitMs) }
     catch [Threading.AbandonedMutexException] { $Held = $true }
+    if ($CheckSessionOnly) { Check-AgentSession; return }
     if (-not $Held) { throw 'Another AgentRF session is preparing Ollama. Retry when ready.' }
     [Net.WebRequest]::DefaultWebProxy = $null
     Start-AgentOllama

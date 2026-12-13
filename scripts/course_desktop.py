@@ -36,7 +36,7 @@ CONFIG = ROOT / "config/agent.ollama.schema.cpu.example.json"
 RELEASE_PIN = "166315595bb3b035677c3f7a1e310ed90542de4948e3fb9e5027cd7154ce7159"
 SPLIT_PIN = "592d115247fa85b10227e95507b242e69850ca8439238a0f019b6d5703fa8ce8"
 REVIEW_PIN = "5783c07bbbb78e103ed7165e90d1f4d0eb512dc918390ea2a8161b303ce30dd5"
-HELPER_PIN = "45cd2feee55cb5b2a4529baa144d0d35f83322a574f0e197d528c7be085fc38d"
+HELPER_PIN = "99e2eea922825350e1b4378f5cde1dc2af4cbfe9172cb283861a8bc892fdb355"
 
 
 def require(ok, message):
@@ -238,7 +238,8 @@ def main():
     import tkinter as tk
     from agent_rf_desktop.gui import DesktopApp
     window = tk.Tk()
-    DesktopApp(window, settings)
+    from agent_rf_desktop.service import check_startup_session
+    DesktopApp(window, settings, session_check=check_startup_session)
     window.mainloop()
 
 

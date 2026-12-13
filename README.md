@@ -44,6 +44,12 @@ Lần đầu, trong môi trường chưa cài Ollama, Qwen và các công cụ, 
 2. Chọn **Agent + công cụ**, bấm **Phân tích**, sau đó xem **Nhận định Agent** và **Sự kiện / Trace**. Qwen2.5 3B dùng CPU nên có thể mất vài phút.
 3. Những lần sau, mở `run.bat` từ thư mục dự án. Chỉ xuất báo cáo bằng chức năng trên giao diện. Thư mục chạy tại `%LOCALAPPDATA%\AgentRF\CourseDesktop\runs` có thể chứa bản sao tệp đầu vào.
 
+### Phiên Ollama trong AgentRF v1.9
+
+Khi mở ứng dụng, AgentRF kiểm tra phiên cũ trong nền. Nếu xác minh được phiên đã kết thúc, ứng dụng lưu lại bản ghi cũ. Khi bấm **Phân tích** ở chế độ Agent, ứng dụng kiểm tra lại tiến trình và cổng trước khi dùng Qwen. Bạn có thể mở RF nhanh ngay cả khi Ollama chưa sẵn sàng.
+
+Đối với máy ảo đã cài bản đóng gói v1.8, xem [cách cập nhật FLARE VM](docs/DESKTOP_APP.md#cài-một-lần-trong-flare-vm). Cập nhật mã nguồn của bản clone và cài gói trong VM là hai thao tác riêng.
+
 ### Chỉ chạy RF
 
 Sau khi clone, mở PowerShell trong thư mục dự án và chạy hai dòng sau nếu chỉ cần mô hình 56 đặc trưng. Chế độ này không yêu cầu Ollama.

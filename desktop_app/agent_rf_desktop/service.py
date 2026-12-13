@@ -221,13 +221,45 @@ def _check_private(paths):
             raise ValueError("Private model or sidecar SHA-256 changed")
 
 
-def _prepare_runtime(settings: AppSettings, run: Path) -> str | None:
+def _verified_helper(settings: AppSettings) -> Path:
     if settings.prepare_script is None:
         raise ValueError("Configure the trusted CPU preparation helper before Agent analysis")
     helper = settings.prepare_script
     _regular(helper)
     if _digest(helper) != settings.prepare_sha256:
         raise ValueError("CPU preparation helper SHA-256 changed")
+    return helper
+
+
+def _helper_command(helper: Path) -> list[str]:
+    shell = (Path(os.environ["SystemRoot"]) / "System32/WindowsPowerShell/v1.0/powershell.exe"
+             if os.name == "nt" else "powershell.exe")
+    return [str(shell), "-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(helper)]
+
+
+def check_startup_session(settings: AppSettings) -> str:
+    """Check only the local session record. Never use this receipt to authorize inference."""
+    if settings.prepare_endpoint != PORTABLE_CPU:
+        raise ValueError("This helper does not support a separate session check")
+    helper = _verified_helper(settings)
+    outcome = subprocess.run(
+        [*_helper_command(helper), "-CheckSessionOnly"], cwd=str(helper.parent),
+        stdin=subprocess.DEVNULL, capture_output=True, shell=False, timeout=18,
+        creationflags=subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0,
+    )
+    _verified_helper(settings)
+    if outcome.returncode or len(outcome.stdout) > 4096:
+        raise RuntimeError("Desktop session check did not complete")
+    receipt = json.loads(outcome.stdout)
+    if (not isinstance(receipt, dict) or receipt.get("status") != "session_checked"
+            or receipt.get("endpoint") not in PORTABLE_ENDPOINTS
+            or receipt.get("action") not in ("none", "archived", "preserved", "deferred")):
+        raise ValueError("Unexpected desktop session check receipt")
+    return receipt["action"]
+
+
+def _prepare_runtime(settings: AppSettings, run: Path) -> str | None:
+    helper = _verified_helper(settings)
     logs = run / "logs"
     logs.mkdir(exist_ok=True)
     flags = subprocess.CREATE_NO_WINDOW if os.name == "nt" else 0
@@ -235,7 +267,7 @@ def _prepare_runtime(settings: AppSettings, run: Path) -> str | None:
     stderr_path = logs / "prepare_agent.stderr.log"
     with stdout_path.open("xb") as out, stderr_path.open("xb") as err:
         outcome = subprocess.run(
-            ["powershell.exe", "-NoLogo", "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(helper)],
+            _helper_command(helper),
             cwd=str(helper.parent), stdout=out, stderr=err, shell=False, timeout=480, creationflags=flags,
         )
     if outcome.returncode:

@@ -110,6 +110,61 @@ def make_app(gui, root, **kwargs):
     return gui.DesktopApp(root, object(), dialogs=kwargs.pop("dialogs", Dialogs()), **kwargs)
 
 
+def test_check_once_at_open_without_input(gui, root):
+    caller = threading.get_ident()
+    calls = []
+
+    def check(settings):
+        calls.append(threading.get_ident())
+        return "archived"
+
+    app = make_app(gui, root, session_check=check)
+    pump(root, lambda: "Đã lưu phiên cũ" in app.session_var.get())
+    assert len(calls) == 1 and calls[0] != caller
+    assert app.selected_path is None and not app.busy and app.result is None
+    assert not app.dialogs.messages
+
+
+def test_failed_startup_check_does_not_disable_rf(gui, root, tmp_path, result):
+    def check(settings):
+        raise TimeoutError
+
+    sample = tmp_path / "empty.exe"
+    sample.write_bytes(b"data only")
+    app = make_app(gui, root, session_check=check, analyze=lambda *a, **kw: result)
+    pump(root, lambda: "Kiểm tra lại" in app.session_var.get())
+    assert not app.dialogs.messages and app.set_input(sample)
+    assert app.mode_var.get() == "rf" and app.start_analysis()
+    pump(root, lambda: not app.busy)
+    assert app.result is result
+
+
+def test_late_session_message_cannot_replace_agent_result(gui, root, tmp_path, result):
+    release = threading.Event()
+
+    def check(settings):
+        release.wait(3)
+        return "archived"
+
+    sample = tmp_path / "empty.exe"
+    sample.write_bytes(b"data only")
+    app = make_app(gui, root, session_check=check, analyze=lambda *a, **kw: result)
+    try:
+        assert app.set_input(sample)
+        app.mode_var.set("agent")
+        assert app.start_analysis()
+        pump(root, lambda: not app.busy)
+        old = app.session_var.get(), app.progress_var.get()
+        release.set()
+        finished = threading.Event()
+        root.after(180, finished.set)
+        pump(root, finished.is_set)
+        assert (app.session_var.get(), app.progress_var.get()) == old
+        assert app.result is result
+    finally:
+        release.set()
+
+
 def test_worker_keeps_tk_responsive_and_disables_duplicate_jobs(gui, root, tmp_path, result):
     sample = tmp_path / "harmless.exe"
     sample.write_bytes(b"Harmless UI fixture; never an executable.")
@@ -281,7 +336,7 @@ def test_renders_dedicated_static_threat_tab_and_yara_preview(gui, root, result,
     assert "Agent đã chọn" in app.threat_notice.cget("text")
     assert "IOC / ATT&CK / YARA" in primary and "fixture.example" not in primary and "hidden_fixture_source" not in primary
     assert "Nhãn độc hại thực tế: Chưa xác định" in primary
-    assert root.title().startswith("AgentRF v1.8")
+    assert root.title().startswith("AgentRF v1.9")
 
 
 def test_unavailable_threat_evidence_explains_limited_coverage(gui, root, result):

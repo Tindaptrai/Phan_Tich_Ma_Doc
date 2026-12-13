@@ -114,7 +114,7 @@ def test_bad_package_pin_stops_before_uac_or_ui(tmp_path):
     assert result["calls"] == []
 
 
-def run_desktop_cpu_helper(tmp_path, scenario, *, model_store_case=None):
+def run_desktop_cpu_helper(tmp_path, scenario, *, model_store_case=None, check_only=False):
     source = builder().cpu_helper().decode("utf-8-sig")
     assert "127.0.0.1:11435" in source, "Packaged desktop helper must use its own endpoint"
     kit = tmp_path / "cpu-kit"
@@ -161,7 +161,7 @@ def run_desktop_cpu_helper(tmp_path, scenario, *, model_store_case=None):
     legacy_pointer.write_text("Unrelated legacy server record\n", encoding="utf-8")
     pointer = kit / "desktop_server_session.json"
     process_start_ticks = 639318528000000000
-    if scenario in {"owned", "stale"}:
+    if scenario not in {"fresh", "slow-start", "conflict", "reserved"}:
         pointer.write_text(json.dumps({
             "status": "cpu_ready", "pid": 54321, "executable": str(executable),
             "start_time_ticks": process_start_ticks + 1 if scenario == "stale" else process_start_ticks,
@@ -169,38 +169,85 @@ def run_desktop_cpu_helper(tmp_path, scenario, *, model_store_case=None):
             "manifest_sha256": model_digest, "kit_manifest_sha256": kit_digest,
             "model": "qwen2.5:3b-instruct", "version": "0.40.17", "size_vram": 0, "warmup_ready": True,
         }), encoding="utf-8")
+    if scenario == "fallback-owned":
+        alternative = json.loads(pointer.read_bytes())
+        alternative.update(endpoint="http://127.0.0.1:21435", pid=54322)
+        pointer.with_name("desktop_server_session.21435.json").write_text(json.dumps(alternative))
+    if scenario == "bad-record":
+        pointer.write_text('{"pid":1}')
+    if scenario == "bad-manifest":
+        (kit / "FILE_MANIFEST.json").write_bytes(manifest + b" ")
     old_pointer = pointer.read_bytes() if pointer.exists() else None
     source = source.replace(r"C:\Lab\AgentRF\ollama-cpu-kit-9af854af141e4f028cb54e658e4142d7", str(kit).replace("'", "''"))
     source = source.replace(r"C:\Lab\AgentRF\runs", str(runs).replace("'", "''"))
     source = source.replace("482dd42351f252b48c718b6bccadb93cbe7cccc512229f33fe1f21fa9275887c", kit_digest)
     source = source.replace("357c53fb659c5076de1d65ccb0b397446227b71a42be9d1603d46168015c9e4b", model_digest)
+    # Never bind a real port. Preserve the slot selection logic on all hosts.
+    start = source.index("    function Test-DesktopBind {")
+    end = source.index("    function Start-DesktopSession {", start)
+    source = source[:start] + """    function Test-DesktopBind {
+        if ($CheckOnly) { throw 'A startup check must not bind a port.' }
+        return ($Scenario -ne 'reserved' -or $Port -ne 11435)
+    }
+""" + source[end:]
     helper = tmp_path / "PREPARE_OLLAMA_CPU.ps1"
     helper.write_text(source, encoding="utf-8-sig")
     wrapper = tmp_path / "mock-cpu.ps1"
-    wrapper.write_text(r'''param($Helper, $Scenario, $Executable, $ModelDigest, [long]$ProcessStartTicks)
+    wrapper.write_text(r'''param($Helper, $Scenario, $Executable, $ModelDigest, [long]$ProcessStartTicks, [switch]$CheckOnly)
 $ErrorActionPreference = 'Stop'
-$global:DesktopCpuTest = [pscustomobject]@{ started=$false; starts=@(); stops=@(); urls=@(); listener_reads=0 }
+$global:DesktopCpuTest = [pscustomobject]@{ started=$false; newPid=0; starts=@(); stops=@(); urls=@(); listener_reads=0 }
 $sessionPid = 54321
 $startedAt = [DateTime]::new($ProcessStartTicks, [DateTimeKind]::Utc)
 function Get-NetTCPConnection {
     [CmdletBinding()]param([int]$LocalPort, $State)
-    if ($LocalPort -ne 11435 -or $State -ne 'Listen') { throw 'Unexpected fixture listener query.' }
+    if ($LocalPort -notin @(11435,21435,31435) -or $State -ne 'Listen') { throw 'Unexpected fixture listener query.' }
     $global:DesktopCpuTest.listener_reads++
     $listeners = @([pscustomobject]@{ LocalPort=11434; LocalAddress='127.0.0.1'; OwningProcess=48001 })
-    if ($Scenario -eq 'conflict') {
+    if ($global:DesktopCpuTest.started) {
+        $HostPort = [int]($global:DesktopCpuTest.starts[-1].host_env.Split(':')[-1])
+        $listeners += [pscustomobject]@{ LocalPort=$HostPort; LocalAddress='127.0.0.1'; OwningProcess=$global:DesktopCpuTest.newPid }
+    } elseif ($Scenario -eq 'conflict' -or ($Scenario -eq 'late-listener' -and $global:DesktopCpuTest.listener_reads -gt 1)) {
         $listeners += [pscustomobject]@{ LocalPort=11435; LocalAddress='127.0.0.1'; OwningProcess=48002 }
-    } elseif ($global:DesktopCpuTest.started -or $Scenario -in @('owned','stale')) {
+    } elseif ($Scenario -in @('owned','stale') -or ($Scenario -eq 'returning' -and $global:DesktopCpuTest.listener_reads -gt 1)) {
         $listeners += [pscustomobject]@{ LocalPort=11435; LocalAddress='127.0.0.1'; OwningProcess=$sessionPid }
+    } elseif ($Scenario -eq 'fallback-owned') {
+        $listeners += [pscustomobject]@{ LocalPort=21435; LocalAddress='127.0.0.1'; OwningProcess=54322 }
+    } elseif ($Scenario -in @('busy-first','all-busy')) {
+        $listeners += [pscustomobject]@{ LocalPort=21435; LocalAddress='127.0.0.1'; OwningProcess=48003 }
+        if ($Scenario -eq 'all-busy') {
+            $listeners += [pscustomobject]@{ LocalPort=31435; LocalAddress='127.0.0.1'; OwningProcess=48004 }
+        }
+    } elseif ($Scenario -eq 'file-change' -and $global:DesktopCpuTest.listener_reads -gt 1) {
+        $SavedFile = Join-Path (Split-Path -Parent (Split-Path -Parent $Executable)) 'desktop_server_session.json'
+        [IO.File]::AppendAllText($SavedFile, ' ')
     }
-    $listeners | Where-Object { -not $LocalPort -or $_.LocalPort -eq $LocalPort }
+    $listeners | Where-Object { $_.LocalPort -eq $LocalPort }
+}
+function Get-CimInstance {
+    [CmdletBinding()]param($ClassName, $OperationTimeoutSec)
+    if ($ClassName -ne 'Win32_OperatingSystem' -or $OperationTimeoutSec -gt 5) { throw 'Wrong OS probe' }
+    if ($Scenario -eq 'previous-boot') { return [pscustomobject]@{LastBootUpTime=$startedAt.AddMinutes(10)} }
+    throw 'No access to CIM in this fixture.'
 }
 function Get-Process {
     [CmdletBinding()]param($Id)
-    if ($Id -eq $sessionPid -and ($global:DesktopCpuTest.started -or $Scenario -in @('owned','stale'))) {
-        return [pscustomobject]@{ Id=$sessionPid; Path=$Executable; StartTime=$startedAt;
-            HasExited=$false; Handle=[IntPtr]::new($sessionPid) }
+    if (($global:DesktopCpuTest.started -and $Id -eq $global:DesktopCpuTest.newPid) -or
+        ($Scenario -eq 'fallback-owned' -and $Id -eq 54322)) {
+        return [pscustomobject]@{ Id=$Id; Path=$Executable; StartTime=$startedAt;
+            HasExited=$false; Handle=[IntPtr]::new($Id) }
     }
-    throw 'Fixture has no owned process for this PID.'
+    if ($Id -ne $sessionPid) { throw 'Unexpected PID.' }
+    if ($Scenario -eq 'gone') {
+        $PSCmdlet.ThrowTerminatingError([Management.Automation.ErrorRecord]::new(
+            [ArgumentException]::new('gone'), 'NoProcessFoundForGivenId',
+            [Management.Automation.ErrorCategory]::ObjectNotFound, $Id))
+    }
+    if ($Scenario -in @('previous-boot','uncertain')) { return [pscustomobject]@{ Id=$Id; Path=$null; StartTime=$null } }
+    if ($Scenario -in @('reused','late-listener','file-change')) {
+        return [pscustomobject]@{ Id=$Id; Path=$null; StartTime=$startedAt.AddSeconds(3) }
+    }
+    return [pscustomobject]@{ Id=$sessionPid; Path=$Executable; StartTime=$startedAt;
+        HasExited=$false; Handle=[IntPtr]::new($sessionPid) }
 }
 function Start-Process {
     [CmdletBinding()]param($FilePath,$ArgumentList,$WindowStyle,$WorkingDirectory,
@@ -208,7 +255,8 @@ function Start-Process {
     $global:DesktopCpuTest.starts += [pscustomobject]@{ file=$FilePath; args=@($ArgumentList); window=$WindowStyle;
         host_env=$env:OLLAMA_HOST; models=$env:OLLAMA_MODELS; stdout=$RedirectStandardOutput; stderr=$RedirectStandardError }
     $global:DesktopCpuTest.started = $true
-    Get-Process -Id $sessionPid
+    $global:DesktopCpuTest.newPid = if ($env:OLLAMA_HOST -eq '127.0.0.1:11435') { $sessionPid } else { 54322 }
+    Get-Process -Id $global:DesktopCpuTest.newPid
 }
 function Stop-Process {
     [CmdletBinding()]param($Id,$InputObject,[switch]$Force)
@@ -218,7 +266,7 @@ function Stop-Process {
 function Invoke-RestMethod {
     [CmdletBinding()]param($Uri,$Method,$Body,$ContentType,$TimeoutSec,$MaximumRedirection,[switch]$UseBasicParsing)
     $global:DesktopCpuTest.urls += $Uri.ToString()
-    if ($Uri.ToString() -notlike 'http://127.0.0.1:11435/api/*') { throw 'Unexpected fixture endpoint.' }
+    if ($Uri.ToString() -notmatch '^http://127\.0\.0\.1:(11435|21435|31435)/api/') { throw 'Unexpected fixture endpoint.' }
     if (-not $UseBasicParsing -or $MaximumRedirection -ne 0) { throw 'Unsafe fixture HTTP settings.' }
     $model = [pscustomobject]@{name='qwen2.5:3b-instruct'; digest="sha256:$ModelDigest"; size_vram=0}
     switch (([uri]$Uri).AbsolutePath) {
@@ -236,13 +284,14 @@ function Invoke-RestMethod {
     }
 }
 function Start-Sleep { param($Seconds,$Milliseconds) }
-foreach ($Name in @('Start-Process','Stop-Process','Get-Process','Get-NetTCPConnection','Invoke-RestMethod','Start-Sleep')) {
+foreach ($Name in @('Start-Process','Stop-Process','Get-Process','Get-NetTCPConnection','Get-CimInstance','Invoke-RestMethod','Start-Sleep')) {
     if ((Get-Command $Name).CommandType -ne 'Function') { throw "Unmocked fixture boundary: $Name" }
 }
 $failure = $null
 $ready = $null
 try {
-    $output = @(& $Helper)
+    $output = @(& $Helper -CheckSessionOnly:$CheckOnly)
+    if ($output.Count -ne 1) { throw 'Expected one receipt.' }
     $ready = $output[-1] | ConvertFrom-Json
 } catch { $failure = $_.Exception.Message + ' @ ' + $_.InvocationInfo.PositionMessage }
 [Console]::WriteLine('CPU_FIXTURE:' + ([pscustomobject]@{ failure=$failure; ready=$ready;
@@ -250,7 +299,8 @@ try {
 ''', encoding="utf-8-sig")
     proc = subprocess.run([str(PS5), "-NoProfile", "-NonInteractive", "-ExecutionPolicy", "Bypass", "-File", str(wrapper),
                            "-Helper", str(helper), "-Scenario", scenario, "-Executable", str(executable),
-                           "-ModelDigest", model_digest, "-ProcessStartTicks", str(process_start_ticks)],
+                           "-ModelDigest", model_digest, "-ProcessStartTicks", str(process_start_ticks),
+                           *(["-CheckOnly"] if check_only else [])],
                           capture_output=True, timeout=20, env={**os.environ, "OLLAMA_HOST": "fixture-original-host"})
     assert proc.returncode == 0, proc.stderr.decode(errors="replace")
     lines = proc.stdout.decode("utf-8-sig").splitlines()
@@ -344,3 +394,67 @@ def test_desktop_cpu_helper_rejects_unpinned_content_before_process_activity(tmp
     assert audit["listener_reads"] == 0
     assert audit["starts"] == audit["stops"] == audit["urls"] == []
     assert not pointer.exists()
+
+
+@pytest.mark.skipif(not PS5.exists(), reason="Windows PowerShell 5 required")
+@pytest.mark.parametrize("scenario,action", [
+    ("fresh", "none"), ("owned", "preserved"), ("gone", "archived"),
+    ("reused", "archived"), ("previous-boot", "archived"),
+    ("uncertain", "deferred"), ("matching", "deferred"),
+])
+def test_startup_session_check_avoids_model_or_process_start(tmp_path, scenario, action):
+    audit, pointer, old = run_desktop_cpu_helper(
+        tmp_path, scenario, model_store_case="tampered-blob", check_only=True)
+    assert not audit["failure"]
+    assert audit["ready"] == {"status": "session_checked", "action": action, "endpoint": "http://127.0.0.1:11435"}
+    assert audit["starts"] == audit["stops"] == audit["urls"] == []
+    archived = list(pointer.parent.glob("desktop_server_session.previous-*.json"))
+    if action == "archived":
+        assert not pointer.exists() and len(archived) == 1 and archived[0].read_bytes() == old
+    else:
+        assert not archived and (pointer.read_bytes() if pointer.exists() else None) == old
+
+
+@pytest.mark.skipif(not PS5.exists(), reason="Windows PowerShell 5 required")
+@pytest.mark.parametrize("scenario", ["bad-record", "bad-manifest", "file-change", "late-listener"])
+def test_desktop_startup_preserves_untrusted_or_changed_session(tmp_path, scenario):
+    audit, pointer, old = run_desktop_cpu_helper(tmp_path, scenario, check_only=True)
+    assert audit["failure"] and audit["ready"] is None
+    assert audit["starts"] == audit["stops"] == audit["urls"] == []
+    assert pointer.read_bytes() == old + (b" " if scenario == "file-change" else b"")
+    assert not list(pointer.parent.glob("desktop_server_session.previous-*.json"))
+
+
+@pytest.mark.skipif(not PS5.exists(), reason="Windows PowerShell 5 required")
+@pytest.mark.parametrize("scenario,port,starts", [
+    ("matching", 21435, 1), ("uncertain", 21435, 1), ("returning", 11435, 0),
+    ("fallback-owned", 21435, 0), ("busy-first", 31435, 1), ("reserved", 21435, 1),
+])
+def test_desktop_full_prepare_prefers_verified_session_and_preserves_original(tmp_path, scenario, port, starts):
+    audit, pointer, old = run_desktop_cpu_helper(tmp_path, scenario)
+    assert not audit["failure"]
+    assert audit["ready"]["endpoint"] == f"http://127.0.0.1:{port}"
+    assert len(audit["starts"]) == starts and audit["stops"] == []
+    assert all(url.startswith(f"http://127.0.0.1:{port}/api/") for url in audit["urls"])
+    assert (pointer.read_bytes() if pointer.exists() else None) == old
+    if port != 11435:
+        record = json.loads(pointer.with_name(f"desktop_server_session.{port}.json").read_text(encoding="utf-8-sig"))
+        assert record["pid"] == audit["ready"]["pid"] == 54322
+        assert record["endpoint"] == audit["ready"]["endpoint"]
+
+
+@pytest.mark.skipif(not PS5.exists(), reason="Windows PowerShell 5 required")
+def test_desktop_prepare_no_free_fallback_never_kills_any_process(tmp_path):
+    audit, pointer, old = run_desktop_cpu_helper(tmp_path, "all-busy")
+    assert "No available private Ollama port" in audit["failure"]
+    assert pointer.read_bytes() == old and audit["ready"] is None
+    assert audit["starts"] == audit["stops"] == audit["urls"] == []
+
+
+@pytest.mark.skipif(not PS5.exists(), reason="Windows PowerShell 5 required")
+def test_desktop_prepare_independently_recovers_recycled_pid(tmp_path):
+    audit, pointer, old = run_desktop_cpu_helper(tmp_path, "reused")
+    assert not audit["failure"] and len(audit["starts"]) == 1 and not audit["stops"]
+    assert audit["ready"]["endpoint"] == "http://127.0.0.1:11435"
+    [archived] = pointer.parent.glob("desktop_server_session.previous-*.json")
+    assert archived.read_bytes() == old and pointer.read_bytes() != old
