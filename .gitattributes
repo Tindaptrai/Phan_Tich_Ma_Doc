@@ -5,3 +5,10 @@ course_model/** -text
 course_model/rf_import_candidate.joblib binary
 course_model/rf_import_candidate.json -text whitespace=cr-at-eol
 run.bat text eol=crlf
+# EMBER21
+ember_model/** -text whitespace=cr-at-eol
+ember_model/forest.joblib binary
+ember_model/vectors.npz binary
+desktop_app/agent_rf_desktop/ember_features.py -text whitespace=cr-at-eol,-blank-at-eof
+scripts/prepare_lab21.ps1 -text
+*.cmd text eol=crlf

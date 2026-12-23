@@ -6,7 +6,7 @@ if not exist ".venv\Scripts\python.exe" (
     pause
     exit /b 1
 )
-".venv\Scripts\python.exe" -I -B -X utf8 "scripts\course_desktop.py"
+".venv\Scripts\python.exe" -I -B -X utf8 "scripts\ember_desktop.py"
 if errorlevel 1 (
     echo Check the error above. Run setup.ps1 again if needed.
     pause

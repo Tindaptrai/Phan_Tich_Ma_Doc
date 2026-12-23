@@ -1,0 +1,194 @@
+{
+  "Win32_train_00.deflate": {
+    "scanned": 4597,
+    "0": 817,
+    "1": 1897
+  },
+  "Win32_train_05.deflate": {
+    "scanned": 4827,
+    "0": 792,
+    "1": 2171
+  },
+  "Win32_train_10.deflate": {
+    "scanned": 4655,
+    "1": 2093,
+    "0": 716
+  },
+  "Win32_train_15.deflate": {
+    "scanned": 4811,
+    "0": 1249,
+    "1": 2296
+  },
+  "Win32_train_20.deflate": {
+    "scanned": 4526,
+    "1": 1878,
+    "0": 813
+  },
+  "Win32_train_25.deflate": {
+    "scanned": 4410,
+    "1": 1643,
+    "0": 872
+  },
+  "Win32_train_30.deflate": {
+    "scanned": 4211,
+    "1": 1473,
+    "0": 920
+  },
+  "Win32_train_35.deflate": {
+    "scanned": 4716,
+    "1": 2073,
+    "0": 723
+  },
+  "Win32_train_40.deflate": {
+    "scanned": 4456,
+    "1": 1847,
+    "0": 781
+  },
+  "Win32_train_44.deflate": {
+    "scanned": 4608,
+    "1": 1895,
+    "0": 1201
+  },
+  "Win32_train_48.deflate": {
+    "scanned": 4605,
+    "1": 2110,
+    "0": 777
+  },
+  "Win32_train_51.deflate": {
+    "scanned": 5199,
+    "1": 2071,
+    "0": 716
+  },
+  "Win64_train_00.deflate": {
+    "scanned": 3054,
+    "1": 1082,
+    "0": 331
+  },
+  "Win64_train_05.deflate": {
+    "scanned": 2953,
+    "1": 1107,
+    "0": 373
+  },
+  "Win64_train_10.deflate": {
+    "scanned": 3081,
+    "1": 1140,
+    "0": 398
+  },
+  "Win64_train_15.deflate": {
+    "scanned": 3603,
+    "1": 1512,
+    "0": 474
+  },
+  "Win64_train_20.deflate": {
+    "scanned": 2822,
+    "0": 324,
+    "1": 915
+  },
+  "Win64_train_25.deflate": {
+    "scanned": 2985,
+    "1": 671,
+    "0": 488
+  },
+  "Win64_train_30.deflate": {
+    "scanned": 3457,
+    "1": 1058,
+    "0": 638
+  },
+  "Win64_train_35.deflate": {
+    "scanned": 3714,
+    "1": 1322,
+    "0": 501
+  },
+  "Win64_train_40.deflate": {
+    "scanned": 3547,
+    "0": 413,
+    "1": 1207
+  },
+  "Win64_train_44.deflate": {
+    "scanned": 3938,
+    "1": 1364,
+    "0": 665
+  },
+  "Win64_train_48.deflate": {
+    "scanned": 3378,
+    "1": 1007,
+    "0": 467
+  },
+  "Win64_train_51.deflate": {
+    "scanned": 3450,
+    "1": 1105,
+    "0": 430
+  },
+  "Dot_Net_train_00.deflate": {
+    "scanned": 6203,
+    "1": 2340,
+    "0": 116,
+    "dup": 573
+  },
+  "Dot_Net_train_05.deflate": {
+    "scanned": 6223,
+    "1": 2312,
+    "0": 186,
+    "dup": 582
+  },
+  "Dot_Net_train_10.deflate": {
+    "scanned": 6218,
+    "1": 2233,
+    "0": 113,
+    "dup": 560
+  },
+  "Dot_Net_train_15.deflate": {
+    "scanned": 6140,
+    "1": 2211,
+    "0": 83,
+    "dup": 501
+  },
+  "Dot_Net_train_20.deflate": {
+    "scanned": 6121,
+    "0": 163,
+    "1": 2257,
+    "dup": 497
+  },
+  "Dot_Net_train_25.deflate": {
+    "scanned": 6197,
+    "1": 2226,
+    "0": 210,
+    "dup": 566
+  },
+  "Dot_Net_train_30.deflate": {
+    "scanned": 5855,
+    "1": 2008,
+    "0": 413,
+    "dup": 388
+  },
+  "Dot_Net_train_35.deflate": {
+    "scanned": 5765,
+    "1": 2149,
+    "0": 388,
+    "dup": 373
+  },
+  "Dot_Net_train_40.deflate": {
+    "scanned": 6000,
+    "1": 2049,
+    "0": 393,
+    "dup": 479
+  },
+  "Dot_Net_train_44.deflate": {
+    "scanned": 5895,
+    "1": 2225,
+    "0": 393,
+    "dup": 473
+  },
+  "Dot_Net_train_48.deflate": {
+    "scanned": 5982,
+    "1": 2242,
+    "0": 304,
+    "dup": 503
+  },
+  "Dot_Net_train_51.deflate": {
+    "scanned": 6032,
+    "0": 287,
+    "1": 2181,
+    "dup": 477
+  }
+}

@@ -7,6 +7,7 @@ from math import isclose
 from .evidence_v2 import (_count, _id, _line, _obj, _refs, _rows, capa_facts,
                           checked_threat, evidence_sections)
 from .rf_explanation import GROUPS
+from .ember_features import GROUPS as EMBER_GROUPS
 
 
 def _decimal(number):
@@ -31,6 +32,7 @@ def _rf_section(result, prediction, explanation, ref):
                    "Điểm này chưa được hiệu chuẩn thành xác suất tệp chứa mã độc.", ref)]
     if explanation:
         changes = explanation["group_changes"]
+        titles = EMBER_GROUPS if prediction.get("domain") == "ember2024_pe_executable" else GROUPS
         ranked = sorted(changes, key=lambda key: -abs(changes[key]))
         base = explanation["base"]
         lines.append(_line(f"Trên {explanation['tree_count']} cây, điểm trung bình tại nút gốc là {_decimal(base)}. "
@@ -38,7 +40,7 @@ def _rf_section(result, prediction, explanation, ref):
         for key in [k for k in ranked if abs(changes[k]) >= 0.0005][:3]:
             delta = changes[key]
             direction = "tăng" if delta > 0 else "giảm"
-            lines.append(_line(f"{GROUPS[key]} làm {direction} {_decimal(abs(delta))} điểm lớp 1.", ref))
+            lines.append(_line(f"{titles[key]} làm {direction} {_decimal(abs(delta))} điểm lớp 1.", ref))
         lines.append(_line("Cộng đủ các nhóm vào điểm gốc cho kết quả khớp với RF. "
                            "Các mức thay đổi mô tả cách mô hình tính điểm, chưa chứng minh hành vi của tệp.",
                            "agent_report.rf_explanation"))
@@ -46,9 +48,10 @@ def _rf_section(result, prediction, explanation, ref):
         lines.append(_line("Chưa có phân rã điểm đã kiểm chứng cho lượt này. Không thể quy kết dự đoán cho một đặc trưng cụ thể.", ref))
     role = _obj(result.get("input")).get("known_role")
     scope = {
+        "validation": "Tệp thuộc tập xác thực dùng để chọn cấu hình RF.",
         "dev": "Tệp từng tham gia huấn luyện. Không dùng điểm trên tệp này để ước lượng độ chính xác.",
-        "test": "Tệp thuộc nhóm kiểm thử trong phòng lab. Lượt này là lần phân tích lại cùng dữ liệu.",
-    }.get(role, "SHA-256 của tệp nằm ngoài danh sách mẫu đã đăng ký. Kết quả thực nghiệm trong lớp chưa cho biết độ chính xác trên tệp này.")
+        "test": "Tệp thuộc nhóm kiểm thử đã lưu. Lượt này là lần phân tích lại cùng dữ liệu.",
+    }.get(role, "SHA-256 của tệp nằm ngoài danh sách mẫu đã đăng ký. Kết quả trên tập kiểm thử chưa cho biết độ chính xác trên tệp này.")
     lines.append(_line(scope, "input.known_role"))
     return {"title": "Vì sao Random Forest chọn lớp này?", "lines": lines}
 
@@ -102,6 +105,8 @@ def build_agent_report(result, explanation=None):
     packed = die.get("status") == "ok" and any(_count(protection.get(k)) for k in ("packer_hits", "protector_hits"))
     limited = count is None or protection.get("status") != "measured"
     group = "nhóm mô phỏng mã độc" if cls else "nhóm đối chứng"
+    if prediction.get("domain") == "ember2024_pe_executable":
+        group = "nhóm nghi mã độc theo EMBER2024" if cls else "nhóm đối chứng theo EMBER2024"
     summary = f"RF xếp tệp vào {group} (Class {cls}, điểm {_decimal(score)}). "
     findings = []
     if hints:

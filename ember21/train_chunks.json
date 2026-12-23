@@ -1,0 +1,254 @@
+[
+  {
+    "zip": "Win32_train.zip",
+    "filename": "2023-09-24_2023-09-30_Win32_train.jsonl",
+    "offset": 0,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "89a6d16ca823ab9f826278868bbba3b7ba807f1fd6928e3cd26be257ef10cd15"
+  },
+  {
+    "zip": "Win32_train.zip",
+    "filename": "2023-10-29_2023-11-04_Win32_train.jsonl",
+    "offset": 1152959792,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "0e3db1d608515afb754d65d8b0025ece63028c90cdf14da41ee90f5c8b194702"
+  },
+  {
+    "zip": "Win32_train.zip",
+    "filename": "2023-12-03_2023-12-09_Win32_train.jsonl",
+    "offset": 2330915403,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "6b5c05e0caf238bb9e1d0469b9d3ed636f99c338a1ddadcc3bccd808c9e6ef45"
+  },
+  {
+    "zip": "Win32_train.zip",
+    "filename": "2024-01-07_2024-01-13_Win32_train.jsonl",
+    "offset": 3527949775,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "af00a9598161cc7294a41db682a7495d550f5d657aeda157ca3871bad97ed16a"
+  },
+  {
+    "zip": "Win32_train.zip",
+    "filename": "2024-02-11_2024-02-17_Win32_train.jsonl",
+    "offset": 4651534705,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "deb737e9e8583924c499edbf1e1995756b2f672c6f4c99404b5e9dea923a68f3"
+  },
+  {
+    "zip": "Win32_train.zip",
+    "filename": "2024-03-17_2024-03-23_Win32_train.jsonl",
+    "offset": 5892307988,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "c5b10b308337184d901dadde825c075dc39b5ea918a2b94cd879c7ba8613f375"
+  },
+  {
+    "zip": "Win32_train.zip",
+    "filename": "2024-04-21_2024-04-27_Win32_train.jsonl",
+    "offset": 7105339233,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "abb89e0a03243eb40cb2b5e7093674b9f9a2a7093de63e957f6de732c3606a53"
+  },
+  {
+    "zip": "Win32_train.zip",
+    "filename": "2024-05-26_2024-06-01_Win32_train.jsonl",
+    "offset": 8254989857,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "49c898a1666a9355c54ee6d256f3e3a698d9a96e8cdbe9f5c30eaffd702a1ebf"
+  },
+  {
+    "zip": "Win32_train.zip",
+    "filename": "2024-06-30_2024-07-06_Win32_train.jsonl",
+    "offset": 9481232045,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "8f38b7d7bf209d3d5dc17e750d3619c9ccad987d9a8e2fb1887aaa4ab3693d3c"
+  },
+  {
+    "zip": "Win32_train.zip",
+    "filename": "2024-07-28_2024-08-03_Win32_train.jsonl",
+    "offset": 10455707044,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "afb985b0a653e1e4fb4ae92913e1bc23fc0fe6f8076e3b0a634be22501ba0f60"
+  },
+  {
+    "zip": "Win32_train.zip",
+    "filename": "2024-08-25_2024-08-31_Win32_train.jsonl",
+    "offset": 11369239213,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "dc6621d0110a6d1083c34c0a05e0e28c0f7fa41222a27a5f66126ac0ff96ad8e"
+  },
+  {
+    "zip": "Win32_train.zip",
+    "filename": "2024-09-15_2024-09-21_Win32_train.jsonl",
+    "offset": 12105974440,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "9a486ed477c8116e81fef7604c659bd1077e7c0a0fe3adff96bd2249bacc39e4"
+  },
+  {
+    "zip": "Win64_train.zip",
+    "filename": "2023-09-24_2023-09-30_Win64_train.jsonl",
+    "offset": 0,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "1f3839788ac998d0aae424a04bb02110e82b3bd24cd852ea4ca004c0bf85e45a"
+  },
+  {
+    "zip": "Win64_train.zip",
+    "filename": "2023-10-29_2023-11-04_Win64_train.jsonl",
+    "offset": 601140105,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "58bf9e1efff0a0c050f54dede79754606d2ebb51fa259c6c99e70f4d69d22821"
+  },
+  {
+    "zip": "Win64_train.zip",
+    "filename": "2023-12-03_2023-12-09_Win64_train.jsonl",
+    "offset": 1231354693,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "894979dae924101a17706df99b6a4fbb260111f0883b8dc5fa8fe57c7517dcd0"
+  },
+  {
+    "zip": "Win64_train.zip",
+    "filename": "2024-01-07_2024-01-13_Win64_train.jsonl",
+    "offset": 1832731395,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "8d0219351c2ffe55cdf60956f4d3925c8e13d44c9a661e9c440714b5b90aa36a"
+  },
+  {
+    "zip": "Win64_train.zip",
+    "filename": "2024-02-11_2024-02-17_Win64_train.jsonl",
+    "offset": 2407862328,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "a0b008ab01d7cd46e00e128dcc3855609b547627de5d3f886f76b57b500aa5d4"
+  },
+  {
+    "zip": "Win64_train.zip",
+    "filename": "2024-03-17_2024-03-23_Win64_train.jsonl",
+    "offset": 3050193370,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "df2cfcc0b051977b499c8ca24f3f97756404069f26160f9f768124754ec73d31"
+  },
+  {
+    "zip": "Win64_train.zip",
+    "filename": "2024-04-21_2024-04-27_Win64_train.jsonl",
+    "offset": 3696202950,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "27530e621914b5323e435767401b21f856f654bbd9164f64fd12e63a21a8d9f6"
+  },
+  {
+    "zip": "Win64_train.zip",
+    "filename": "2024-05-26_2024-06-01_Win64_train.jsonl",
+    "offset": 4190312938,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "ffe0ba27f2183e0b65118da7a1d0d6ab9457844bdabcd4c977a83ec6c5346dc2"
+  },
+  {
+    "zip": "Win64_train.zip",
+    "filename": "2024-06-30_2024-07-06_Win64_train.jsonl",
+    "offset": 4688699459,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "a9686a987a7fe6870e20f386adbe093c0be0b158b7e936a6e2d28d8d29e0ee0f"
+  },
+  {
+    "zip": "Win64_train.zip",
+    "filename": "2024-07-28_2024-08-03_Win64_train.jsonl",
+    "offset": 5082012956,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "88aeb057e368998d1d446c5fa9771ec991b34b7e3d51825d2046d3e0d3d8ceb8"
+  },
+  {
+    "zip": "Win64_train.zip",
+    "filename": "2024-08-25_2024-08-31_Win64_train.jsonl",
+    "offset": 5457738673,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "fd6c09a16f10856222c078ccb7236fb3eb6c8e9a4e77337f22513cc745979f6b"
+  },
+  {
+    "zip": "Win64_train.zip",
+    "filename": "2024-09-15_2024-09-21_Win64_train.jsonl",
+    "offset": 5753899018,
+    "range_length": 18874368,
+    "sha256_deflate_prefix": "150d992e83d347adbdfa453090f05bbe59a1ab074d277f64cc27d41bd752c319"
+  },
+  {
+    "zip": "Dot_Net_train.zip",
+    "filename": "2023-09-24_2023-09-30_Dot_Net_train.jsonl",
+    "offset": 0,
+    "range_length": 10485760,
+    "sha256_deflate_prefix": "3cdd2e12c48a761f70b7328313aaad6a0e6be44f106af0fad0c9ee09f47904d9"
+  },
+  {
+    "zip": "Dot_Net_train.zip",
+    "filename": "2023-10-29_2023-11-04_Dot_Net_train.jsonl",
+    "offset": 87281905,
+    "range_length": 10485760,
+    "sha256_deflate_prefix": "5dbf850de23d33b4e599bdeae479db27027264cfe887c4ca72eddba56b196f72"
+  },
+  {
+    "zip": "Dot_Net_train.zip",
+    "filename": "2023-12-03_2023-12-09_Dot_Net_train.jsonl",
+    "offset": 175317898,
+    "range_length": 10485760,
+    "sha256_deflate_prefix": "913987c3eca8300c007c4d2e3dacce6d49be998dbd4b070a04d16aa49ccdbf43"
+  },
+  {
+    "zip": "Dot_Net_train.zip",
+    "filename": "2024-01-07_2024-01-13_Dot_Net_train.jsonl",
+    "offset": 262737979,
+    "range_length": 10485760,
+    "sha256_deflate_prefix": "f78f3e463f4f4bee4eecbbcd52ffbe643e1ca9beec499e7c7b2f0e4e0641e62b"
+  },
+  {
+    "zip": "Dot_Net_train.zip",
+    "filename": "2024-02-11_2024-02-17_Dot_Net_train.jsonl",
+    "offset": 352362893,
+    "range_length": 10485760,
+    "sha256_deflate_prefix": "bc138b1dfba966081b01aa7de9093aeb6dd9f1f4028ab3f73af7f4660262bea9"
+  },
+  {
+    "zip": "Dot_Net_train.zip",
+    "filename": "2024-03-17_2024-03-23_Dot_Net_train.jsonl",
+    "offset": 441228761,
+    "range_length": 10485760,
+    "sha256_deflate_prefix": "8c6995b5b934ab7697730285f51b6bd92d5172cbccbe48b17d292da3fe22ff66"
+  },
+  {
+    "zip": "Dot_Net_train.zip",
+    "filename": "2024-04-21_2024-04-27_Dot_Net_train.jsonl",
+    "offset": 530578555,
+    "range_length": 10485760,
+    "sha256_deflate_prefix": "596504da321c792cb639f152130f15a3b8e0390f78ccd9fd133c676d0e28fa67"
+  },
+  {
+    "zip": "Dot_Net_train.zip",
+    "filename": "2024-05-26_2024-06-01_Dot_Net_train.jsonl",
+    "offset": 623502007,
+    "range_length": 10485760,
+    "sha256_deflate_prefix": "b7d1ee48b6c522689d344720f78db303d598db87b9f043d97f74a83bfbee035b"
+  },
+  {
+    "zip": "Dot_Net_train.zip",
+    "filename": "2024-06-30_2024-07-06_Dot_Net_train.jsonl",
+    "offset": 715113448,
+    "range_length": 10485760,
+    "sha256_deflate_prefix": "f455bd0be1d936305da93f2244504d1ad8eae0874a12d390f2785b320b857222"
+  },
+  {
+    "zip": "Dot_Net_train.zip",
+    "filename": "2024-07-28_2024-08-03_Dot_Net_train.jsonl",
+    "offset": 789681641,
+    "range_length": 10485760,
+    "sha256_deflate_prefix": "2d5072dc1e5889903fffdfe06d6b6baea2c4ace94bcc2fd9824997d916bd88de"
+  },
+  {
+    "zip": "Dot_Net_train.zip",
+    "filename": "2024-08-25_2024-08-31_Dot_Net_train.jsonl",
+    "offset": 864287051,
+    "range_length": 10485760,
+    "sha256_deflate_prefix": "22d2c50c0a38dcad93c8843001da387f7bad8b3ad5df0c18d6601d7bd5f4b4a4"
+  },
+  {
+    "zip": "Dot_Net_train.zip",
+    "filename": "2024-09-15_2024-09-21_Dot_Net_train.jsonl",
+    "offset": 919082221,
+    "range_length": 10485760,
+    "sha256_deflate_prefix": "9e79f4745ef633de5bcc5f08a0b6498a373ea0a2f2f08d2068ee82479e053970"
+  }
+]

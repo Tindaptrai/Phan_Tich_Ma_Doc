@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "agent-rf"
-version = "0.1.0"
+version = "2.1.0"
 description = "Static PE feature extraction and Random Forest classification for the course lab"
 requires-python = ">=3.10"
 dependencies = ["pefile", "scikit-learn", "joblib", "numpy", "httpx"]

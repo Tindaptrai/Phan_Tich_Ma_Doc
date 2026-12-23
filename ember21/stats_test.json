@@ -1,0 +1,66 @@
+{
+  "Win32_test_00.deflate": {
+    "scanned": 5658,
+    "1": 2052,
+    "0": 655
+  },
+  "Win32_test_04.deflate": {
+    "scanned": 5390,
+    "1": 2216,
+    "0": 707
+  },
+  "Win32_test_08.deflate": {
+    "scanned": 5038,
+    "1": 1740,
+    "0": 721
+  },
+  "Win32_test_11.deflate": {
+    "scanned": 4646,
+    "1": 1756,
+    "0": 768
+  },
+  "Win64_test_00.deflate": {
+    "scanned": 3332,
+    "1": 1014,
+    "0": 407
+  },
+  "Win64_test_04.deflate": {
+    "scanned": 3369,
+    "1": 960,
+    "0": 455
+  },
+  "Win64_test_08.deflate": {
+    "scanned": 3670,
+    "0": 532,
+    "1": 345
+  },
+  "Win64_test_11.deflate": {
+    "scanned": 3473,
+    "0": 515,
+    "1": 654
+  },
+  "Dot_Net_test_00.deflate": {
+    "scanned": 6029,
+    "0": 381,
+    "1": 2247,
+    "dup": 513
+  },
+  "Dot_Net_test_04.deflate": {
+    "scanned": 5899,
+    "1": 2236,
+    "0": 263,
+    "dup": 441
+  },
+  "Dot_Net_test_08.deflate": {
+    "scanned": 5951,
+    "1": 2262,
+    "0": 344,
+    "dup": 510
+  },
+  "Dot_Net_test_11.deflate": {
+    "scanned": 6171,
+    "1": 2179,
+    "0": 191,
+    "dup": 554
+  }
+}

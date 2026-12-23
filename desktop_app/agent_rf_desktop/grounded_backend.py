@@ -145,7 +145,7 @@ def _summarize_static_review(evidence: dict) -> str:
     )
 
 
-def _catalogue(observations: list[dict], static_review: str | None = None) -> list[dict]:
+def _catalogue(observations: list[dict], static_review: str | None = None, *, ember=False) -> list[dict]:
     facts = []
 
     def add(fact_id, text, refs, mandatory):
@@ -169,7 +169,7 @@ def _catalogue(observations: list[dict], static_review: str | None = None) -> li
                     or type(prediction.get("binary_prediction")) is not int
                     or prediction["binary_prediction"] not in (0, 1)):
                 raise ValueError("RF observation has no valid structured class and score")
-            group = "nhóm mô phỏng mã độc" if prediction["binary_prediction"] else "nhóm đối chứng"
+            group = ("nhóm nghi mã độc theo EMBER2024" if ember else "nhóm mô phỏng mã độc") if prediction["binary_prediction"] else "nhóm đối chứng"
             add("rf:" + refs[0],
                 f"RF trả về Class {prediction['binary_prediction']}, rf_score={prediction['rf_score']}. "
                 f"Mô hình xếp tệp vào {group} theo nhãn của bài thực nghiệm. "
@@ -411,7 +411,7 @@ class GroundedOllamaBackend:
                 raise ValueError("Expected bounded structured observations")
             if self._static_review_configured and self._static_review_summary is None:
                 raise BackendError("Malformed desktop static review result")
-            facts = _catalogue(observations, self._static_review_summary)
+            facts = _catalogue(observations, self._static_review_summary, ember=getattr(self, "ember21", False))
             available, attempted = self._available(observations)
             schema = _schema(available, sample_id, facts)
             context = {"sample_id": sample_id, "available_tools": available, "attempted_tools": attempted,

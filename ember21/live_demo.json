@@ -1,0 +1,135 @@
+{
+  "kind": "Live Ollama CPU with generated header-only data fixture, no sample code run",
+  "sha256": "a7d0c7bc1f7eb686e9255d8bba745e123bec0a73780622c090187d65568e1a4a",
+  "policy": {
+    "policy_id": "desktop_grounded_ollama_v1",
+    "backend": "desktop_grounded_ollama_v1",
+    "claims_mode": "fact_catalog_selection",
+    "core_workflow_status": "completed",
+    "renderer": "fact_catalogue_v1",
+    "audit_file": "grounded_actions.jsonl"
+  },
+  "workflow": "completed",
+  "elapsed_seconds": 103.188,
+  "status": "needs_review",
+  "review_reasons": [
+    "Kết quả DIE chưa đầy đủ hoặc có nhận diện Unknown."
+  ],
+  "prediction": {
+    "rf_score": 0.4469333333333333,
+    "binary_prediction": 0,
+    "model_id": "rf-ember21-279fcd6576058920",
+    "schema_version": "agentrf_ember2024_exe_v1",
+    "domain": "ember2024_pe_executable",
+    "status": "frozen_ember21",
+    "feature_count": 355
+  },
+  "observations": [
+    [
+      "o1",
+      "inspect_pe",
+      "ok"
+    ],
+    [
+      "o2",
+      "predict_rf",
+      "ok"
+    ],
+    [
+      "o3",
+      "inspect_packing",
+      "ok"
+    ],
+    [
+      "o4",
+      "inspect_capabilities",
+      "ok"
+    ],
+    [
+      "o5",
+      "extract_strings",
+      "ok"
+    ]
+  ],
+  "actions": [
+    {
+      "available": [
+        "inspect_packing",
+        "extract_strings",
+        "inspect_capabilities"
+      ],
+      "chosen": "inspect_packing",
+      "validation": "accepted"
+    },
+    {
+      "available": [
+        "extract_strings",
+        "inspect_capabilities",
+        "finish"
+      ],
+      "chosen": "inspect_capabilities",
+      "validation": "accepted"
+    },
+    {
+      "available": [
+        "extract_strings",
+        "finish"
+      ],
+      "chosen": "extract_strings",
+      "validation": "accepted"
+    },
+    {
+      "available": [
+        "finish"
+      ],
+      "chosen": "finish",
+      "validation": "accepted"
+    }
+  ],
+  "claims": [
+    {
+      "text": "RF trả về Class 0, rf_score=0.4469333333333333. Mô hình xếp tệp vào nhóm đối chứng theo nhãn của bài thực nghiệm. Điểm RF chưa hiệu chuẩn và chưa xác lập nhãn mã độc thực tế.",
+      "evidence_ids": [
+        "o2"
+      ]
+    },
+    {
+      "text": "DiE báo packer=0, protector=0, unknown=1 (kết quả chưa đầy đủ). DiE chưa nhận diện được bộ đóng gói hoặc bảo vệ. Các số đếm này chưa loại trừ khả năng che giấu mã.",
+      "evidence_ids": [
+        "o3:packing"
+      ]
+    },
+    {
+      "text": "capa đã phân tích tĩnh. Cần đối chiếu các luật khớp với đúng tệp trước khi gợi ý kỹ thuật ATT&CK. Kết quả tĩnh chưa xác nhận hành vi khi chạy.",
+      "evidence_ids": [
+        "o4"
+      ]
+    },
+    {
+      "text": "FLOSS đã hoàn tất bước trích chuỗi. Nội dung được giữ cục bộ. Một chuỗi giống địa chỉ mạng chưa chứng minh tệp đã kết nối đến địa chỉ đó.",
+      "evidence_ids": [
+        "o5"
+      ]
+    },
+    {
+      "text": "Bảng section của PE có 1 mục. Chỉ dựa vào số mục thì chưa thể kết luận về đóng gói.",
+      "evidence_ids": [
+        "o1:so_section"
+      ]
+    }
+  ],
+  "explanation": {
+    "method": "mean_path_deltas_v1",
+    "tree_count": 250,
+    "base": 0.5001264444444444,
+    "group_changes": {
+      "pe": 0.07384106205171993,
+      "dir": 0.2037221750977504,
+      "sections": -0.03663254740020588,
+      "imports": 0.048376159515654084,
+      "bytes": -0.3389509682689649,
+      "strings": -0.003548992107064726
+    },
+    "reconstructed_score": 0.4469333333333333
+  }
+}

@@ -221,7 +221,8 @@ class DesktopApp:
         self.selected_path = None
         self._live_events = []
 
-        root.title("AgentRF v2.0 · Phân tích EXE")
+        self.ember21 = getattr(getattr(settings, "release_record", None), "name", "") == "release_ember21.json"
+        root.title("AgentRF v2.1 · EMBER2024 · Phân tích EXE" if self.ember21 else "AgentRF v2.0 · Phân tích EXE")
         root.geometry("1040x700")
         root.minsize(900, 620)
         root.configure(background=BACKGROUND)
@@ -303,7 +304,7 @@ class DesktopApp:
         header.grid(row=0, sticky="ew", pady=(0, 16))
         header.columnconfigure(0, weight=1)
         ttk.Label(header, text="AgentRF", style="Title.TLabel").grid(sticky="w")
-        ttk.Label(header, text="Phân tích tĩnh một tệp EXE  /  FLARE VM",
+        ttk.Label(header, text="Phân tích tĩnh EXE  /  RF · EMBER2024  /  355 đặc trưng" if self.ember21 else "Phân tích tĩnh một tệp EXE  /  FLARE VM",
                   style="Subtitle.TLabel").grid(row=1, sticky="w", pady=(2, 0))
         ttk.Label(header, text="LOCAL ANALYSIS\nTối đa 20 MiB", justify="right",
                   style="Muted.TLabel").grid(row=0, column=1, rowspan=2, sticky="e")
@@ -449,7 +450,7 @@ class DesktopApp:
         tab.columnconfigure(0, weight=1)
         tab.rowconfigure(1, weight=1)
         self.notebook.add(tab, text="Đặc trưng PE")
-        ttk.Label(tab, text="Giá trị đo trực tiếp từ snapshot EXE đã xác minh.",
+        ttk.Label(tab, text="21 phép đo cho Agent và 355 đặc trưng RF bên dưới" if self.ember21 else "Giá trị đo trực tiếp từ snapshot EXE đã xác minh.",
                   style="Muted.TLabel").grid(row=0, sticky="w", pady=(0, 8))
         self.features_tree = ttk.Treeview(tab, columns=("name", "value"), show="headings")
         self.features_tree.heading("name", text="Đặc trưng")
@@ -838,6 +839,8 @@ class DesktopApp:
         self.features_tree.delete(*self.features_tree.get_children())
         for name, value in features.items():
             self.features_tree.insert("", "end", values=(name, _value(value)))
+        for name, value in (result.get("ember_features") or {}).items():
+            self.features_tree.insert("", "end", values=("RF · " + name, _value(value)))
         facts = {key: features[key] for key in ("so_section", "entropy_max", "entropy_tb", "so_import", "co_overlay") if key in features}
         self._set_text(self.facts_text, "PHÉP ĐO\n" + (_json(facts) if facts else "Chưa có phép đo PE.")
                        + "\n\nLỖI / CẦN XEM XÉT\n" + (_json(result.get("errors")) if result.get("errors") else "Không có lỗi được báo cáo."))

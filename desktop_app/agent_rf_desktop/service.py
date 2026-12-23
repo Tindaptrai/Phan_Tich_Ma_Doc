@@ -132,7 +132,11 @@ def _digest(path: Path) -> str:
 
 def _check_lock(settings: AppSettings, record: dict) -> None:
     release_api._check_digest(settings.release_record, settings.release_sha256, "release record")
-    release_api._verify_files(record["files"])
+    if record.get("status") == "frozen_ember21":
+        from .ember_runtime import verify_files
+        verify_files(record["files"])
+    else:
+        release_api._verify_files(record["files"])
     if record["package_code"] != release_api._package_code() or record["runtime_versions"] != release_api._runtime_versions():
         raise ValueError("Frozen implementation or runtime changed during analysis")
 
@@ -335,6 +339,7 @@ def _markdown(result: dict) -> str:
     else:
         lines += [f"- Model: {safe(prediction['model_id'])}", f"- Binary class: {prediction['binary_prediction']}",
                   f"- RF score: {prediction['rf_score']}",
+                  f"- RF schema: {safe(prediction.get('schema_version'))} ({prediction.get('feature_count')} features)",
                   "- Class and score are model facts, not proof of safety or malware and not a calibrated probability."]
     lines += [f"- External release status: {safe(result['release']['release_status'])}",
               f"- Original artifact status: {safe(result['release']['artifact_status'])}", "", "## Measured observations", ""]
@@ -421,7 +426,12 @@ def analyze_file(path: Path, settings: AppSettings, *, mode: str = "rf", progres
     source = Path(os.path.abspath(path))
     record, bundle, test, release_error = None, None, [], None
     try:
-        _, record, bundle, test = release_api._load_release(settings.release_record, settings.release_sha256)
+        ember = settings.release_record.name == "release_ember21.json"
+        if ember:
+            from . import ember_runtime, ember_loop
+            record, bundle = ember_runtime.load_release(settings)
+        else:
+            _, record, bundle, test = release_api._load_release(settings.release_record, settings.release_sha256)
     except Exception as error:
         release_error = error
     run_id, run, reports = _new_run(settings, record)
@@ -470,7 +480,10 @@ def analyze_file(path: Path, settings: AppSettings, *, mode: str = "rf", progres
         stage = "input"
         event("input", "Capturing a bounded read-only input snapshot")
         snapshot, digest, size = _snapshot(source, run)
-        role = "dev" if digest in metadata["train_sha256"] else "test" if any(row["sha256"] == digest for row in test) else "unregistered"
+        if ember:
+            role = bundle["roles"].get(digest, "unregistered")
+        else:
+            role = "dev" if digest in metadata["train_sha256"] else "test" if any(row["sha256"] == digest for row in test) else "unregistered"
         result["input"].update(sha256=digest, size=size, snapshot_path=str(snapshot), known_role=role)
         stage = "features"
         event("features", "Measuring PE features from the snapshot")
@@ -482,14 +495,19 @@ def analyze_file(path: Path, settings: AppSettings, *, mode: str = "rf", progres
             raise ValueError(measured["error"] or "Input PE measurement failed")
         stage = "rf"
         event("rf", "Scoring with the verified RF bundle; no SLM is used for this prediction")
-        prediction = predict_import_candidate(bundle, snapshot, measured)
+        if ember:
+            prediction, result["ember_features"] = ember_runtime.predict(bundle, snapshot, measured)
+            event("rf", f"EMBER2024 · {prediction['feature_count']} features · model {prediction['model_id']}")
+        else:
+            prediction = predict_import_candidate(bundle, snapshot, measured)
         result["prediction"] = prediction
         result["observations"].append({"id": "o2", "tool": "predict_rf", "source": "baseline", "status": "ok",
                                        "result": {"status": "ok", "prediction": prediction}, "evidence_ids": ["o2"]})
         result["status"] = "completed"
         if mode == "agent":
             try:
-                explanation = explain_prediction(bundle, snapshot, measured, prediction)
+                explanation = (ember_runtime.explain(bundle, result["ember_features"], prediction) if ember
+                               else explain_prediction(bundle, snapshot, measured, prediction))
             except Exception as error:
                 # An unavailable explanation cannot change the fixed class, score or Agent actions.
                 event("rf_explanation", f"Không thể kiểm chứng phân rã điểm RF ({type(error).__name__}).")
@@ -510,6 +528,8 @@ def analyze_file(path: Path, settings: AppSettings, *, mode: str = "rf", progres
             _check_lock(settings, record)
             model, private_paths = _private_model(record, run)
             backend, tool_config = _agent_config(record, reports / _REPORTS["grounded_audit"], prepared_endpoint=prepared_endpoint)
+            if ember:
+                backend.ember21 = True
             backend.set_static_review(threat)
             _check_private(private_paths)
             if _digest(snapshot) != digest:
@@ -517,7 +537,8 @@ def analyze_file(path: Path, settings: AppSettings, *, mode: str = "rf", progres
             stage = "agent"
             event(stage, "Running the grounded CPU Agent: model-selected tools and fact IDs; renderer findings; raw provider audit retained")
             result["agent_policy"]["core_workflow_status"] = "started"
-            core = analyze_sample(snapshot, snapshot.parent, model, reports / "core", backend=backend, max_steps=6,
+            dispatch = ember_loop.analyze_sample if ember else analyze_sample
+            core = dispatch(snapshot, snapshot.parent, model, reports / "core", backend=backend, max_steps=6,
                                   tool_config=tool_config, domain=metadata["domain"])
             result["observations"] = core["observations"]
             result["agent_policy"]["core_workflow_status"] = core["status"]

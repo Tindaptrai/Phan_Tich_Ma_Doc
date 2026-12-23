@@ -30,12 +30,12 @@ def _group(index):
     return "structure"
 
 
-def _explain_paths(forest, vector, score):
+def _explain_paths(forest, vector, score, *, group_for=_group, groups=GROUPS):
     """Telescope the class-1 shares on each traversed path, then average by feature group."""
     samples = [vector]
     positive = list(forest.classes_).index(1)
     roots, leaves = [], []
-    shifts = {group: [] for group in GROUPS}
+    shifts = {group: [] for group in groups}
     for estimator in forest.estimators_:
         tree = estimator.tree_
         path = estimator.decision_path(samples).indices
@@ -54,7 +54,7 @@ def _explain_paths(forest, vector, score):
             else:
                 if node not in (tree.children_left[previous], tree.children_right[previous]):
                     raise ValueError("Disconnected decision path")
-                shifts[_group(tree.feature[previous])].append(current - value)
+                shifts[group_for(tree.feature[previous])].append(current - value)
             previous, value = node, current
         leaves.append(value)
     total = len(roots)
